@@ -1039,6 +1039,71 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 .choice.readfirst{opacity:.45;filter:grayscale(.6)}
 .noticebox{background:#FFF3C4;box-shadow:var(--pf);padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;width:100%;max-width:560px;margin:4px}
 .noticebox p{margin:0;font:700 15px/1.4 var(--body)}
+/* ===================== 🌟 real-world quests ===================== */
+.qhome{background:#F1FBE8}
+.qhome small{display:block;font:400 12px/1.2 var(--label);color:#3F7D1E;letter-spacing:.05em}
+.qmini{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.qmini span{width:26px;height:26px;display:grid;place-items:center;font-size:19px;line-height:1;margin:1px;position:relative}
+.qmini span.ok::after{content:"✓";position:absolute;right:-5px;bottom:-6px;font:700 14px/1 var(--display);color:#fff;background:#2E7F34;padding:1px 3px}
+.qmini span.wait{opacity:.55}
+.qlist{display:flex;flex-direction:column}
+.qrow{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:4px solid var(--sky2)}
+.qrow:last-child{border-bottom:0}
+.qrow .em{font-size:28px;text-align:center}
+.qrow .an{flex:1;min-width:0}
+.qrow .an b{display:block;font:700 17px/1.25 var(--display)}
+.qrow .an small{display:flex;align-items:center;gap:4px;font:700 13px/1.3 var(--body);color:var(--muted);flex-wrap:wrap}
+.qrow.done .an b{color:var(--muted)}
+.qst{font:700 15px/1 var(--display);padding:8px 6px;white-space:nowrap}
+.qst.ok{color:#2E7F34}
+.qwk{display:flex;gap:3px;margin-top:5px}
+.qwk i{width:20px;height:20px;display:grid;place-items:center;font:400 10px/1 var(--label);font-style:normal;background:var(--sky2);color:var(--muted)}
+.qwk i.on{background:#4E9F2F;color:#fff}
+.qwk i.now{box-shadow:0 0 0 2px var(--ink)}
+.qwk i.later{opacity:.5}
+.qgain{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.qgain span{display:inline-flex;align-items:center;gap:6px;background:#FFF8DD;box-shadow:var(--pf);padding:8px 12px;font:700 20px/1 var(--display);margin:4px}
+.iconbtn.dot{position:relative}
+.iconbtn.dot::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;background:#E0503A;box-shadow:0 0 0 3px #fff}
+/* ===================== 🧱 bar models, step-by-step word problems, sketch pad ===================== */
+svg.big.bm{width:calc(400px * var(--k));max-width:100%}
+.hintbox svg.big.bm,.tstep svg.big.bm{width:calc(340px * var(--k))}
+.choice svg.big.bm{width:min(64vw, calc(250px * var(--k)))}
+.stepbox{display:flex;flex-direction:column;gap:6px;max-width:992px;width:100%;margin:0 auto}
+.stp{display:flex;gap:10px;align-items:flex-start;background:#fff;padding:8px 12px;box-shadow:var(--pf);margin:2px 4px;font:700 calc(18px * var(--k))/1.35 var(--display)}
+.stp > b{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;background:var(--sun);font:700 16px/1 var(--display)}
+.stp small{display:block;font:400 11px/1.3 var(--label);letter-spacing:.05em;color:var(--muted)}
+.stp.now{background:#FFF8DD}
+.stp.done{background:#E8F6E2;font-size:calc(15px * var(--k))}
+.stp.done > b{background:#6BC84A;color:#fff}
+.stp.done .wk{display:inline-block;background:#fff;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.skslot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(100%,420px);min-height:104px;background:#fff;box-shadow:inset 0 0 0 3px #B9C6DA;outline:3px dashed #7C8AA5;outline-offset:-10px;padding:16px;margin:4px;color:var(--ink)}
+.skslot .skic{font-size:34px;line-height:1}
+.skslot b{font:700 20px/1.1 var(--display)}
+.skslot small{font:700 13px/1.3 var(--body);color:var(--muted)}
+.skslot.has{outline:0;box-shadow:var(--pf);padding:6px}
+.skslot.has img{display:block;max-width:100%;max-height:20dvh;image-rendering:auto}
+.skslot.has small{font:400 11px/1.3 var(--label);letter-spacing:.05em}
+.qvis:has(.skslot){flex-direction:column;gap:8px}
+.skov{position:fixed;inset:0;z-index:60;background:var(--sky2);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));gap:8px}
+.skhead{display:flex;gap:10px;align-items:flex-start;background:#fff;box-shadow:var(--pf);padding:10px 12px;margin:4px}
+.skhead p{flex:1;margin:0;font:700 calc(17px * var(--k))/1.35 var(--display);max-height:22dvh;overflow:auto}
+.skpad{flex:1;min-height:0;margin:4px;box-shadow:var(--pf);background:#fff linear-gradient(#EEF2F8 2px, transparent 2px) 0 0/100% 40px;touch-action:none;position:relative}
+.skpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sktools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sktools button{min-height:46px;min-width:64px;padding:8px 12px;background:#fff;box-shadow:var(--pf), var(--bevel);font:700 15px/1 var(--display);display:inline-flex;align-items:center;gap:6px;margin:4px}
+.sktools button.on{background:var(--sun)}
+.sktools i{width:16px;height:16px;display:inline-block}
+@media (max-width:640px){
+  .skslot{min-height:0;flex-direction:row;gap:10px;padding:12px 16px;outline-offset:-7px}
+  .skslot .skic{font-size:24px}.skslot small{display:none}
+  .skslot.has{flex-direction:column}.skslot.has small{display:block}.skslot.has img{max-height:18dvh}
+  .sktools button{min-width:0;padding:8px 9px;font-size:14px;margin:3px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .skslot{min-height:0;padding:8px 12px;flex-direction:row}.skslot small{display:none}.skslot.has img{max-height:20dvh}
+  .skhead p{max-height:15dvh;font-size:14px}
+}
 /* ===================== 📚 story books ===================== */
 .sbbody{gap:12px}
 .sbov .cbbar > b{font:700 22px/1.2 var(--display)}
@@ -3202,7 +3267,7 @@ function startLearn(id){
   openLessonUI(); showDemo();
 }
 function showDemo(){
-  const q = LS.queue[LS.i];
+  const q = unstep(LS.queue[LS.i]);
   LS.demo = {step:0};
   showQ(true);
   const wrap = $('#lbody .q');
@@ -3714,6 +3779,150 @@ function beakerSVG(l, max){
   for (let i = 0; i <= max; i++){ const y = bot - i / max * H; ticks += `<line x1="40" y1="${y}" x2="${i % (max > 10 ? 5 : 1) === 0 ? 62 : 52}" y2="${y}" stroke="#1B2A4A" stroke-width="2"/>` + (i % (max > 10 ? 5 : 1) === 0 ? `<text x="30" y="${y + 5}" text-anchor="end" font-size="14" font-weight="700" fill="#1B2A4A">${i}</text>` : ''); }
   return `<svg class="big" viewBox="0 0 180 200" style="max-width:190px" role="img" aria-label="measuring beaker"><rect x="40" y="${lvl}" width="100" height="${bot - lvl}" fill="#7FC8FF"/><path d="M40 ${top} L40 ${bot} L140 ${bot} L140 ${top}" fill="none" stroke="#1B2A4A" stroke-width="5"/>${ticks}<text x="160" y="${top + 10}" font-size="16" font-weight="700" fill="#5B6478">ℓ</text></svg>`;
 }
+/* ================= bar models (the Singapore model method) ================= */
+const BMC = ['#FFD66B', '#9CC4FF', '#F7B3D0', '#A8E29A'];
+function bmDraw(rows, o = {}){
+  const named = rows.some(r => r.name), X0 = named ? 70 : 10, BW = 250, RH = 42, RG = 16, TOP = 8, ink = '#1B2A4A', red = '#D8432E';
+  const W = X0 + BW + (o.total ? 62 : 10), bot = TOP + rows.length * RH + (rows.length - 1) * RG, H = bot + (o.brace ? 40 : 8);
+  const txt = (x, y, t, q, sz, anchor) => `<text x="${(+x).toFixed(1)}" y="${y}" text-anchor="${anchor || 'middle'}" font-size="${q ? (sz || 17) + 5 : (sz || 17)}" font-weight="700" fill="${q ? red : ink}">${t}</text>`;
+  let out = '';
+  rows.forEach((r, i) => {
+    const y = TOP + i * (RH + RG); let x = X0;
+    if (r.name) out += txt(4, y + RH / 2 + 6, r.name, false, 15, 'start');
+    r.segs.forEach((s, j) => {
+      const w = s.f * BW;
+      out += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${RH}" fill="${s.dash || s.q ? '#fff' : (s.c || BMC[j % 4])}" stroke="${ink}" stroke-width="3"${s.dash ? ' stroke-dasharray="7 5"' : ''}/>`;
+      if (s.t != null && s.t !== '') out += txt(x + w / 2, y + RH / 2 + (s.q ? 8 : 6), s.t, s.q, s.sz);
+      x += w;
+    });
+    r.end = x;
+  });
+  if (o.brace){ const y = bot + 6, x1 = X0 + 1, x2 = rows[rows.length - 1].end - 1; out += `<path d="M${x1} ${y} v8 H${x2.toFixed(1)} v-8" fill="none" stroke="${ink}" stroke-width="3"/>` + txt((x1 + x2) / 2, y + 29, o.brace.t, o.brace.q); }
+  if (o.total){ const x = X0 + BW + 8, y1 = TOP + 2, y2 = bot - 2; out += `<path d="M${x} ${y1} h8 V${y2} h-8" fill="none" stroke="${ink}" stroke-width="3"/>` + txt(x + 15, (y1 + y2) / 2 + 6, o.total.t, o.total.q, 17, 'start'); }
+  return `<svg class="big bm" viewBox="0 0 ${W} ${H}" role="img" aria-label="bar model">${out}</svg>`;
+}
+const bmV = (v, o) => `${(o && o.pre) || ''}${v}${o && o.unit ? o.unit : ''}`;
+/* one bar cut into parts; qi = index of the unknown part, or 'w' when the whole is unknown */
+function bmPart(vals, qi, o = {}){
+  const sum = vals.reduce((a, b) => a + b, 0); let f = vals.map(v => Math.max(v / sum, .22)); const fs = f.reduce((a, b) => a + b, 0); f = f.map(x => x / fs);
+  return bmDraw([{segs:vals.map((v, i) => ({f:f[i], t:qi === i ? '?' : bmV(v, o), q:qi === i}))}], Object.assign({brace:{t:qi === 'w' ? '?' : bmV(sum, o), q:qi === 'w'}}, o));
+}
+/* two bars to compare; qk = 'a' | 'b' | 'd' (difference) | 't' (total) is the unknown; o.hide lists labels to leave out */
+function bmComp(A, B, qk, o = {}){
+  const big = Math.max(A[1], B[1]), small = Math.min(A[1], B[1]), fS = Math.min(.78, Math.max(.32, small / big)), hide = o.hide || '';
+  const lab = (k, v) => hide.includes(k) ? '' : qk === k ? '?' : bmV(v, o);
+  const row = (P, k, c) => P[1] === big ? {name:P[0], segs:[{f:1, t:lab(k, P[1]), q:qk === k, c}]} : {name:P[0], segs:[{f:fS, t:lab(k, P[1]), q:qk === k, c}, {f:1 - fS, t:lab('d', big - small), q:qk === 'd', dash:true}]};
+  return bmDraw([row(A, 'a', BMC[0]), row(B, 'b', BMC[1])], Object.assign(qk === 't' || o.tot ? {total:{t:qk === 't' ? '?' : bmV(A[1] + B[1], o), q:qk === 't'}} : {}, o));
+}
+/* equal units; qk = 'e' (one unit) | 't' (total) | 'k' (how many units) is the unknown */
+function bmUnits(k, each, qk, o = {}){
+  const n = qk === 'k' ? 4 : Math.min(k, 10), segs = [];
+  for (let i = 0; i < n; i++){
+    const dots = qk === 'k' && i === 2, show = n <= 5 || i === 0;
+    segs.push({f:1 / n, t:dots ? '…' : qk === 'e' ? (i === 0 ? '?' : '') : show ? bmV(each, o) : '', q:qk === 'e' && i === 0, c:BMC[0], sz:n > 6 ? 14 : 17});
+  }
+  return bmDraw([{segs}], Object.assign({brace:{t:qk === 't' ? '?' : bmV(k * each, o), q:qk === 't'}}, o));
+}
+/* a word problem solved one step at a time: the question card walks through q.steps */
+const stepQ = (story, steps, explain, extra) => Object.assign(nq(story, steps[0].answer, steps[0].hints, explain, extra), {steps, stepI:0, helper:steps[0].helper || '', unit:steps[0].unit || '', pre:steps[0].pre || ''});
+function unstep(q){
+  if (!q.steps) return q;
+  const L = q.steps[q.steps.length - 1];
+  q.hints = q.steps.map((s, i) => ({h:`<b>Step ${i + 1}.</b> ${s.ask} <b>${s.work}</b>`, helper:s.helper || ''}));
+  q.hintSay = q.steps.map((s, i) => `Step ${i + 1}. ${s.ask} ${s.work.replace('−', 'minus').replace('×', 'times')}`);
+  q.answer = L.answer; q.unit = L.unit || ''; q.pre = L.pre || ''; q.helper = '';
+  delete q.steps; return q;
+}
+const GEN_WP = {
+m2_model(d){
+  const [n, he, him] = pick(PEOPLE), [m] = pick(PEOPLE.filter(p => p[0] !== n)), T = pick(['stamps', 'stickers', 'beads', 'marbles', 'cards', 'shells']), He = he[0].toUpperCase() + he.slice(1), Sx = String;
+  const pw = (l1, l2, lw) => bmDraw([{segs:[{f:.55, t:l1, q:l1 === '?'}, {f:.45, t:l2, q:l2 === '?'}]}], {brace:{t:lw, q:lw === '?'}, max:260});
+  const cm = (nA, lA, nB, lB, lD, long) => { const r = (nm, l, isLong, c) => isLong ? {name:nm, segs:[{f:1, t:l, q:l === '?', c}]} : {name:nm, segs:[{f:.62, t:l, q:l === '?', c}, {f:.38, t:lD, q:lD === '?', dash:true}]}; return bmDraw([r(nA, lA, long === 'a', BMC[0]), r(nB, lB, long === 'b', BMC[1])], {max:260}); };
+  const mo = (v, html) => opt(v, '', {html});
+  if (d <= 0){
+    const a = rand(12, 48), b = rand(11, 45);
+    if (coin()) return nq('Look at the model. What is the whole?', a + b, ['The line under the bar shows the whole: all the parts together.', 'To find the whole, add the parts.', `${a} + ${b} = ?`], `${a} + ${b} = ${a + b}. Part + part = whole.`, {visual:panel(bmPart([a, b], 'w'))});
+    return nq('Look at the model. What is the missing part?', b, ['The number under the bar is the whole.', 'To find a part, take the part you know away from the whole.', `${a + b} − ${a} = ?`], `${a + b} − ${a} = ${b}. Whole − part = the other part.`, {visual:panel(bmPart([a, b], 1))});
+  }
+  if (d === 1){
+    const a = rand(120, 480), b = rand(110, 450), W = a + b;
+    if (coin()) return cq(`${n} has ${a} ${T}. ${m} gives ${him} ${b} more. How many ${T} does ${n} have now? Which model matches the story?`, shuffle([mo('ok', pw(Sx(a), Sx(b), '?')), mo('w1', pw(Sx(b), '?', Sx(a))), mo('w2', pw(Sx(a), '?', Sx(b)))]), 'ok', [`${n} gets more ${T}. Will the answer be bigger or smaller than ${a}?`, `${a} and ${b} are the two parts. The whole is what we need to find.`], `${a} and ${b} are the parts. The whole is the “?”: ${a} + ${b} = ${W}.`);
+    return cq(`${n} had ${W} ${T}. ${He} gave ${b} to ${m}. How many ${T} does ${n} have left? Which model matches the story?`, shuffle([mo('ok', pw(Sx(b), '?', Sx(W))), mo('w1', pw(Sx(W), Sx(b), '?')), mo('w2', pw(Sx(W), '?', Sx(b)))]), 'ok', [`${n} started with ${W}. That is the whole.`, `${b} is the part given away. The part that is left is what we need to find.`], `${W} is the whole and ${b} is one part. The other part is ${W} − ${b} = ${a}.`);
+  }
+  if (d === 2){
+    const a = rand(120, 480), x = rand(30, 180), k = rand(0, 2);
+    if (k === 0) return nq(`${n} has ${a} ${T}. ${m} has ${x} more ${T} than ${n}. How many ${T} does ${m} have?`, a + x, [`Look at the two bars. ${m}’s bar is longer.`, `The dotted box shows the ${x} more.`, `${a} + ${x} = ?`], `${a} + ${x} = ${a + x}.`, {visual:panel(bmComp([n, a], [m, a + x], 'b'))});
+    if (k === 1) return nq(`${n} has ${a + x} ${T}. ${m} has ${a} ${T}. How many more ${T} does ${n} have than ${m}?`, x, ['Look at the two bars. The dotted box is the difference.', 'To find the difference, take the smaller number away from the bigger number.', `${a + x} − ${a} = ?`], `${a + x} − ${a} = ${x}.`, {visual:panel(bmComp([n, a + x], [m, a], 'd'))});
+    return nq(`${n} has ${a + x} ${T}. ${m} has ${x} fewer ${T} than ${n}. How many ${T} does ${m} have?`, a, [`“Fewer” means less. ${m}’s bar is shorter.`, `The dotted box shows the ${x} fewer.`, `${a + x} − ${x} = ?`], `${a + x} − ${x} = ${a}.`, {visual:panel(bmComp([n, a + x], [m, a], 'b'))});
+  }
+  if (d === 3){
+    const a = rand(150, 480), x = rand(40, 140), r = rand(0, 2);
+    if (r === 0) return cq(`${n} has ${a + x} ${T}. ${m} has ${x} fewer ${T} than ${n}. How many ${T} does ${m} have? Which model matches the story?`, shuffle([mo('ok', cm(n, Sx(a + x), m, '?', Sx(x), 'a')), mo('w1', cm(n, Sx(a + x), m, '?', Sx(x), 'b')), mo('w2', pw(Sx(a + x), Sx(x), '?'))]), 'ok', ['Two children are compared, so draw two bars.', `“Fewer” means ${m} has less. Whose bar is shorter?`], `${m}’s bar is shorter by ${x}: ${a + x} − ${x} = ${a}.`);
+    if (r === 1) return cq(`${n} has ${a + x} ${T}. ${m} has ${a} ${T}. How many more ${T} does ${n} have than ${m}? Which model matches the story?`, shuffle([mo('ok', cm(n, Sx(a + x), m, Sx(a), '?', 'a')), mo('w1', pw(Sx(a + x), Sx(a), '?')), mo('w2', cm(n, Sx(a + x), m, '?', Sx(a), 'a'))]), 'ok', ['Two children are compared, so draw two bars.', 'We know both numbers. The difference is what we need to find.'], `The “?” is the difference: ${a + x} − ${a} = ${x}.`);
+    const kind = rand(0, 2), W = a + x;
+    const [vis, right, bad, why] = kind === 0 ? [bmPart([a, x], 'w'), `${a} + ${x}`, [`${a} − ${x}`, `${W} − ${x}`], 'Part + part = whole.'] : kind === 1 ? [bmPart([a, x], 1), `${W} − ${a}`, [`${W} + ${a}`, `${a} + ${x}`], 'Whole − part = the other part.'] : [bmComp([n, W], [m, a], 'd'), `${W} − ${a}`, [`${W} + ${a}`, `${a} − ${W}`], 'Bigger − smaller = difference.'];
+    return cq('Which number sentence finds the missing number?', shuffle([right, ...bad]).map(x => opt(x)), right, ['Find the “?” in the model. Is it a part, the whole or the difference?', 'Part + part = whole. Whole − part = part. Bigger − smaller = difference.'], `${right} = ${kind === 0 ? W : x}. ${why}`, {visual:panel(vis)});
+  }
+  if (d === 4){
+    const a = rand(120, 380), x = rand(30, 150);
+    if (coin()) return nq(`${n} has ${a} ${T}. ${m} has ${x} more ${T} than ${n}. How many ${T} do they have altogether?`, 2 * a + x, [`First find how many ${T} ${m} has.`, `${m} has ${a} + ${x}.`, 'Then add the two children’s numbers.'], `${m} has ${a} + ${x} = ${a + x}. Altogether: ${a} + ${a + x} = ${2 * a + x}.`, {helper:panel(bmComp([n, a], [m, a + x], 't', {hide:'b'}))});
+    return nq(`${n} has ${a + x} ${T}. ${m} has ${x} fewer ${T} than ${n}. How many ${T} do they have altogether?`, 2 * a + x, [`First find how many ${T} ${m} has.`, `${m} has ${a + x} − ${x}.`, 'Then add the two children’s numbers.'], `${m} has ${a + x} − ${x} = ${a}. Altogether: ${a + x} + ${a} = ${2 * a + x}.`, {helper:panel(bmComp([n, a + x], [m, a], 't', {hide:'b'}))});
+  }
+  const more = coin(), k = more ? rand(3, 5) : rand(2, 4), u = rand(12, 45);
+  const units = bmDraw([{name:n, segs:[{f:1 / k, t:Sx(u), c:BMC[0]}]}, {name:m, segs:Array.from({length:k}, () => ({f:1 / k, t:'', c:BMC[1]}))}], more ? {} : {total:{t:'?', q:true}});
+  if (more) return nq(`${m} has ${k} times as many ${T} as ${n}. ${n} has ${u} ${T}. How many more ${T} does ${m} have than ${n}?`, u * (k - 1), [`Draw 1 box for ${n} and ${k} equal boxes for ${m}.`, `${m} has ${k - 1} more ${k - 1 === 1 ? 'box' : 'boxes'} than ${n}. Each box is ${u}.`, `${k - 1} × ${u} = ?`], `${k - 1} × ${u} = ${u * (k - 1)}.`, {helper:panel(units)});
+  return nq(`${m} has ${k} times as many ${T} as ${n}. ${n} has ${u} ${T}. How many ${T} do they have altogether?`, u * (k + 1), [`Draw 1 box for ${n} and ${k} equal boxes for ${m}.`, `There are ${k + 1} equal boxes altogether. Each box is ${u}.`, `${k + 1} × ${u} = ?`], `${k + 1} × ${u} = ${u * (k + 1)}.`, {helper:panel(units)});
+},
+m2_wp2(d){
+  const [n, he] = pick(PEOPLE), [m] = pick(PEOPLE.filter(p => p[0] !== n)), T = pick(['stamps', 'stickers', 'beads', 'marbles', 'cards']), He = he[0].toUpperCase() + he.slice(1);
+  if (d === 4){
+    const e = pick([2, 3, 4, 5, 10]), k = rand(3, 9), c = rand(3, Math.min(30, e * k - 2));
+    if (coin()) return nq(`${n} has ${k} boxes of pencils. Each box has ${e} pencils. ${He} gives ${c} pencils to ${m}. How many pencils does ${n} have left?`, k * e - c, ['First find how many pencils are in the boxes.', `${k} × ${e} = ${k * e}.`, 'Then take away the pencils given away.'], `${k} × ${e} = ${k * e}; ${k * e} − ${c} = ${k * e - c}.`, {helper:panel(bmUnits(k, e, 't'))});
+    return nq(`${n} saves $${e} every week for ${k} weeks. Then Grandma gives ${he === 'he' ? 'him' : 'her'} $${c} more. How much money does ${n} have now?`, k * e + c, ['First find how much was saved in all the weeks.', `${k} × $${e} = $${k * e}.`, 'Then add the money from Grandma.'], `${k} × $${e} = $${k * e}; $${k * e} + $${c} = $${k * e + c}.`, {pre:'$', helper:panel(bmUnits(k, e, 't', {pre:'$'}))});
+  }
+  if (d >= 5){
+    if (coin()){ const b = rand(20, 90), l = rand(15, 120), a = 3 * b + l; return nq(`A baker made ${a} buns. He sold ${b} buns in the morning and twice as many in the afternoon. How many buns were left?`, l, [`“Twice as many” means 2 × ${b} in the afternoon.`, `Morning and afternoon together: ${b} + ${2 * b} = ${3 * b}.`, `Take the buns sold away from ${a}.`], `Afternoon: 2 × ${b} = ${2 * b}. Sold: ${b} + ${2 * b} = ${3 * b}. Left: ${a} − ${3 * b} = ${l}.`, {helper:panel(bmPart([b, 2 * b, l], 2))}); }
+    const k = rand(3, 6), b = rand(12, 30), l = rand(20, 150), a = k * b + l;
+    return nq(`${n} had ${a} ${T}. ${He} gave ${b} ${T} to each of ${k} friends. How many ${T} does ${n} have left?`, l, [`First find how many ${T} were given away altogether.`, `${k} friends × ${b} = ${k * b}.`, `Take that away from ${a}.`], `${k} × ${b} = ${k * b}; ${a} − ${k * b} = ${l}.`, {helper:panel(bmPart([k * b, l], 1))});
+  }
+  const sm = d <= 0, R = (lo, hi) => sm ? rand(Math.max(3, Math.round(lo / 10)), Math.round(hi / 10)) : rand(lo, hi), k = rand(0, d >= 3 ? 4 : 3);
+  let story, steps, full;
+  if (k === 0){
+    const b = R(80, 200), c = R(50, 150), l = R(40, 400), a = b + c + l;
+    story = `A shop had ${a} ${T}. It sold ${b} in the morning and ${c} in the afternoon. How many ${T} were left?`;
+    steps = [{ask:`How many ${T} did the shop sell altogether?`, answer:b + c, work:`${b} + ${c} = ${b + c}`, hints:['Morning and afternoon: put the two parts together.', `${b} + ${c} = ?`], helper:panel(bmPart([b, c], 'w'))},
+      {ask:`How many ${T} were left?`, answer:l, work:`${a} − ${b + c} = ${l}`, hints:[`The shop had ${a} and sold ${b + c}.`, `${a} − ${b + c} = ?`], helper:panel(bmPart([b + c, l], 1))}];
+    full = bmPart([b, c, l], 2);
+  } else if (k === 1){
+    const a = R(120, 400), b = R(60, 250), c = R(40, 150);
+    story = `${n} had ${a} ${T}. ${He} bought ${b} more. Then ${he} gave ${c} to ${m}. How many ${T} does ${n} have now?`;
+    steps = [{ask:`How many ${T} did ${n} have after buying more?`, answer:a + b, work:`${a} + ${b} = ${a + b}`, hints:['Buying more makes the number bigger.', `${a} + ${b} = ?`], helper:panel(bmPart([a, b], 'w'))},
+      {ask:`How many ${T} does ${n} have after giving ${c} away?`, answer:a + b - c, work:`${a + b} − ${c} = ${a + b - c}`, hints:['Giving away makes the number smaller.', `${a + b} − ${c} = ?`], helper:panel(bmPart([c, a + b - c], 1))}];
+    full = bmPart([a, b], 'w');
+  } else if (k === 2){
+    const a = R(120, 380), x = R(30, 150);
+    story = `${n} has ${a} ${T}. ${m} has ${x} more ${T} than ${n}. How many ${T} do they have altogether?`;
+    steps = [{ask:`How many ${T} does ${m} have?`, answer:a + x, work:`${a} + ${x} = ${a + x}`, hints:[`${m} has ${n}’s number and ${x} more.`, `${a} + ${x} = ?`], helper:panel(bmComp([n, a], [m, a + x], 'b'))},
+      {ask:`How many ${T} do they have altogether?`, answer:2 * a + x, work:`${a} + ${a + x} = ${2 * a + x}`, hints:['Altogether means add the two children’s numbers.', `${a} + ${a + x} = ?`], helper:panel(bmComp([n, a], [m, a + x], 't'))}];
+    full = bmComp([n, a], [m, a + x], 't', {hide:'b'});
+  } else if (k === 3){
+    const a = R(200, 500), b = R(40, 180), c = R(30, 200);
+    story = `There were ${a} people at a fun fair. ${b} people went home and ${c} more people came. How many people are at the fun fair now?`;
+    steps = [{ask:`How many people were left after ${b} went home?`, answer:a - b, work:`${a} − ${b} = ${a - b}`, hints:['Going home makes the number smaller.', `${a} − ${b} = ?`], helper:panel(bmPart([b, a - b], 1))},
+      {ask:`How many people are there after ${c} more came?`, answer:a - b + c, work:`${a - b} + ${c} = ${a - b + c}`, hints:['More people came, so the number gets bigger.', `${a - b} + ${c} = ?`], helper:panel(bmPart([a - b, c], 'w'))}];
+    full = bmPart([b, a - b], 1);
+  } else {
+    const a = R(220, 420), x = R(30, 150);
+    story = `${n} has ${a} ${T}. ${m} has ${x} fewer ${T} than ${n}. How many ${T} do they have altogether?`;
+    steps = [{ask:`How many ${T} does ${m} have?`, answer:a - x, work:`${a} − ${x} = ${a - x}`, hints:['“Fewer” means less.', `${a} − ${x} = ?`], helper:panel(bmComp([n, a], [m, a - x], 'b'))},
+      {ask:`How many ${T} do they have altogether?`, answer:2 * a - x, work:`${a} + ${a - x} = ${2 * a - x}`, hints:['Altogether means add the two children’s numbers.', `${a} + ${a - x} = ?`], helper:panel(bmComp([n, a], [m, a - x], 't'))}];
+    full = bmComp([n, a], [m, a - x], 't', {hide:'b'});
+  }
+  const explain = `${steps[0].work}; ${steps[1].work}.`;
+  if (d <= 1) return stepQ(story, steps, explain);
+  return nq(story, steps[1].answer, [`This problem has two steps. First: ${steps[0].ask}`, `Then: ${steps[1].ask}`, 'Write one number sentence for each step.'], explain, {helper:panel(full)});
+}
+};
 const cmpOpts = () => ['>', '<', '='].map(x => opt(x, x, {big:1}));
 const nDigits3 = () => rand(101, 999);
 const GEN2 = {
@@ -3789,12 +3998,12 @@ m2_sub(d){
 },
 m2_wp(d){
   const [n, he] = pick(PEOPLE), [m] = pick(PEOPLE.filter(p => p[0] !== n)); const T = pick([['stamps'], ['stickers'], ['beads'], ['marbles'], ['cards']])[0];
-  if (d <= 1){ const a = rand(120, 500), b = rand(100, 400), add = coin(); if (add) return nq(`${n} has ${a} ${T}. ${m} gives ${he === 'he' ? 'him' : 'her'} ${b} more. How many ${T} does ${n} have now?`, a + b, ['Is the number getting bigger or smaller?', '“Gives more” means put together.'], `${a} + ${b} = ${a + b}.`);
-    return nq(`${n} had ${a + b} ${T}. ${he[0].toUpperCase() + he.slice(1)} gave away ${b}. How many are left?`, a, ['Gave away means take away.', 'Take the part given away from the whole.'], `${a + b} − ${b} = ${a}.`); }
-  if (d <= 3){ const a = rand(200, 600), x = rand(40, 180); if (coin()) return nq(`${n} has ${a} ${T}. ${m} has ${x} more ${T} than ${n}. How many ${T} does ${m} have?`, a + x, [`Who has more?`, `${m} has ${n}’s number and ${x} more.`, 'Draw two bars: one longer by the extra part.'], `${a} + ${x} = ${a + x}.`);
-    return nq(`${n} has ${a + x} ${T}. ${m} has ${a}. How many more ${T} does ${n} have than ${m}?`, x, ['“How many more” means find the difference.', 'Draw two bars. The extra part is the answer.'], `${a + x} − ${a} = ${x}.`); }
+  if (d <= 1){ const a = rand(120, 500), b = rand(100, 400), add = coin(); if (add) return nq(`${n} has ${a} ${T}. ${m} gives ${he === 'he' ? 'him' : 'her'} ${b} more. How many ${T} does ${n} have now?`, a + b, ['Is the number getting bigger or smaller?', '“Gives more” means put together.'], `${a} + ${b} = ${a + b}.`, {helper:panel(bmPart([a, b], 'w'))});
+    return nq(`${n} had ${a + b} ${T}. ${he[0].toUpperCase() + he.slice(1)} gave away ${b}. How many are left?`, a, ['Gave away means take away.', 'Take the part given away from the whole.'], `${a + b} − ${b} = ${a}.`, {helper:panel(bmPart([b, a], 1))}); }
+  if (d <= 3){ const a = rand(200, 600), x = rand(40, 180); if (coin()) return nq(`${n} has ${a} ${T}. ${m} has ${x} more ${T} than ${n}. How many ${T} does ${m} have?`, a + x, [`Who has more?`, `${m} has ${n}’s number and ${x} more.`, 'Draw two bars: one longer by the extra part.'], `${a} + ${x} = ${a + x}.`, {helper:panel(bmComp([n, a], [m, a + x], 'b'))});
+    return nq(`${n} has ${a + x} ${T}. ${m} has ${a}. How many more ${T} does ${n} have than ${m}?`, x, ['“How many more” means find the difference.', 'Draw two bars. The extra part is the answer.'], `${a + x} − ${a} = ${x}.`, {helper:panel(bmComp([n, a + x], [m, a], 'd'))}); }
   const b = rand(80, 200), c = rand(50, 150), a = b + c + rand(40, 400);
-  return nq(`A shop had ${a} ${T}. It sold ${b} in the morning and ${c} in the afternoon. How many ${T} were left?`, a - b - c, ['There are two parts sold. What happened first?', 'Take away one part, then the other. Or add the parts first.', 'Check: left + sold = what the shop had.'], `${a} − ${b} − ${c} = ${a - b - c}.`);
+  return nq(`A shop had ${a} ${T}. It sold ${b} in the morning and ${c} in the afternoon. How many ${T} were left?`, a - b - c, ['There are two parts sold. What happened first?', 'Take away one part, then the other. Or add the parts first.', 'Check: left + sold = what the shop had.'], `${a} − ${b} − ${c} = ${a - b - c}.`, {helper:panel(bmPart([b, c, a - b - c], 2))});
 },
 /* Multiply & divide */
 m2_tables(d){
@@ -3816,9 +4025,9 @@ m2_div(d){
 m2_mdwp(d){
   const [n] = pick(PEOPLE), t = pick(d >= 5 ? [6, 7, 8, 9] : [2, 3, 4, 5, 10]), k = rand(2, 10);
   const Q = pick([
-    () => nq(`${n} buys ${k} packets of crayons. Each packet has ${t} crayons. How many crayons are there in all?`, k * t, ['Each packet has the same number.', 'Equal groups: use multiplication.'], `${k} × ${t} = ${k * t}.`),
-    () => nq(`${k * t} children sit in groups of ${t}. How many groups are there?`, k, ['“In groups of” means make groups of that size.', 'Use division: total ÷ size of each group.'], `${k * t} ÷ ${t} = ${k}.`),
-    () => nq(`${n} shares ${k * t} sweets equally among ${t} friends. How many sweets does each friend get?`, k, ['Share equally means divide.', `Think: ? × ${t} = ${k * t}.`], `${k * t} ÷ ${t} = ${k}.`),
+    () => nq(`${n} buys ${k} packets of crayons. Each packet has ${t} crayons. How many crayons are there in all?`, k * t, ['Each packet has the same number.', 'Equal groups: use multiplication.'], `${k} × ${t} = ${k * t}.`, {helper:panel(bmUnits(k, t, 't'))}),
+    () => nq(`${k * t} children sit in groups of ${t}. How many groups are there?`, k, ['“In groups of” means make groups of that size.', 'Use division: total ÷ size of each group.'], `${k * t} ÷ ${t} = ${k}.`, {helper:panel(bmUnits(k, t, 'k') + '<div class="tlabel">How many boxes like this make the total?</div>')}),
+    () => nq(`${n} shares ${k * t} sweets equally among ${t} friends. How many sweets does each friend get?`, k, ['Share equally means divide.', `Think: ? × ${t} = ${k * t}.`], `${k * t} ÷ ${t} = ${k}.`, {helper:panel(bmUnits(t, k, 'e'))}),
     () => nq(`A table has ${t === 10 ? 4 : t} legs. How many legs do ${k} tables have?`, k * (t === 10 ? 4 : t), ['Each table has the same number of legs.', 'Multiply the number of tables by the legs on each.'], `${k} × ${t === 10 ? 4 : t} = ${k * (t === 10 ? 4 : t)}.`)]);
   if (d >= 4){ const a = rand(3, 6), b = pick([2, 3, 4, 5]), c = rand(2, 9); return nq(`${n} has ${a} boxes of ${b} cakes and ${c} more cakes. How many cakes are there altogether?`, a * b + c, ['First find the cakes in the boxes.', 'Then add the extra cakes.'], `${a} × ${b} = ${a * b}; ${a * b} + ${c} = ${a * b + c}.`); }
   return Q();
@@ -3855,9 +4064,9 @@ m2_money(d){
 },
 m2_moneywp(d){
   const [n, he] = pick(PEOPLE), item = pick(['a book', 'a toy car', 'a water bottle', 'a pencil box', 'a ball']), item2 = pick(['a ruler', 'a cap', 'a puzzle', 'a story book']);
-  if (d <= 1){ const a = rand(3, 40), b = rand(2, 30); return nq(`${item[0].toUpperCase() + item.slice(1)} costs $${a}. ${item2[0].toUpperCase() + item2.slice(1)} costs $${b}. How much do they cost altogether?`, a + b, ['“Altogether” means add.', 'Add the two prices.'], `$${a} + $${b} = $${a + b}.`, {pre:'$'}); }
-  if (d <= 3){ const pay = pick([50, 100]), cost = rand(12, pay - 5); return nq(`${n} pays $${pay} for ${item} that costs $${cost}. How much change does ${he} get?`, pay - cost, ['Change = money paid − cost.', `Count on from $${cost} to $${pay}.`], `$${pay} − $${cost} = $${pay - cost}.`, {pre:'$'}); }
-  const a = rand(25, 95), b = rand(20, 80); return nq(`${n} had ${a + b + 30}¢. ${he[0].toUpperCase() + he.slice(1)} spent ${a}¢ on a snack and ${b}¢ on a drink. How much money is left?`, 30, ['Find how much was spent altogether first.', 'Then take that away from what was there at the start.'], `${a}¢ + ${b}¢ = ${a + b}¢; ${a + b + 30}¢ − ${a + b}¢ = 30¢.`, {unit:'¢'});
+  if (d <= 1){ const a = rand(3, 40), b = rand(2, 30); return nq(`${item[0].toUpperCase() + item.slice(1)} costs $${a}. ${item2[0].toUpperCase() + item2.slice(1)} costs $${b}. How much do they cost altogether?`, a + b, ['“Altogether” means add.', 'Add the two prices.'], `$${a} + $${b} = $${a + b}.`, {pre:'$', helper:panel(bmPart([a, b], 'w', {pre:'$'}))}); }
+  if (d <= 3){ const pay = pick([50, 100]), cost = rand(12, pay - 5); return nq(`${n} pays $${pay} for ${item} that costs $${cost}. How much change does ${he} get?`, pay - cost, ['Change = money paid − cost.', `Count on from $${cost} to $${pay}.`], `$${pay} − $${cost} = $${pay - cost}.`, {pre:'$', helper:panel(bmPart([cost, pay - cost], 1, {pre:'$'}))}); }
+  const a = rand(25, 95), b = rand(20, 80); return nq(`${n} had ${a + b + 30}¢. ${he[0].toUpperCase() + he.slice(1)} spent ${a}¢ on a snack and ${b}¢ on a drink. How much money is left?`, 30, ['Find how much was spent altogether first.', 'Then take that away from what was there at the start.'], `${a}¢ + ${b}¢ = ${a + b}¢; ${a + b + 30}¢ − ${a + b}¢ = 30¢.`, {unit:'¢', helper:panel(bmPart([a, b, 30], 2, {unit:'¢'}))});
 },
 /* Measurement */
 m2_length(d){
@@ -3873,7 +4082,7 @@ m2_mass(d){
     return cq(`Which unit would you use to measure the mass of ${it[0]}?`, [opt('g'), opt('kg')], it[1], ['A kilogram is heavy, like a big bag of sugar. A gram is very light, like a paper clip.', 'Is the thing heavy or light?'], `Use ${it[1]}.`); }
   if (d <= 3){ const kg = rand(1, 4), half = coin() ? 0 : 500; const right = half ? `${kg} kg 500 g` : `${kg} kg`;
     return cq('What is the mass shown on the scale?', uniqOpts(right, [`${kg + 1} kg`, `${kg} kg 50 g`, `${Math.max(0, kg - 1)} kg 500 g`, `${kg} kg 500 g`]).map(x => opt(x)), right, ['Find the number the arrow points to or has just passed.', 'Each small mark between two numbers is 100 g.'], `The arrow shows ${right}.`, {visual:panel(scaleSVG(kg, half))}); }
-  const a = rand(200, 700), b = rand(100, 900 - a); return nq(`A bag of flour has a mass of ${a} g. A bag of sugar is ${b} g heavier. What is the mass of the bag of sugar?`, a + b, ['Heavier means more.', 'Add the extra mass.'], `${a} + ${b} = ${a + b} g.`, {unit:'g'});
+  const a = rand(200, 700), b = rand(100, 900 - a); return nq(`A bag of flour has a mass of ${a} g. A bag of sugar is ${b} g heavier. What is the mass of the bag of sugar?`, a + b, ['Heavier means more.', 'Add the extra mass.'], `${a} + ${b} = ${a + b} g.`, {unit:'g', helper:panel(bmComp(['Flour', a], ['Sugar', a + b], 'b'))});
 },
 m2_volume(d){
   if (d <= 2){ const max = pick([5, 10]), l = rand(1, max - 1); return nq('How much water is in the beaker?', l, ['Look at the top of the water.', 'Read the number on the scale next to it.'], `The water reaches ${l} ℓ.`, {unit:'ℓ', visual:panel(beakerSVG(l, max))}); }
@@ -3925,7 +4134,7 @@ m2_graphs(d){
 };
 const UNITS2 = [
   {id:'v1', title:'Numbers to 1000', color:'#4E9F2F', skills:['m2_count', 'm2_place', 'm2_words', 'm2_compare', 'm2_pattern', 'm2_oddeven']},
-  {id:'v2', title:'Add & Subtract to 1000', color:'#3C7FD8', skills:['m2_addmental', 'm2_add', 'm2_sub', 'm2_wp']},
+  {id:'v2', title:'Add & Subtract to 1000', color:'#3C7FD8', skills:['m2_addmental', 'm2_add', 'm2_sub', 'm2_model', 'm2_wp', 'm2_wp2']},
   {id:'v3', title:'Times Tables', color:'#C9503B', skills:['m2_tables', 'm2_mult', 'm2_div', 'm2_mdwp']},
   {id:'v4', title:'Fractions', color:'#D9623B', skills:['m2_frac', 'm2_fraccmp', 'm2_fracadd']},
   {id:'v5', title:'Money', color:'#C98A06', skills:['m2_money', 'm2_moneywp']},
@@ -3945,6 +4154,8 @@ const SK2M = {
   m2_add:mk2('Addition', '+', 'Add within 1000 with regrouping', ['Start with the ones.', '10 ones = 1 ten; 10 tens = 1 hundred.'], () => column3(256, 178, '+'), 'Carry when you get 10 or more'),
   m2_sub:mk2('Subtraction', '−', 'Subtract within 1000 with regrouping', ['Start with the ones.', 'Not enough? Change 1 ten into 10 ones.'], () => column3(432, 158, '−'), 'Regroup when you need to'),
   m2_wp:mk2('Word problems', '?', 'Solve 1-step and 2-step word problems', ['Read twice. Find what you need to find.', 'Draw bars to show the parts and the whole.'], () => '<div class="bigemo">📖</div>', 'Draw a model'),
+  m2_model:mk2('Bar models', '🧱', 'Read and choose part-whole and comparison models', ['One long bar is the whole. Cut it into parts.', 'To compare, draw two bars. The extra bit is the difference.'], () => bmPart([120, 80], 'w'), 'part + part = whole'),
+  m2_wp2:mk2('2-step problems', '👣', 'Solve 2-step word problems with addition and subtraction', ['Some problems hide a first question. Find it and answer it first.', 'Write one number sentence for each step.'], () => '<div class="seq"><span>Step 1</span><span>→</span><span>Step 2</span></div>', 'One step at a time'),
   m2_tables:mk2('Times tables', '×', 'Multiplication tables of 2, 3, 4, 5 and 10', ['Count in 2s, 3s, 4s, 5s and 10s.', 'If you know 4 × 5, then 5 × 4 is the same.'], () => '<div class="seq"><span>3</span><span>6</span><span>9</span><span>12</span></div>', 'Counting in 3s'),
   m2_mult:mk2('Multiply', '⊞', 'Multiplication as equal groups and arrays', ['groups × number in each group', 'An array has rows and columns.'], () => plates(3, 4, '🍓'), '3 × 4 = 12'),
   m2_div:mk2('Divide', '÷', 'Division as sharing and grouping', ['Sharing: give one each, again and again.', 'Use the times table backwards.'], () => tray(12, '🍪'), '12 ÷ 3 = 4'),
@@ -4226,7 +4437,7 @@ ZH_UNITS.splice(0, ZH_UNITS.length, ...ZH_UNITS.filter(u => !u.skills.some(s => 
 /* ---------- grades ---------- */
 SUBJECTS.forEach(x => { x.grade = 1; });
 SUBJECTS.push({id:'math2', label:'Maths', grade:2, units:UNITS2}, {id:'en2', label:'English', grade:2, units:EN_UNITS2}, {id:'zh2', label:'华文', grade:2, units:ZH_UNITS2});
-Object.assign(GEN, GEN2, GEN2E, GEN_ZH2);
+Object.assign(GEN, GEN2, GEN_WP, GEN2E, GEN_ZH2);
 Object.assign(SK, SK2M, SK2E, SK2Z);
 Object.keys(SK2M).concat(Object.keys(SK2E), Object.keys(SK2Z)).forEach(id => { TIPS[id] = SK[id].tips; });
 const gradeOfSub = sid => (SUBJECTS.find(x => x.id === sid) || {grade:1}).grade;
@@ -4253,7 +4464,7 @@ function gradeTabs(){
   let last = 0;
   document.addEventListener('touchend', e => {
     const now = Date.now(), tg = e.target;
-    if (tg.closest && tg.closest('input, textarea, select, .hzwrap, .freepad')) { last = now; return; }
+    if (tg.closest && tg.closest('input, textarea, select, .hzwrap, .freepad, .skpad')) { last = now; return; }
     if (now - last < 350){
       e.preventDefault();
       const b = tg.closest && tg.closest('button, .choice, .tile, .slot, .node, label, a, [data-close]');
@@ -5150,7 +5361,8 @@ function streakNow(){ return (S.streak.last === today() || S.streak.last === yes
 const GOAL = 50;
 const totalStars = (ids = ALLSK()) => ids.reduce((s, id) => s + (S.skills[id] ? S.skills[id].lvl : 0), 0);
 const isXZ = id => /^zh_xz_/.test(id);
-const unlocked = id => { if (S.settings.unlockAll) return true; if (isXZ(id)) return sk(id.replace('zh_xz_', 'zh_rz_')).lvl >= 1; const o = orderOf(subOf(id).id).filter(x => !isXZ(x)), i = o.indexOf(id); return i === 0 || sk(o[i - 1]).lvl >= 1; };
+const unlocked = id => { if (S.settings.unlockAll) return true; if (isXZ(id)) return sk(id.replace('zh_xz_', 'zh_rz_')).lvl >= 1; const o = orderOf(subOf(id).id).filter(x => !isXZ(x)), i = o.indexOf(id); return i === 0 || sk(o[i - 1]).lvl >= 1 || o.slice(i).some(x => sk(x).lvl >= 1) || (ADDED_SK.includes(o[i - 1]) && unlocked(o[i - 1])); };
+const ADDED_SK = ['m2_model', 'm2_wp2'];   // skills added after launch never lock what was already open
 const STATUS = ['Not started', 'Started', 'Practised', 'Mastered'];
 
 /* ================= home (trail) ================= */
@@ -5173,6 +5385,7 @@ function renderHome(){
   home.append(hub, pathc);
   hub.append(hello);
   hub.append(palCard());
+  { const qc = questCard(); if (qc) hub.append(qc); }
   { const bc = bossCard(); if (bc) hub.append(bc); }
   if (SUB.id.startsWith('zh')) hub.append(cbCard());
   if (!SUB.id.startsWith('math')) hub.append(sbCard(SUB.id));
@@ -5378,7 +5591,7 @@ function renderShop(){
   });
   const tasks = ensureTasks();
   m.append(el('div', 'tierh', 'MORE WAYS TO EARN K COINS'));
-  m.append(el('div', 'histlist', `<div><span style="color:inherit">🧮 Finish a maths lesson</span><span class="plus">+10 or more</span></div>` + tasks.map(t => `<div><span style="color:inherit">${esc(t.e)} ${esc(t.n)}</span><span class="plus">+${t.v}</span></div>`).join('') + '<div><span style="color:inherit">Ask a grown-up when you finish a task!</span><span></span></div>'));
+  m.append(el('div', 'histlist', `<div><span style="color:inherit">🧮 Finish a maths lesson</span><span class="plus">+10 or more</span></div>` + tasks.map(t => `<div><span style="color:inherit">${esc(t.e)} ${esc(t.n)}</span><span class="plus">+${t.v}</span></div>`).join('') + '<div><span style="color:inherit">Finished one? Tap Real-world quests on the home page!</span><span></span></div>'));
   m.append(el('div', '', '<div style="height:20px"></div>'));
   const hist = (S.redeemed || []).filter(h => !h.refunded).slice(0, 10);
   if (hist.length){
@@ -5486,30 +5699,116 @@ function editReward(item){
   });
 }
 
+/* ---------- real-world quests: off-screen tasks; a grown-up confirms; pays K Coins + berries for the buddy ---------- */
+const tkB = t => t.b == null ? 1 : t.b, tkMax = t => t.max || 1;
+const tkDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const tkFmt = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+function tkDay(){
+  if (!S.taskDay || S.taskDay.date !== today()) S.taskDay = {date:today(), done:{}, wait:(S.taskDay && S.taskDay.wait) || {}};
+  const ids = ensureTasks().map(t => t.id); Object.keys(S.taskDay.wait).forEach(k => { if (!ids.includes(k)) delete S.taskDay.wait[k]; });
+  return S.taskDay;
+}
+function tkWeek(id){
+  const d = tkDate(today()), dow = (d.getDay() + 6) % 7, H = (S.taskHist || {})[id] || [], out = [];
+  for (let i = 0; i < 7; i++){ const x = new Date(d); x.setDate(d.getDate() - dow + i); const s = tkFmt(x); out.push({s, on:H.includes(s), now:i === dow, later:i > dow}); }
+  return out;
+}
+const tkWeekHTML = id => `<div class="qwk" aria-label="This week">${tkWeek(id).map((x, i) => `<i class="${x.on ? 'on' : ''}${x.now ? ' now' : ''}${x.later ? ' later' : ''}">${'MTWTFSS'[i]}</i>`).join('')}</div>`;
+function taskAward(t, day){
+  day = day || today();
+  const D = tkDay(), P = palState(), b = tkB(t);
+  S.coins = (S.coins || 0) + t.v; logCoins(t.v, `Task: ${t.n}`); S.coinLog[0].task = t.id;
+  if (b){ P.berries = (P.berries || 0) + b; if (P.buddy) addFr(P.buddy, 2); }
+  if (day === D.date) D.done[t.id] = (D.done[t.id] || 0) + 1;
+  S.taskHist = S.taskHist || {}; const H = S.taskHist[t.id] = S.taskHist[t.id] || [];
+  let bonus = 0;
+  if (!H.includes(day)){
+    H.push(day); H.sort(); if (H.length > 40) H.splice(0, H.length - 40);
+    const wk = tkWeek(t.id); S.taskBonus = S.taskBonus || {};
+    if (wk.some(x => x.s === day) && wk.filter(x => x.on).length >= 5 && S.taskBonus[t.id] !== wk[0].s){ S.taskBonus[t.id] = wk[0].s; bonus = 3; P.berries = (P.berries || 0) + 3; }
+  }
+  delete D.wait[t.id];
+  save(); return {b, bonus};
+}
+function tkBadge(){ const b = $('#setBtn'); if (b) b.classList.toggle('dot', Object.keys(tkDay().wait).length > 0); }
+function questCard(){
+  const list = ensureTasks(); if (!list.length) return null;
+  const D = tkDay(), isDone = t => (D.done[t.id] || 0) >= tkMax(t), done = list.filter(isDone).length, wait = list.filter(t => D.wait[t.id] && !isDone(t)).length;
+  const c = el('div', 'reviewcard qhome' + (done ? ' won' : ''));
+  c.innerHTML = `<div><small>🌟 REAL-WORLD QUESTS</small><h3>${done ? `${done} done today!` : wait ? 'Waiting for a grown-up' : 'Did a quest today?'}</h3><div class="qmini">${list.slice(0, 8).map(t => `<span class="${isDone(t) ? 'ok' : D.wait[t.id] ? 'wait' : ''}">${esc(t.e)}</span>`).join('')}</div></div>`;
+  const b = el('button', 'btn ' + (done === list.length ? 'dark' : 'go'), 'OPEN'); b.onclick = () => { sfx.tap(); questModal(); };
+  c.append(b); return c;
+}
+function questModal(){
+  const list = ensureTasks(), D = tkDay(), P = palState(), buddy = P.buddy ? palName(P.buddy, P.own[P.buddy].form) : '';
+  openModal(`<h3>🌟 Real-world quests</h3><div class="sub">Do these away from the screen. A grown-up checks, then you get K Coins${buddy ? ` and berries for ${esc(buddy)}` : ' and berries'}. Do one on 5 days in a week for a bonus!</div><div class="qlist" id="qList"></div><div class="acts"><button class="btn dark" data-close>Close</button></div>`, c => {
+    const box = c.querySelector('#qList');
+    list.forEach(t => {
+      const n = D.done[t.id] || 0, full = n >= tkMax(t), wait = !!D.wait[t.id] && !full;
+      const r = el('div', 'qrow' + (full ? ' done' : wait ? ' wait' : ''), `<span class="em">${esc(t.e)}</span><div class="an"><b>${esc(t.n)}</b><small>${icon('kcoin', 2)} +${t.v}${tkB(t) ? ` · 🍓 +${tkB(t)}` : ''}${tkMax(t) > 1 ? ` · ${n}/${tkMax(t)} today` : ''}</small>${tkWeekHTML(t.id)}</div>`);
+      if (full) r.append(el('span', 'qst ok', '✓ DONE'));
+      else { const b = el('button', 'btn small ' + (wait ? 'warm' : 'go'), wait ? '⏳ ASKED' : 'I DID IT'); b.onclick = () => { sfx.tap(); questAsk(t); }; r.append(b); }
+      box.append(r);
+    });
+  });
+}
+function questAsk(t){
+  if (!S.pin){
+    openModal(`<h3>Almost!</h3><div class="sub">Ask a grown-up to set a secret code first. They can do it with the gear button.</div><div class="acts"><button class="btn dark" data-close>OK</button></div>`);
+    return;
+  }
+  openModal(`<h3>${esc(t.e)} ${esc(t.n)}</h3><div class="sub">Well done for doing it! A grown-up needs to check before you get your reward.</div><div class="acts"><button class="btn" id="qLater">TELL THEM LATER</button><button class="btn go" id="qNow">GROWN-UP IS HERE</button></div>`, c => {
+    c.querySelector('#qLater').onclick = () => { const D = tkDay(); D.wait[t.id] = D.wait[t.id] || today(); save(); closeModal(); render(); banner('⏳ Kibi will tell a grown-up!', '', 1600); };
+    c.querySelector('#qNow').onclick = () => askPin('Grown-up: is this done?', () => questDone(t, (tkDay().wait[t.id]) || today()));
+  });
+}
+function questDone(t, day){
+  const P = palState(), r = taskAward(t, day), id = P.buddy, o = id && P.own[id];
+  sfx.win(); confetti(); render();
+  openModal(`<div style="display:flex;justify-content:center;gap:10px;align-items:flex-end">${kibi('happy', {scale:5})}${o ? palSprite(id, o.form, 4) : ''}</div><h3 style="text-align:center">Quest done!</h3><div class="sub" style="text-align:center;font-size:19px">${esc(t.e)} ${esc(t.n)}</div><div class="qgain"><span>${icon('kcoin', 3)} +${t.v}</span>${r.b ? `<span>🍓 +${r.b}</span>` : ''}${r.b && o ? `<span>♥ +2</span>` : ''}</div>${r.bonus ? `<div class="lvlup">5 days this week! Habit bonus: 🍓 +${r.bonus}</div>` : ''}<div class="acts"><button class="btn go" data-close>HOORAY</button></div>`);
+}
+
 function adminTasks(body){
-  const list = ensureTasks();
-  body.append(el('p', 'small', 'When your child finishes a task, tap its button to give the K Coins. Your child can see this list in the shop under “More ways to earn”.'));
+  const list = ensureTasks(), D = tkDay();
+  body.append(el('p', 'small', 'Tasks your child does away from the screen. Your child taps “I did it” in Real-world quests on the home page and you confirm with the code, or you tap the button here. Each task pays K Coins and berries for the buddy. The same task on 5 days in a week pays 3 bonus berries.'));
+  const waiting = list.filter(t => D.wait[t.id]);
+  if (waiting.length){
+    body.append(el('div', 'tierh', 'YOUR CHILD SAYS THESE ARE DONE'));
+    const wb = el('div', 'adminlist');
+    waiting.forEach(t => {
+      const r = el('div', 'arow trow', `<span class="em">${esc(t.e)}</span><div class="an"><b>${esc(t.n)}</b><small>Asked ${D.wait[t.id] === today() ? 'today' : fmtDate(tkDate(D.wait[t.id]).toISOString())}</small></div>`);
+      const yes = el('button', 'btn go small', 'Yes, done'); yes.onclick = () => { taskAward(t, D.wait[t.id]); sfx.good(); renderAdmin(); renderStats(); tkBadge(); };
+      const no = el('button', 'btn small', 'Not yet'); no.onclick = () => { delete D.wait[t.id]; save(); renderAdmin(); tkBadge(); };
+      r.append(yes, no); wb.append(r);
+    });
+    body.append(wb);
+  }
   const top = el('div', 'admintop'); const add = el('button', 'btn go', '+ Add task'); add.onclick = () => editTask(null); top.append(add); body.append(top);
   const box = el('div', 'adminlist');
   if (!list.length) box.append(el('div', 'small', 'No tasks yet.'));
   list.forEach(t => {
-    const r = el('div', 'arow trow', `<span class="em">${esc(t.e)}</span><div class="an"><b>${esc(t.n)}</b><small>Done today: ${(S.coinLog || []).filter(l => l.task === t.id && l.d.slice(0, 10) === new Date().toISOString().slice(0, 10)).length}</small></div>`);
-    const give = el('button', 'btn go small', `+${t.v} K Coins`);
-    give.onclick = () => { S.coins = (S.coins || 0) + t.v; logCoins(t.v, `Task: ${t.n}`); S.coinLog[0].task = t.id; save(); sfx.good(); renderAdmin(); renderStats(); };
+    const r = el('div', 'arow trow', `<span class="em">${esc(t.e)}</span><div class="an"><b>${esc(t.n)}</b><small>Done today: ${D.done[t.id] || 0}${tkMax(t) > 1 ? ` of ${tkMax(t)}` : ''} · this week: ${tkWeek(t.id).filter(x => x.on).length} day${tkWeek(t.id).filter(x => x.on).length === 1 ? '' : 's'}</small></div>`);
+    const give = el('button', 'btn go small', `+${t.v} K${tkB(t) ? ` · 🍓${tkB(t)}` : ''}`);
+    give.setAttribute('aria-label', `Give ${t.v} K Coins for ${t.n}`);
+    give.onclick = () => { taskAward(t); sfx.good(); renderAdmin(); renderStats(); tkBadge(); };
     const ed = el('button', 'btn small', 'Edit'); ed.onclick = () => editTask(t);
     r.append(give, ed); box.append(r);
   });
   body.append(box);
 }
 function editTask(item){
-  const d = item ? Object.assign({}, item) : {id:'t' + Date.now(), e:'🎹', n:'', v:5};
+  const d = item ? Object.assign({}, item) : {id:'t' + Date.now(), e:'🎹', n:'', v:5, b:1, max:1};
+  if (d.b == null) d.b = 1; if (!d.max) d.max = 1;
   openModal(`<h3>${item ? 'Edit task' : 'New task'}</h3>
     <div class="field"><span class="flab">Picture</span><div class="emopick">${EMOJIS.map(e => `<button class="emo${e === d.e ? ' on' : ''}" data-e="${e}" aria-label="Picture ${e}">${e}</button>`).join('')}</div></div>
     <div class="field"><label class="flab" for="tName">Task</label><input id="tName" maxlength="60" value="${esc(d.n)}" placeholder="e.g. Practise spelling words"></div>
     <div class="field"><label class="flab" for="tVal">K Coins for doing it</label><div class="pricerow"><button class="pm" data-d="-5">−5</button><button class="pm" data-d="-1">−1</button><input id="tVal" type="number" min="1" max="999" value="${d.v}"><button class="pm" data-d="1">+1</button><button class="pm" data-d="5">+5</button></div></div>
+    <div class="field"><span class="flab">Berries for the buddy 🍓</span><div class="seg" id="tBer">${[0, 1, 2, 3].map(n => `<button data-v="${n}" class="${n === d.b ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <div class="field"><span class="flab">How many times a day</span><div class="seg" id="tMax">${[1, 2, 3].map(n => `<button data-v="${n}" class="${n === d.max ? 'on' : ''}">${n}</button>`).join('')}</div></div>
     <div class="ferr" id="tErr"></div>
     <div class="acts">${item ? '<button class="btn ghost" id="tDel">Delete</button>' : ''}<button class="btn" data-close>Cancel</button><button class="btn go" id="tSave">Save</button></div>`, c => {
     c.querySelectorAll('.emo').forEach(b => b.onclick = () => { d.e = b.dataset.e; c.querySelectorAll('.emo').forEach(x => x.classList.toggle('on', x === b)); });
+    [['#tBer', 'b'], ['#tMax', 'max']].forEach(([s, k]) => c.querySelectorAll(s + ' button').forEach(b => b.onclick = () => { d[k] = +b.dataset.v; c.querySelectorAll(s + ' button').forEach(x => x.classList.toggle('on', x === b)); }));
     const val = c.querySelector('#tVal');
     c.querySelectorAll('.pm').forEach(b => b.onclick = () => { val.value = Math.max(1, Math.min(999, (parseInt(val.value, 10) || 0) + +b.dataset.d)); });
     c.querySelector('#tSave').onclick = () => {
@@ -5694,7 +5993,7 @@ function renderMap(){
   });
 }
 function show(v){ view = v; ['home', 'map', 'shop', 'admin'].forEach(k => { $('#' + k).hidden = v !== k; }); render(); window.scrollTo(0, 0); }
-function render(){ if (view === 'map') renderMap(); else if (view === 'shop') renderShop(); else if (view === 'admin') renderAdmin(); else renderHome(); renderStats(); }
+function render(){ if (view === 'map') renderMap(); else if (view === 'shop') renderShop(); else if (view === 'admin') renderAdmin(); else renderHome(); renderStats(); tkBadge(); }
 $('#mapBtn').onclick = () => show(view === 'map' ? 'home' : 'map');
 $('#shopBtn').onclick = () => show(view === 'shop' ? 'home' : 'shop');
 
@@ -5807,10 +6106,12 @@ function makeQ(id, d){
   for (let tries = 0; tries < 12; tries++){
     const q = genQ(id, d);
     q.skill = id; q.key = q.prompt + '|' + JSON.stringify(q.answer) + '|' + (q.visual || '').length;
-    if (!LS || !LS.keys.has(q.key)) { if (LS) LS.keys.add(q.key); return q; }
+    if (!LS || !LS.keys.has(q.key)) { if (LS) LS.keys.add(q.key); return tagWP(q); }
   }
-  return Object.assign(genQ(id, d), {skill:id});
+  return tagWP(Object.assign(genQ(id, d), {skill:id}));
 }
+/* a maths story sum gets the drawing pad */
+function tagWP(q){ if (q.wp == null) q.wp = q.kind === 'number' && !q.visual && /^math/.test((subOf(q.skill) || {}).id || '') && !/___/.test(q.prompt) && q.prompt.split(' ').length >= 10; return q; }
 function startLesson(id, o = {}){
   if (id && !o.skipLearn && !o.lvl && !sk(id).learned && sk(id).lvl === 0){ startLearn(id); return; }
   const N = id ? 6 : 8;
@@ -5845,13 +6146,17 @@ function showQ(demo){
   const pr = el('div', 'prompt'); const p = el('p'); if (q.promptHTML) p.innerHTML = q.promptHTML; else p.textContent = q.prompt;
   const sayB = el('button', 'say', icon('speaker', 3)); sayB.setAttribute('aria-label', 'Read the question aloud'); sayB.onclick = () => { q.audio = true; speak(q.say || q.prompt, q.lang); };
   pr.append(p, sayB); head.append(pr);
-  const grid = el('div', 'qgrid' + (q.visual ? '' : ' solo'));
+  const skWide = q.wp && !demo && !matchMedia('(orientation:landscape) and (max-height:500px)').matches;
+  const grid = el('div', 'qgrid' + (q.visual || skWide ? '' : ' solo'));
   const vis = el('div', 'qvis', q.visual || '');
   const ans = el('div', 'qans');
   grid.append(vis, ans);
   const hb = el('div', 'hintbox'); hb.id = 'hintbox'; hb.hidden = true;
   wrap.append(head, grid, hb);
+  if (q.steps){ const sb = el('div', 'stepbox'); sb.id = 'stepbox'; head.after(sb); }
   body.append(wrap);
+  if (q.steps) drawSteps(q);
+  if (q.wp && !demo){ if (skWide) vis.append(skSlot(q)); else { const db = el('button', 'say', '✏️'); db.setAttribute('aria-label', 'Draw a model'); db.onclick = () => { sfx.tap(); skOpen(q); }; pr.append(db); } }
   buildAnswer(q, ans);
   $('#hintBtn').disabled = false;
   if (LS.mode === 'boss') wrap.prepend(bossArena());
@@ -5955,6 +6260,94 @@ function showHint(fromWrong){
 $('#hintBtn').onclick = () => { sfx.tap(); { const q0 = LS.queue[LS.i]; if (!q0.tries && !q0.usedHint) q0.hintBefore = true; q0.usedHint = true; } const h = showHint(false); const q = LS.queue[LS.i]; speak(h.say, q.lang); };
 
 
+/* ================= word problems: one step at a time, and a pad to draw the model ================= */
+function drawSteps(q){
+  const sb = $('#stepbox'); if (!sb || !q.steps) return;
+  sb.innerHTML = q.steps.map((s, i) => i < q.stepI
+    ? `<div class="stp done"><b>✓</b><div><small>STEP ${i + 1}</small>${s.ask} <span class="wk">${s.work}</span></div></div>`
+    : i === q.stepI ? `<div class="stp now"><b>${i + 1}</b><div><small>STEP ${i + 1} OF ${q.steps.length}</small>${s.ask}</div></div>` : '').join('');
+  q.say = `${q.prompt} Step ${q.stepI + 1}. ${q.steps[q.stepI].ask}`;
+}
+function stepAdvance(q){
+  q.stepI++;
+  const s = q.steps[q.stepI];
+  q.answer = s.answer; q.hints = s.hints; q.helper = s.helper || ''; q.unit = s.unit || ''; q.pre = s.pre || '';
+  LS.num = ''; LS.hintLvl = 0;
+  const hb = $('#hintbox'); hb.hidden = true; hb.innerHTML = '';
+  const nb = $('#numbox'); if (nb) nb.classList.remove('yes');
+  sfx.good(); drawSteps(q); drawNum(); updateCheck();
+  fxAnim($('#stepbox'), 'bump', 300);
+  speak(s.ask, q.lang);
+}
+const SKW = 800;   // strokes are stored on an 800-wide page so they redraw at any size
+function skPaint(ctx, w, strokes){
+  const k = w / SKW;
+  strokes.forEach(s => {
+    ctx.save();
+    if (s.t === 'bar'){ ctx.strokeStyle = '#1B2A4A'; ctx.lineWidth = Math.max(2, 4 * k); ctx.strokeRect(60 * k, s.y * k, 680 * k, 74 * k); ctx.restore(); return; }
+    ctx.globalCompositeOperation = s.t === 'e' ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = s.c || '#1B2A4A'; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = Math.max(1.5, (s.t === 'e' ? 34 : 5) * k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const p = s.p;
+    if (p.length === 2){ ctx.beginPath(); ctx.arc(p[0] * k, p[1] * k, ctx.lineWidth / 2, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.moveTo(p[0] * k, p[1] * k); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i] * k, p[i + 1] * k); ctx.stroke(); }
+    ctx.restore();
+  });
+}
+function skImage(q, w){
+  const S0 = q.sk; if (!S0 || !S0.strokes.length) return '';
+  let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+  S0.strokes.forEach(s => { if (s.t === 'e') return; const p = s.t === 'bar' ? [60, s.y, 740, s.y + 74] : s.p; for (let i = 0; i < p.length; i += 2){ x1 = Math.min(x1, p[i]); x2 = Math.max(x2, p[i]); y1 = Math.min(y1, p[i + 1]); y2 = Math.max(y2, p[i + 1]); } });
+  if (x2 < x1) return '';
+  x1 = Math.max(0, x1 - 24); y1 = Math.max(0, y1 - 24); x2 = Math.min(SKW, x2 + 24); y2 += 24;
+  const bw = Math.max(x2 - x1, 360), bh = Math.max(y2 - y1, 120), k = w / bw, h = Math.round(bh * k);
+  const a = document.createElement('canvas'), b = document.createElement('canvas');
+  a.width = b.width = w; a.height = b.height = h;
+  const c = a.getContext('2d'); c.translate(-x1 * k, -y1 * k); skPaint(c, bw * k / (bw / SKW), S0.strokes);
+  const g = b.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(a, 0, 0);
+  return b.toDataURL('image/png');
+}
+function skSlot(q){
+  const d = el('button', 'skslot'); d.id = 'skslot'; d.setAttribute('aria-label', 'Draw a model');
+  const fill = () => { const src = skImage(q, 480); d.classList.toggle('has', !!src); d.innerHTML = src ? `<img alt="Your drawing" src="${src}"><small>MY MODEL · tap to draw more</small>` : `<span class="skic">✏️</span><b>DRAW A MODEL</b><small>Bars help you see the problem</small>`; };
+  d.onclick = () => { sfx.tap(); skOpen(q, fill); };
+  fill(); return d;
+}
+function skOpen(q, onDone){
+  const S0 = q.sk = q.sk || {strokes:[]};
+  const ov = el('div', 'skov');
+  ov.innerHTML = `<div class="skhead"><p></p><button class="btn go small" id="skDone">DONE ✓</button></div><div class="skpad"><canvas></canvas></div>
+    <div class="sktools"><button data-t="p" data-c="#1B2A4A" class="on" aria-label="Blue pen"><i style="background:#1B2A4A"></i>Pen</button><button data-t="p" data-c="#D8432E" aria-label="Red pen"><i style="background:#D8432E"></i>Red</button><button data-t="e" aria-label="Eraser">🧽 Rub</button><button data-a="bar" aria-label="Add a bar">▭ Bar</button><button data-a="undo" aria-label="Undo">↩ Undo</button><button data-a="clear" aria-label="Clear all">🗑 Clear</button></div>`;
+  ov.querySelector('.skhead p').textContent = q.prompt + (q.steps ? ` · Step ${q.stepI + 1}: ${q.steps[q.stepI].ask}` : '');
+  document.body.append(ov);
+  const pad = ov.querySelector('.skpad'), cv = ov.querySelector('canvas'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, tool = {t:'p', c:'#1B2A4A'}, cur = null, pid = null, penOnly = false;
+  const size = () => { const r = pad.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = Math.max(10, Math.floor(r.width)); H = Math.max(10, Math.floor(r.height)); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (!S0.strokes.length || !S0.ar) S0.ar = H / W; redraw(); };
+  const redraw = () => { ctx.clearRect(0, 0, W, H); skPaint(ctx, W, S0.strokes); };
+  const pt = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / W * SKW * 10) / 10, Math.round((e.clientY - r.top) / W * SKW * 10) / 10]; };
+  cv.addEventListener('pointerdown', e => {
+    if (cur) return; if (e.pointerType === 'pen') penOnly = true; else if (penOnly && e.pointerType === 'touch') return;
+    e.preventDefault(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) {}
+    cur = {t:tool.t, c:tool.c, p:pt(e)}; skPaint(ctx, W, [cur]);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!cur || e.pointerId !== pid) return; e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; const list = evs.length ? evs : [e];
+    list.forEach(ev => { const [x, y] = pt(ev), n = cur.p.length; if (Math.abs(x - cur.p[n - 2]) + Math.abs(y - cur.p[n - 1]) < 1.5) return; cur.p.push(x, y); skPaint(ctx, W, [{t:cur.t, c:cur.c, p:cur.p.slice(-4)}]); });
+  });
+  const end = e => { if (!cur || (e && e.pointerId !== pid)) return; S0.strokes.push(cur); cur = null; pid = null; q.drew = true; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  ov.querySelectorAll('.sktools button').forEach(b => b.onclick = () => {
+    sfx.tap();
+    if (b.dataset.t){ tool = {t:b.dataset.t, c:b.dataset.c}; ov.querySelectorAll('.sktools button[data-t]').forEach(x => x.classList.toggle('on', x === b)); return; }
+    if (b.dataset.a === 'undo') S0.strokes.pop();
+    else if (b.dataset.a === 'clear') S0.strokes.length = 0;
+    else { const n = S0.strokes.filter(s => s.t === 'bar').length, maxY = SKW * (H / W) - 90; S0.strokes.push({t:'bar', y:Math.min(maxY, 50 + (n % 4) * 120)}); q.drew = true; }
+    redraw();
+  });
+  const onR = () => size(); window.addEventListener('resize', onR);
+  ov.querySelector('#skDone').onclick = () => { sfx.tap(); window.removeEventListener('resize', onR); ov.remove(); if (onDone) onDone(); };
+  size();
+}
 /* ================= guessing & struggle: notice it, teach it, practise it ================= */
 function teachIt(q){
   q.guess = true; q.usedHint = true; q.taught = true;
@@ -5963,8 +6356,9 @@ function teachIt(q){
   if (q.kind === 'choice') document.querySelectorAll('.choice').forEach(b => { b.disabled = true; if (b.dataset.v === String(q.answer)) b.classList.add('yes'); });
   else if (q.kind === 'number'){ LS.num = String(q.answer); drawNum(); $('#numbox').classList.add('yes'); }
   else if (q.kind === 'order'){ LS.order = q.answer.map(a => q.tiles.indexOf(a)); drawOrder(); }
-  const steps = (q.hints || []).map(h => typeof h === 'string' ? h : h.h);
-  const html = `<div class="teachbox">${steps.map((h, i) => `<div class="tstep"><b>${i + 1}</b><div>${h}</div></div>`).join('')}<div class="tstep ans"><b>✓</b><div>${q.explain || ''}</div></div></div>`;
+  const steps = q.steps ? q.steps.map(s => `${s.ask} <b>${s.work}</b>`) : (q.hints || []).map(h => typeof h === 'string' ? h : h.h);
+  const tmodel = q.wp && q.helper && /class="big bm"/.test(q.helper) ? `<div class="tstep"><b>▭</b><div>${q.helper}</div></div>` : '';
+  const html = `<div class="teachbox">${steps.map((h, i) => `<div class="tstep"><b>${i + 1}</b><div>${h}</div></div>`).join('')}${tmodel}<div class="tstep ans"><b>✓</b><div>${q.explain || ''}</div></div></div>`;
   const zh = q.lang === 'zh';
   // a fresh question of the same kind right after, so the new idea is used at once
   const d = q.lvl != null ? q.lvl : (LS.mode === 'challenge' ? LS.adv : sk(q.skill).lvl);
@@ -6013,6 +6407,7 @@ function check(){
   const tNow = Date.now(), gap = tNow - (q.lastTry || q.t0); q.lastTry = tNow;
   if (!ok){ q.wrongs = (q.wrongs || 0) + 1; if (gap < 3500 && (q.wrongs || 0) >= 2) q.rapid = true; }
   if (q.fastWrong || (q.kind === 'choice' && (q.wrongs || 0) >= 2) || q.rapid) q.guess = true;
+  if (ok && q.steps && q.stepI < q.steps.length - 1){ stepAdvance(q); return; }
   if (LS.mode === 'test'){
     if (q.kind === 'choice') document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === String(LS.sel)) b.classList.add(ok ? 'yes' : 'no'); });
     if (q.kind === 'number' && ok) $('#numbox').classList.add('yes');
@@ -6034,7 +6429,7 @@ function check(){
     if (q.kind === 'number') $('#numbox').classList.add('yes');
     sfx.good2(first ? LS.combo - 1 : 0); if (LS.mode === 'boss') bossHit(first); progress(); fxAnswer(q, true, first);
     const praise = q.lang === 'zh' ? (first ? pick(['太棒了！', '答对了！', '真厉害！', '好极了！']) : pick(['你想出来了！', '不放弃，真棒！', '对了！'])) : first ? pick(['Great job!', 'Awesome!', 'You got it!', 'Super!', 'Brilliant!', 'Nice thinking!']) : pick(['You worked it out!', 'Well done for not giving up!', 'Yes! Good thinking!']);
-    sheet('good', praise + (LS.combo >= 3 ? ` ${LS.combo} in a row!` : ''), q.explain, [['CONTINUE', 'go primarykey', next]]);
+    sheet('good', praise + (LS.combo >= 3 ? ` ${LS.combo} in a row!` : ''), q.explain + (q.drew ? '<br>✏️ You drew a model first. That is how maths champions think!' : ''), [['CONTINUE', 'go primarykey', next]]);
   } else {
     LS.wrongNow++; LS.combo = 0; sfx.think();
     if (LS.mode !== 'learn' && LS.mode !== 'boss' && !q.dict && q.kind !== 'write' && (q.kind === 'choice' ? LS.wrongNow >= 2 : LS.wrongNow >= 3)){ teachIt(q); return; }
@@ -6049,6 +6444,7 @@ function check(){
       return;
     }
     const hint = showHint(true); q.usedHint = true;
+    if (q.wp && !q.drew && LS.wrongNow === 1){ hint.html += '<br>✏️ Try drawing a model. It helps you see the problem.'; const ss = $('#skslot'); if (ss) fxAnim(ss, 'bump', 400); }
     const btns = [['TRY AGAIN', 'warm primarykey', () => { $('#sheet').hidden = true; $('#lfoot').hidden = false; updateCheck(); }]];
     if (LS.wrongNow >= 2 && LS.skips < 2) btns.push(['Skip for now', 'ghost', skip]);
     sheet('think', q.lang === 'zh' ? pick(['再想一想！', '没关系，看看提示！', '差一点点！']) : pick(['Not yet! Let’s think.', 'Good try! Here’s a clue.', 'Almost! Let’s look again.']), hint.html, btns);
@@ -6171,7 +6567,7 @@ function confetti(){
 }
 
 /* expose for testing */
-window.__P1 = {GEN, ORDER, SK, advQ, ADV}; window.__T = {sbOpen, sbS, teachIt, rescue, recommend, alerts, cbOpen, cbS, cbPlan, cbTab, ALLSK, SUBJECTS, playPal, startBoss, palDetail, storyModal, cardModal, feedPal, petPal, nameModal, palGain, palShow, palState, palBook, hzData, startDict, paperDict, dictLists, startLesson, startLearn, startTest, nodeSheet, endLesson, show, rec, makeQ, save, key, updateCheck, UNITS, get LS(){ return LS; }, set LS(v){ LS = v; }, get S(){ return S; }};
+window.__P1 = {GEN, ORDER, SK, advQ, ADV}; window.__T = {showQ, skOpen, questModal, taskAward, tkWeek, sbOpen, sbS, teachIt, rescue, recommend, alerts, cbOpen, cbS, cbPlan, cbTab, ALLSK, SUBJECTS, playPal, startBoss, palDetail, storyModal, cardModal, feedPal, petPal, nameModal, palGain, palShow, palState, palBook, hzData, startDict, paperDict, dictLists, startLesson, startLearn, startTest, nodeSheet, endLesson, show, rec, makeQ, save, key, updateCheck, UNITS, get LS(){ return LS; }, set LS(v){ LS = v; }, get S(){ return S; }};
 
 render();
 setTimeout(connectRemote, 0);
