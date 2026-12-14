@@ -1104,6 +1104,31 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
   .skslot{min-height:0;padding:8px 12px;flex-direction:row}.skslot small{display:none}.skslot.has img{max-height:20dvh}
   .skhead p{max-height:15dvh;font-size:14px}
 }
+/* ===================== 🔁 fix-it time & weekly report ===================== */
+.mhome{background:#FFECEC}
+.mhome small{display:block;font:400 12px/1.2 var(--label);color:#B3362A;letter-spacing:.05em}
+.wknav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.wknav .ah{flex:1;margin:0;text-align:center}
+.wktiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wkt{background:#fff;box-shadow:var(--pf);margin:4px;padding:10px 8px;text-align:center;min-width:0}
+.wkt b{display:block;font:400 12px/1.2 var(--label);letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.wkt span{display:block;font:700 34px/1.15 var(--display);color:var(--ink)}
+.wkt span small{font-size:15px;margin-left:3px;color:var(--muted)}
+.wkt i{display:block;font:700 13px/1.3 var(--body);font-style:normal;color:var(--muted)}
+.wkbars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:#fff;box-shadow:var(--pf);margin:14px 4px 4px;padding:12px 12px 8px}
+.wkb{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.wkb em{font:700 14px/1 var(--display);font-style:normal;color:var(--ink);height:14px}
+.wkb .col{width:min(100%,34px);height:90px;display:flex;align-items:flex-end;border-bottom:2px solid #C9D0DC}
+.wkb .col i{display:block;width:100%;background:#3C7FD8;border-radius:4px 4px 0 0;min-height:0}
+.wkb b{font:400 12px/1 var(--label);color:var(--muted)}
+.wkb.now b{color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.wkb.later{opacity:.45}
+.histlist.wrapok span:first-child{white-space:normal}
+.mlist div{display:block}
+.mlist span{white-space:normal !important;display:block;font:700 15px/1.4 var(--body)}
+.mlist small{display:block;font:400 11px/1.4 var(--label);letter-spacing:.04em;color:var(--muted)}
+.mlist em{display:block;font-style:normal;color:#2E7F34;font:700 14px/1.4 var(--body)}
+@media (max-width:640px){ .wktiles{grid-template-columns:repeat(2,minmax(0,1fr))} .wkt span{font-size:28px} }
 /* ===================== 📚 story books ===================== */
 .sbbody{gap:12px}
 .sbov .cbbar > b{font:700 22px/1.2 var(--display)}
@@ -3196,6 +3221,7 @@ function rec(q, first, skipped){
   b.r.push(first ? 1 : 0); if (b.r.length > 12) b.r.shift(); b.t = today();
   b.gr = b.gr || []; b.gr.push(q.guess ? 1 : 0); if (b.gr.length > 12) b.gr.shift(); if (q.guess) b.g = (b.g || 0) + 1;
   const sub = subOf(q.skill); if (sub) st.last[sub.id] = today();
+  dlogAns(q, first); mistNote(q, first, skipped);
 }
 const recentRate = id => { const b = ST().by[id]; if (!b || b.r.length < 4) return null; const r = b.r.slice(-6); return r.reduce((a, x) => a + x, 0) / r.length; };
 const daysSince = d => d ? Math.floor((new Date(today()) - new Date(d)) / 864e5) : 999;
@@ -3236,8 +3262,10 @@ function inferredBand(id){
 function logSession(){
   if (!LS || !LS.t0) return;
   const m = Math.max(1, Math.round((Date.now() - LS.t0) / 60000)), st = ST();
-  st.sess.push({d:today(), h:new Date().getHours(), m, n:LS.queue.length, f:LS.firstRight, k:LS.mode, s:LS.id ? (subOf(LS.id) || {}).id : curSub()});
-  if (st.sess.length > 30) st.sess.splice(0, st.sess.length - 30);
+  const sid = LS.id ? (subOf(LS.id) || {}).id : curSub();
+  st.sess.push({d:today(), h:new Date().getHours(), m, n:LS.queue.length, f:LS.firstRight, k:LS.mode, s:sid});
+  if (st.sess.length > 150) st.sess.splice(0, st.sess.length - 150);
+  { const D = dayLog(); D.m += m; D.sm[sid] = (D.sm[sid] || 0) + m; }
 }
 function breakNote(){
   const lim = S.settings.breakMin == null ? 20 : S.settings.breakMin; if (!lim) return '';
@@ -3479,7 +3507,7 @@ function startDict(id, onlyWeak){
 function dictRecord(q, ok){
   const L = dictLists().find(x => x.id === q.dict); if (!L) return;
   const r = dw()[dkey(L, q.word)] = dw()[dkey(L, q.word)] || {miss:0, ok:0, streak:0};
-  if (ok){ r.ok++; r.streak = (r.streak || 0) + 1; } else { r.miss++; r.streak = 0; }
+  dlog('dict'); if (ok){ r.ok++; r.streak = (r.streak || 0) + 1; } else { r.miss++; r.streak = 0; }
   r.t = today();
 }
 
@@ -4940,7 +4968,7 @@ function cbPlan(){
 }
 function cbRecord(c, stars, gold){
   const C = cbS(), r = C.chars[c] = C.chars[c] || {best:0, gold:false, n:0, box:0};
-  r.n++; r.last = today(); r.best = Math.max(r.best || 0, stars); if (gold) r.gold = true;
+  r.n++; r.last = today(); r.best = Math.max(r.best || 0, stars); if (gold) r.gold = true; dlog('cb');
   r.box = stars >= 3 ? Math.min(CB_GAP.length - 1, (r.box || 0) + 1) : stars === 2 ? (r.box || 0) : 0;
   r.due = cbDate(CB_GAP[r.box]);
   save();
@@ -5294,7 +5322,7 @@ function sbQuiz(st, lang, lv, R){
   });
   function finishBook(){
     const B = sbS(), r = B.books[st.id] = B.books[st.id] || {reads:0};
-    r.reads++; r.last = today(); r.best = Math.max(r.best || 0, right); r.qn = Q.length; r.lv = +lv; r.lang = lang;
+    r.reads++; dlog('sb'); r.last = today(); r.best = Math.max(r.best || 0, right); r.qn = Q.length; r.lv = +lv; r.lang = lang;
     let reward = '';
     if (r.berryDay !== today()){ r.berryDay = today(); const P = palState(); P.berries = (P.berries || 0) + 1; if (P.buddy) addFr(P.buddy, 2); cbCredit(15); reward = '🍓 +1 berry · ⚡ +15 XP'; }
     save();
@@ -5385,6 +5413,7 @@ function renderHome(){
   home.append(hub, pathc);
   hub.append(hello);
   hub.append(palCard());
+  { const mc = mistCard(SUB.id); if (mc) hub.append(mc); }
   { const qc = questCard(); if (qc) hub.append(qc); }
   { const bc = bossCard(); if (bc) hub.append(bc); }
   if (SUB.id.startsWith('zh')) hub.append(cbCard());
@@ -5619,8 +5648,8 @@ function redeem(it){
 }
 
 /* ---------- admin ---------- */
-let adminTab = 'report';
-const ADMIN_TABS = [['report', 'Report'], ['dict', '听写 Lists'], ['rewards', 'Rewards'], ['tasks', 'Tasks'], ['coins', 'K Coins'], ['history', 'History'], ['settings', 'Settings']];
+let adminTab = 'week';
+const ADMIN_TABS = [['week', 'This week'], ['report', 'Report'], ['dict', '听写 Lists'], ['rewards', 'Rewards'], ['tasks', 'Tasks'], ['coins', 'K Coins'], ['history', 'History'], ['settings', 'Settings']];
 function openAdmin(){
   ensureShop();
   if (!S.pin) askPin('Set an admin code', v => { S.pin = v; save(); show('admin'); }, true);
@@ -5635,7 +5664,7 @@ function renderAdmin(){
   ADMIN_TABS.forEach(([k, label]) => { const b = el('button', 'tab' + (k === adminTab ? ' on' : ''), label); b.setAttribute('aria-pressed', k === adminTab); b.onclick = () => { adminTab = k; renderAdmin(); }; tabs.append(b); });
   m.append(tabs);
   const body = el('div', 'adminbody'); m.append(body);
-  ({report:adminReport, dict:adminDict, rewards:adminRewards, tasks:adminTasks, coins:adminCoins, history:adminHistory, settings:adminSettings})[adminTab](body);
+  ({week:adminWeek, report:adminReport, dict:adminDict, rewards:adminRewards, tasks:adminTasks, coins:adminCoins, history:adminHistory, settings:adminSettings})[adminTab](body);
 }
 
 function adminRewards(body){
@@ -5699,6 +5728,172 @@ function editReward(item){
   });
 }
 
+/* ================= daily log (for the weekly report) ================= */
+function dayLog(d){
+  S.daily = S.daily || {};
+  const k = d || today(); let D = S.daily[k];
+  if (!D){ D = S.daily[k] = {n:0, f:0, g:0, m:0, by:{}, sub:{}, sm:{}}; const ks = Object.keys(S.daily).sort(); while (ks.length > 45) delete S.daily[ks.shift()]; }
+  return D;
+}
+function dlog(key, n){ const D = dayLog(); D[key] = (D[key] || 0) + (n == null ? 1 : n); }
+function dlogAns(q, first){
+  const D = dayLog(), sub = (subOf(q.skill) || {}).id || '?';
+  D.n++; if (first) D.f++; if (q.guess) D.g++;
+  const b = D.by[q.skill] = D.by[q.skill] || [0, 0, 0]; b[0]++; if (first) b[1]++; if (q.guess) b[2]++;
+  const s = D.sub[sub] = D.sub[sub] || [0, 0]; s[0]++; if (first) s[1]++;
+}
+
+/* ================= mistakes come back: 1, 3 and 7 days later, until they are easy ================= */
+const MIST_GAP = [1, 3, 7], MIST_DROP = ['t0', 'idx', 'tries', 'firstMs', 'lastTry', 'wrongs', 'guess', 'rapid', 'fastWrong', 'usedHint', 'taught', 'hintBefore', 'audio', 'sk', 'drew', 'retry', 'test', 'requeued', 'key', 'demoQ', 'mid', 'mdate', 'variant', 'stepI'];
+const mistS = () => (S.mist = S.mist || {list:[], fixed:0});
+const dShort = s => tkDate(s).toLocaleDateString('en-SG', {day:'numeric', month:'short'});
+const sameLabel = (skill, subId) => { const a = subOf(skill), b = SUBJECTS.find(x => x.id === subId); return !!a && !!b && a.label === b.label; };
+const mistDue = subId => mistS().list.filter(x => SK[x.skill] && x.due <= today() && (!subId || sameLabel(x.skill, subId))).sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : b.n - a.n);
+function mistSlim(q){
+  let c; try { c = JSON.parse(JSON.stringify(q)); } catch (e) { return null; }
+  MIST_DROP.forEach(k => delete c[k]);
+  if (c.steps){ const s = c.steps[0]; c.answer = s.answer; c.hints = s.hints; c.helper = s.helper || ''; c.unit = s.unit || ''; c.pre = s.pre || ''; c.stepI = 0; }
+  return JSON.stringify(c).length <= 4000 ? c : null;   // big picture questions are not stored: a fresh one of the same kind is made instead
+}
+function mistAnswer(q){
+  if (q.steps) return String(q.steps[q.steps.length - 1].answer);
+  if (q.kind === 'choice'){ const o = (q.options || []).find(o => String(o.value) === String(q.answer)); return o && o.html ? (/<svg/.test(o.html) ? '(picture)' : o.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()) : String((o && o.label) || q.answer); }
+  if (q.kind === 'number') return `${q.pre || ''}${q.answer}${q.unit ? ' ' + q.unit : ''}`;
+  return Array.isArray(q.answer) ? q.answer.join(q.lang === 'zh' ? '' : ' ') : String(q.answer);
+}
+const mistText = q => String(q.prompt || (q.promptHTML || '').replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '') || q.say || '').replace(/\s+/g, ' ').trim();
+function mistNote(q, first, skipped){
+  if (!LS || q.demoQ || q.dict || ['write', 'dict', 'dictself'].includes(q.kind) || !SK[q.skill]) return;
+  const M = mistS();
+  if (q.mid){
+    const it = M.list.find(x => x.id === q.mid); if (!it || it.seen === LS.t0) return;
+    it.seen = LS.t0; it.last = today();
+    if (first && !skipped){
+      it.box++; LS.mfixed = (LS.mfixed || 0) + 1; dlog('mok');
+      if (it.box >= MIST_GAP.length){ M.list = M.list.filter(x => x !== it); M.fixed = (M.fixed || 0) + 1; dlog('mfix'); }
+      else it.due = cbDate(MIST_GAP[it.box]);
+    } else { it.box = 0; it.due = cbDate(MIST_GAP[0]); it.n++; }
+    return;
+  }
+  if (!(skipped || q.taught || (q.wrongs || 0) >= 1 || (LS.mode === 'test' && !first))) return;
+  const key = q.key || (q.prompt + '|' + JSON.stringify(q.answer));
+  const old = M.list.find(x => x.key === key);
+  if (old){ old.n++; old.box = 0; old.due = cbDate(MIST_GAP[0]); old.last = today(); return; }
+  if (M.list.filter(x => x.skill === q.skill).length >= 4) return;   // a weak topic is re-taught as a whole; a few samples are enough
+  const slim = mistSlim(q);
+  M.list.push({id:'m' + Date.now().toString(36) + Math.floor(Math.random() * 1e3), key, skill:q.skill, lvl:q.lvl != null ? q.lvl : 0, d:today(), due:cbDate(MIST_GAP[0]), box:0, n:1, why:skipped ? 'skip' : q.guess ? 'guess' : 'wrong', txt:mistText(q).slice(0, 160), ans:mistAnswer(q).slice(0, 60), q:slim});
+  dlog('madd');
+  if (M.list.length > 40){ const drop = M.list.slice().sort((a, b) => b.box - a.box || (a.d < b.d ? -1 : 1))[0]; M.list = M.list.filter(x => x !== drop); }
+}
+function mistQ(it){
+  let q;
+  if (it.q && it.box === 0){ q = JSON.parse(JSON.stringify(it.q)); if (q.kind === 'choice') q.options = shuffle(q.options); if (q.kind === 'order' && q.tiles) q.tiles = shuffle(q.tiles); tagWP(q); }
+  else { q = makeQ(it.skill, it.lvl); q.fresh = true; }
+  q.skill = it.skill; q.mid = it.id; q.mdate = it.d; if (q.lvl == null) q.lvl = it.lvl;
+  return q;
+}
+function startMist(subId){
+  const due = mistDue(subId).slice(0, 8); if (!due.length) return;
+  LS = {id:null, mode:'review', redo:true, adv:0, keys:new Set(), queue:[], i:0, firstRight:0, answered:0, combo:0, skips:0, wrongNow:0, hintLvl:0, usedHint:false, perSkill:{}, t0:Date.now(), fwRun:0, slow:adaptFlags().slow, mfixed:0};
+  LS.queue = due.map(mistQ);
+  for (let k = 0; LS.queue.length < 4 && k < 8; k++){ const it = due[k % due.length], q = makeQ(it.skill, it.lvl); q.variant = true; LS.queue.push(q); }
+  openLessonUI(); showQ();
+}
+function mistCard(subId){
+  const due = mistDue(subId); if (!due.length) return null;
+  const zh = subId.startsWith('zh'), n = due.length, skills = [...new Set(due.map(x => SK[x.skill].name))].slice(0, 2).join(zh ? '、' : ', ');
+  const c = el('div', 'reviewcard mhome');
+  c.innerHTML = `<div><small>🔁 ${zh ? '错题回访 FIX-IT TIME' : 'FIX-IT TIME'}</small><h3>${zh ? `${n} 道题等你再试一次` : `${n} question${n > 1 ? 's' : ''} to try again`}</h3><p>${hx(skills)}</p></div>`;
+  const b = el('button', 'btn go', zh ? '开始' : 'FIX'); b.onclick = () => { sfx.tap(); startMist(subId); };
+  c.append(b); return c;
+}
+
+/* ================= this week: a one-page report for grown-ups ================= */
+let weekOff = 0;
+function weekData(off){
+  const d0 = tkDate(today()), dow = (d0.getDay() + 6) % 7, st = ST(), days = [];
+  for (let i = 0; i < 7; i++){
+    const x = new Date(d0); x.setDate(d0.getDate() - dow - 7 * off + i); const s = tkFmt(x), L = (S.daily || {})[s] || {};
+    const ss = st.sess.filter(e => e.d === s), sm = ss.reduce((t, e) => t + e.m, 0), sn = ss.filter(e => e.k !== 'learn').reduce((t, e) => t + (e.n || 0), 0), sf = ss.reduce((t, e) => t + (e.f || 0), 0);
+    const n = Math.max(L.n || 0, sn), useLog = (L.n || 0) >= sn;
+    days.push({s, later:off === 0 && i > dow, now:off === 0 && i === dow, m:Math.max(L.m || 0, sm), n, f:useLog ? (L.f || 0) : Math.min(sf, sn), g:L.g || 0, by:L.by || {}, sub:useLog && L.sub ? L.sub : ss.reduce((o, e) => { if (e.k !== 'learn'){ const a = o[e.s] = o[e.s] || [0, 0]; a[0] += e.n || 0; a[1] += Math.min(e.f || 0, e.n || 0); } return o; }, {}), L});
+  }
+  const W = {days, from:days[0].s, to:days[6].s, m:0, n:0, f:0, g:0, active:0, by:{}, sub:{}, madd:0, mok:0, mfix:0, sb:0, cb:0, dict:0, up:[]};
+  days.forEach(d => {
+    W.m += d.m; W.n += d.n; W.f += d.f; W.g += d.g; if (d.m || d.n) W.active++;
+    Object.entries(d.by).forEach(([k, a]) => { const b = W.by[k] = W.by[k] || [0, 0, 0]; b[0] += a[0]; b[1] += a[1]; b[2] += a[2] || 0; });
+    Object.entries(d.sub).forEach(([k, a]) => { const b = W.sub[k] = W.sub[k] || [0, 0]; b[0] += a[0]; b[1] += a[1]; });
+    ['madd', 'mok', 'mfix', 'sb', 'cb', 'dict'].forEach(k => { W[k] += d.L[k] || 0; });
+    (d.L.up || []).forEach(u => W.up.push(u));
+  });
+  const sk5 = Object.entries(W.by).filter(([id, a]) => SK[id] && a[0] >= 4).map(([id, a]) => ({id, n:a[0], r:a[1] / a[0], g:a[2]}));
+  W.strong = sk5.filter(x => x.r >= .8).sort((a, b) => b.r - a.r || b.n - a.n).slice(0, 3);
+  W.weak = sk5.filter(x => x.r < .7).sort((a, b) => a.r - b.r).slice(0, 3);
+  W.tasks = ensureTasks().map(t => ({t, n:days.filter(d => ((S.taskHist || {})[t.id] || []).includes(d.s)).length})).filter(x => x.n);
+  W.open = mistS().list.filter(x => SK[x.skill]);
+  W.tips = [];
+  const due = mistDue().length;
+  if (off === 0 && due) W.tips.push(`${due} missed question${due > 1 ? 's are' : ' is'} waiting in Fix-it time on the home page. Doing ${due > 1 ? 'them' : 'it'} first is the quickest win.`);
+  if (W.weak[0]) W.tips.push(`Sit with your child for one “${SK[W.weak[0].id].name}” lesson (${pct(W.weak[0].r, 1)}% right first time this week). Ask him to explain each step aloud.`);
+  if (W.n >= 15 && W.g / W.n >= .15) W.tips.push(`${W.g} answers looked like guesses. Ask him to read the question aloud before he answers.`);
+  if (W.n && W.active <= 3) W.tips.push(`Practice happened on ${W.active} day${W.active > 1 ? 's' : ''}. Short sessions on 4 or 5 days work better than one long one.`);
+  SUBJECTS.filter(x => x.grade === curGrade()).forEach(x => { if (W.n && !Object.keys(W.sub).some(k => sameLabel2(k, x))) W.tips.push(`No ${x.label} this week.`); });
+  if (!W.tips.length && W.strong[0]) W.tips.push(`Going well. “${SK[W.strong[0].id].name}” looks ready for a harder challenge.`);
+  if (!W.n && !W.m) W.tips = ['No practice recorded in this week.'];
+  W.tips = W.tips.slice(0, 3);
+  return W;
+}
+const sameLabel2 = (subId, x) => { const a = SUBJECTS.find(s => s.id === subId); return !!a && a.label === x.label; };
+function weekText(W){
+  const L = [`MeQuest · week of ${dShort(W.from)} to ${dShort(W.to)}`, `Time: ${W.m} min on ${W.active} day${W.active === 1 ? '' : 's'}`, `Answers: ${W.n}${W.n ? ` (${pct(W.f, W.n)}% right first time)` : ''}`];
+  const labs = [...new Set(SUBJECTS.map(x => x.label))];
+  labs.forEach(lb => { let n = 0, f = 0; Object.entries(W.sub).forEach(([k, a]) => { const s = SUBJECTS.find(x => x.id === k); if (s && s.label === lb){ n += a[0]; f += a[1]; } }); if (n) L.push(`${lb}: ${n} answers, ${pct(f, n)}%`); });
+  if (W.strong.length) L.push('Going well: ' + W.strong.map(x => `${SK[x.id].name} ${pct(x.r, 1)}%`).join(', '));
+  if (W.weak.length) L.push('Needs work: ' + W.weak.map(x => `${SK[x.id].name} ${pct(x.r, 1)}%`).join(', '));
+  L.push(`Mistakes: ${W.madd} new, ${W.mok} fixed on review, ${W.open.length} still open`);
+  if (W.tasks.length) L.push('Real-world quests: ' + W.tasks.map(x => `${x.t.n} ${x.n}×`).join(', '));
+  if (W.sb || W.cb || W.dict) L.push(`Also: ${W.sb} story read${W.sb === 1 ? '' : 's'}, ${W.cb} characters written, ${W.dict} spelling words`);
+  W.tips.forEach(t => L.push('→ ' + t));
+  return L.join('\n');
+}
+function adminWeek(body){
+  const W = weekData(weekOff), mx = Math.max(20, ...W.days.map(d => d.m));
+  const nav = el('div', 'wknav');
+  const prev = el('button', 'btn small', '◀'); prev.setAttribute('aria-label', 'Earlier week'); prev.disabled = weekOff >= 5; prev.onclick = () => { weekOff++; renderAdmin(); };
+  const next = el('button', 'btn small', '▶'); next.setAttribute('aria-label', 'Later week'); next.disabled = weekOff <= 0; next.onclick = () => { weekOff--; renderAdmin(); };
+  nav.append(prev, el('h4', 'ah', `${weekOff === 0 ? 'This week' : weekOff === 1 ? 'Last week' : `${weekOff} weeks ago`} · ${dShort(W.from)} to ${dShort(W.to)}`), next);
+  body.append(nav);
+  body.append(el('div', 'wktiles', `<div class="wkt"><b>Time</b><span>${W.m}<small>min</small></span><i>${W.active} of 7 days</i></div><div class="wkt"><b>Answers</b><span>${W.n}</span><i>${W.n ? `${pct(W.f, W.n)}% right first time` : 'none yet'}</i></div><div class="wkt"><b>Mistakes</b><span>${W.mok}<small>fixed</small></span><i>${W.madd} new · ${W.open.length} open</i></div><div class="wkt"><b>Quests</b><span>${W.tasks.reduce((t, x) => t + x.n, 0)}</span><i>off-screen tasks</i></div>`));
+  body.append(el('div', 'wkbars', W.days.map((d, i) => `<div class="wkb${d.now ? ' now' : ''}${d.later ? ' later' : ''}"><em>${d.m || ''}</em><div class="col"><i style="height:${Math.round(d.m / mx * 100)}%"></i></div><b>${'MTWTFSS'[i]}</b></div>`).join('')));
+  body.lastChild.setAttribute('role', 'img'); body.lastChild.setAttribute('aria-label', 'Minutes each day: ' + W.days.map((d, i) => `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]} ${d.m}`).join(', '));
+  body.append(el('p', 'small', 'Minutes of practice each day.'));
+  const labs = [...new Set(SUBJECTS.map(x => x.label))], rows = [];
+  labs.forEach(lb => { let n = 0, f = 0; Object.entries(W.sub).forEach(([k, a]) => { const s = SUBJECTS.find(x => x.id === k); if (s && s.label === lb){ n += a[0]; f += a[1]; } }); rows.push(`<div class="mrow rep"><span></span><div><b>${lb}</b>${n ? `<div class="meter" role="img" aria-label="${pct(f, n)}% right first time"><i style="width:${pct(f, n)}%"></i></div><small>${pct(f, n)}% right first time · ${n} answers</small>` : '<small>No answers this week</small>'}</div><div class="right"></div></div>`); });
+  body.append(el('h4', 'ah', 'By subject'), el('section', 'mapunit', rows.join('')));
+  const skRow = x => `<div class="alert ${x.r >= .8 ? 'good' : 'warn'}"><b>${SK[x.id].name} <span class="hsub">${subLabel(subOf(x.id))}</span></b><span>${pct(x.r, 1)}% right first time · ${x.n} answers${x.g ? ` · ${x.g} looked like ${x.g === 1 ? 'a guess' : 'guesses'}` : ''}</span></div>`;
+  body.append(el('h4', 'ah', 'Going well'), W.strong.length ? el('div', 'alerts', W.strong.map(skRow).join('')) : el('p', 'small', 'Topics appear here after 4 or more answers with 80% or more right first time.'));
+  if (W.up.length) body.append(el('p', 'small', `New stars or badges: ${[...new Set(W.up)].filter(id => SK[id]).map(id => SK[id].name).join(', ')}.`));
+  body.append(el('h4', 'ah', 'Needs work'), W.weak.length ? el('div', 'alerts', W.weak.map(skRow).join('')) : el('p', 'small', W.n ? 'Nothing below 70% this week.' : 'No answers yet.'));
+  body.append(el('h4', 'ah', `Missed questions still open (${W.open.length})`));
+  if (W.open.length){
+    const list = W.open.slice().sort((a, b) => b.n - a.n || (a.due < b.due ? -1 : 1));
+    const box = el('div', 'histlist mlist', list.slice(0, 8).map(x => `<div><span style="color:inherit"><small>${SK[x.skill].name} · missed ${x.n}× · ${x.due <= today() ? 'due now' : 'back on ' + dShort(x.due)}</small>${hx(x.txt || '(picture question)')}<em>Answer: ${hx(x.ans)}</em></span></div>`).join(''));
+    body.append(box);
+    if (list.length > 8) body.append(el('p', 'small', `And ${list.length - 8} more.`));
+    body.append(el('p', 'small', 'A missed question comes back the next day in Fix-it time on the home page. When it is answered right first time, a new one like it comes back after 3 days and again after 7 days. Then it is cleared.'));
+  } else body.append(el('p', 'small', 'None. Questions answered wrong, skipped or guessed are kept here until they have been answered right three times on later days.'));
+  body.append(el('h4', 'ah', 'Away from the screen'));
+  body.append(el('div', 'histlist wrapok', (W.tasks.length ? W.tasks.map(x => `<div><span style="color:inherit">${esc(x.t.e)} ${esc(x.t.n)}</span><span>${x.n} day${x.n > 1 ? 's' : ''}</span></div>`).join('') : '<div><span style="color:inherit">No real-world quests confirmed</span><span></span></div>') + `<div><span style="color:inherit">📚 Story books read</span><span>${W.sb}</span></div><div><span style="color:inherit">✍️ 练字本 characters written</span><span>${W.cb}</span></div><div><span style="color:inherit">🔊 听写 / spelling words practised</span><span>${W.dict}</span></div>`));
+  body.append(el('h4', 'ah', 'Suggested next'), el('div', 'alerts', W.tips.map(t => `<div class="alert info"><span>${t}</span></div>`).join('')));
+  const cp = el('button', 'btn dark wide', 'Copy this summary'); cp.style.marginTop = '16px';
+  cp.onclick = async () => {
+    const t = weekText(W);
+    try { await navigator.clipboard.writeText(t); cp.textContent = 'Copied ✓'; setTimeout(() => { cp.textContent = 'Copy this summary'; }, 1600); }
+    catch (e) { openModal(`<h3>Week summary</h3><div class="sub">Select all and copy.</div><textarea class="bkcode" readonly style="min-height:240px">${hx(t)}</textarea><div class="acts"><button class="btn go" data-close>DONE</button></div>`, c => { const a = c.querySelector('textarea'); a.focus(); a.select(); }); }
+  };
+  body.append(cp);
+  if (!S.daily || Object.keys(S.daily).length < 2) body.append(el('p', 'small', 'The topic-by-topic numbers start from the day this report was added. Earlier days show time and totals only.'));
+}
 /* ---------- real-world quests: off-screen tasks; a grown-up confirms; pays K Coins + berries for the buddy ---------- */
 const tkB = t => t.b == null ? 1 : t.b, tkMax = t => t.max || 1;
 const tkDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -6055,7 +6250,7 @@ function fxAnswer(q, ok, first){
     const t = (q.kind === 'write' || q.kind === 'dict') ? $('.hzwrap') : q.kind === 'dictself' ? $('.dans') : q.kind === 'choice' ? document.querySelector('.choice.yes') : q.kind === 'number' ? $('#numbox') : $('#slots');
     fxAnim(t, 'popok', 500); burstAt(t, {n:first ? 16 : 9, star:first});
     setKibiHead('happy', 'kjump'); buddyCheer(true, LS.combo);
-    if (first && [3, 5, 8, 10, 15, 20].includes(LS.combo)){ setTimeout(() => { banner(`${icon('flame', 6)}<b>${LS.combo} IN A ROW!</b>`, 'fire'); sfx.combo(); }, 250); }
+    if (first && [3, 5, 8, 10, 15, 20].includes(LS.combo)){ const cN = LS.combo; setTimeout(() => { banner(`${icon('flame', 6)}<b>${cN} IN A ROW!</b>`, 'fire'); sfx.combo(); }, 250); }
   } else {
     const t = q.kind === 'choice' ? document.querySelector(`.choice[data-v="${CSS.escape(String(LS.sel))}"]`) : q.kind === 'number' ? $('#numbox') : $('#slots');
     fxAnim(t, 'shake', 500); setKibiHead('think', 'ktilt'); buddyCheer(false, 0); if (LS.mode === 'boss') bossMiss();
@@ -6159,6 +6354,7 @@ function showQ(demo){
   if (q.wp && !demo){ if (skWide) vis.append(skSlot(q)); else { const db = el('button', 'say', '✏️'); db.setAttribute('aria-label', 'Draw a model'); db.onclick = () => { sfx.tap(); skOpen(q); }; pr.append(db); } }
   buildAnswer(q, ans);
   $('#hintBtn').disabled = false;
+  if (q.mid) wrap.prepend(el('div', 'modetag', `🔁 ${q.fresh ? (q.lang === 'zh' ? '和上次错的题很像，再试一次' : 'A NEW ONE LIKE THE ONE YOU MISSED') : (q.lang === 'zh' ? `${dShort(q.mdate)} 做错的题，再试一次` : `YOU MISSED THIS ON ${dShort(q.mdate).toUpperCase()} · TRY AGAIN`)}`));
   if (LS.mode === 'boss') wrap.prepend(bossArena());
   if (LS.mode === 'test') wrap.prepend(el('div', 'modetag test', `${icon('star', 2)} LEVEL CHECK · no hints, just try your best`));
   else if (LS.mode === 'challenge' && q.lvl != null && q.lvl < 4) wrap.prepend(el('div', 'modetag', `${icon('bulb', 2)} STEP BACK · PRACTISE THE BASICS FIRST`));
@@ -6512,6 +6708,7 @@ function finish(){
     if (won){ const B = S.boss; B.won = true; B.wins = (B.wins || 0) + 1; lines.push([`Defeated ${nm}!`, 30]); msg = `🏆 ${nm} is defeated! Your buddy got 20 XP, 3 berries and lots of friendship.`; }
     else msg = `${nm} ran away! Try again to defeat it.`;
   } else if (LS.mode === 'dict'){ const L = dictLists().find(x => x.id === LS.dict), wk = L ? dictWeak(L).length : 0; msg = wk ? `${wk} word${wk > 1 ? 's' : ''} still need practice. Try FIX next time!` : 'Every word is right. You are ready for the test!'; }
+  else if (LS.redo){ const left = mistS().list.length; if (LS.mfixed) lines.push([`Mistakes fixed × ${LS.mfixed}`, LS.mfixed * 5]); msg = LS.mfixed ? `You fixed ${LS.mfixed} question${LS.mfixed > 1 ? 's' : ''} you missed before. That is real learning!${left ? ' Kibi will bring them back once more in a few days to make sure.' : ''}` : 'These are still tricky. Kibi will bring them back tomorrow, and that is okay!'; }
   else msg = 'Mixed review done. Your brain is getting stronger!';
   S.xp += xp;
   if (S.day.date !== today()) S.day = {date:today(), xp:0};
@@ -6525,9 +6722,10 @@ function finish(){
   }
   const earned = lines.reduce((t, l) => t + l[1], 0);
   S.coins = (S.coins || 0) + earned;
-  logCoins(earned, LS.mode === 'dict' ? `听写/Spelling: ${LS.dictName}` : LS.mode === 'challenge' ? `${lvName(LS.id, LS.adv)}: ${SK[LS.id].name}` : LS.id ? `Lesson: ${SK[LS.id].name}` : 'Mixed review');
+  logCoins(earned, LS.mode === 'dict' ? `听写/Spelling: ${LS.dictName}` : LS.mode === 'challenge' ? `${lvName(LS.id, LS.adv)}: ${SK[LS.id].name}` : LS.id ? `Lesson: ${SK[LS.id].name}` : LS.redo ? 'Fix-it time' : 'Mixed review');
   logSession();
   save();
+  if (LS.id && (sk(LS.id).lvl > lvlB || (sk(LS.id).adv || 0) > advB)){ const D = dayLog(); (D.up = D.up || []).push(LS.id); }
   const lvlA = LS.id ? sk(LS.id).lvl : 0, advA = LS.id ? (sk(LS.id).adv || 0) : 0, unitL = lines.find(l => /^Unit mastered/.test(l[0]));
   { const PP = palState(); PP.berries = (PP.berries || 0) + 1; PP.lastLesson = Date.now(); if (PP.buddy) addFr(PP.buddy, 2); if (LS.mode === 'boss' && LS.boss.hp <= 0){ PP.berries += 3; if (PP.buddy) addFr(PP.buddy, 10); } }
   const palEv = palGain(xp + (LS.mode === 'boss' && LS.boss.hp <= 0 ? 20 : 0))[0], newEgg = (unitL && palNewEgg('unit')) || (goalNow && palNewEgg('goal')) || null; save();
@@ -6538,7 +6736,7 @@ function finish(){
   $('#pfill').style.width = '100%'; $('#combo').textContent = '';
   const body = $('#lbody'); body.innerHTML = '';
   const perfect = fr === total;
-  const r = el('div', 'result', `${kibi(good ? 'wow' : 'happy', {scale:5})}<h2>${LS.mode === 'boss' ? (LS.boss.hp <= 0 ? 'Victory!' : 'Good try!') : perfect ? 'Perfect lesson!' : !good ? 'Good effort! Keep practising' : LS.mode === 'challenge' ? 'Challenge done!' : 'Lesson complete!'}</h2>
+  const r = el('div', 'result', `${kibi(good ? 'wow' : 'happy', {scale:5})}<h2>${LS.mode === 'boss' ? (LS.boss.hp <= 0 ? 'Victory!' : 'Good try!') : perfect ? (LS.redo ? 'All fixed!' : 'Perfect lesson!') : !good ? 'Good effort! Keep practising' : LS.redo ? 'Fix-it time done!' : LS.mode === 'challenge' ? 'Challenge done!' : 'Lesson complete!'}</h2>
     <div class="tiles3"><div class="rt a"><b>XP</b><span>${icon('bolt', 3)}<em class="cu" data-to="${xp}" data-pre="+">+${xp}</em></span></div><div class="rt b"><b>First try</b><span><em class="cu" data-to="${fr}" data-post="/${total}">${fr}/${total}</em></span></div><div class="rt c"><b>Streak</b><span>${icon('flame', 3)}${S.streak.n}</span></div></div>
     <div class="coinlines">${lines.map(l => `<div><span>${l[0]}</span><span>+${l[1]}</span></div>`).join('')}<div class="tot"><span>${icon('kcoin', 3)} K Coins earned</span><span class="cu">+${earned}</span></div></div>
     <div class="lvlup">${msg}${goalNow ? '<br>Today’s goal reached!' : ''}</div>${palLine(palEv)}<div class="palline"><span style="font-size:22px">🍓</span><span>+${LS.mode === 'boss' && LS.boss.hp <= 0 ? 4 : 1} berry for your pal${palState().buddy ? ` · ${palName(palState().buddy, palState().own[palState().buddy].form)} ♥ +${LS.mode === 'boss' && LS.boss.hp <= 0 ? 12 : 2}` : ''}</span></div>${palEv && palEv.type === 'hatch' ? `<div class="palline">${eggSprite(palEv.id, 2, true)}<span>Your egg is hatching!</span></div>` : ''}${palEv && palEv.type === 'evolve' ? `<div class="palline">${palSprite(palEv.id, 0, 2)}<span>Something is happening to your buddy…</span></div>` : ''}${breakNote()}`);
@@ -6567,7 +6765,7 @@ function confetti(){
 }
 
 /* expose for testing */
-window.__P1 = {GEN, ORDER, SK, advQ, ADV}; window.__T = {showQ, skOpen, questModal, taskAward, tkWeek, sbOpen, sbS, teachIt, rescue, recommend, alerts, cbOpen, cbS, cbPlan, cbTab, ALLSK, SUBJECTS, playPal, startBoss, palDetail, storyModal, cardModal, feedPal, petPal, nameModal, palGain, palShow, palState, palBook, hzData, startDict, paperDict, dictLists, startLesson, startLearn, startTest, nodeSheet, endLesson, show, rec, makeQ, save, key, updateCheck, UNITS, get LS(){ return LS; }, set LS(v){ LS = v; }, get S(){ return S; }};
+window.__P1 = {GEN, ORDER, SK, advQ, ADV}; window.__T = {showQ, mistSlim, mistQ, mistNote, startMist, mistS, mistDue, weekData, weekText, dayLog, skOpen, questModal, taskAward, tkWeek, sbOpen, sbS, teachIt, rescue, recommend, alerts, cbOpen, cbS, cbPlan, cbTab, ALLSK, SUBJECTS, playPal, startBoss, palDetail, storyModal, cardModal, feedPal, petPal, nameModal, palGain, palShow, palState, palBook, hzData, startDict, paperDict, dictLists, startLesson, startLearn, startTest, nodeSheet, endLesson, show, rec, makeQ, save, key, updateCheck, UNITS, get LS(){ return LS; }, set LS(v){ LS = v; }, get S(){ return S; }};
 
 render();
 setTimeout(connectRemote, 0);
