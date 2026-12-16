@@ -1,12 +1,21 @@
 const CACHE = 'kibi-7929ad3d41';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'favicon-32.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+// Fresh copies on install (skip the browser's HTTP cache, or an old index.html can sneak back in).
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache:'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const keep = (req, res) => { if (res.ok && new URL(req.url).origin === location.origin){ const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); } return res; };
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  if (new URL(e.request.url).pathname.endsWith('/news.json')) return;   // daily news always comes from the network; the app keeps its own copy
-  e.respondWith(caches.match(e.request, {ignoreSearch:true}).then(r => r || fetch(e.request).then(res => {
-    if (res.ok && new URL(e.request.url).origin === location.origin) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
-    return res;
-  }).catch(() => caches.match('index.html'))));
+  const url = new URL(e.request.url);
+  if (url.pathname.endsWith('/news.json')) return;   // daily news always comes from the network; the app keeps its own copy
+  // Opening the app: try the network first (a quick "not changed" check when nothing is new), so the newest version
+  // shows up without closing and reopening. Offline or slow (over 4 s): use the saved copy.
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('/index.html')){
+    const net = fetch(e.request, {cache:'no-cache'}).then(r => r.ok ? keep(e.request, r) : Promise.reject(r));
+    const slow = new Promise(res => setTimeout(res, 4000)).then(() => caches.match(e.request, {ignoreSearch:true}));
+    e.respondWith(Promise.race([net.catch(() => null), slow]).then(r => r || net).catch(() => null)
+      .then(r => r || caches.match(e.request, {ignoreSearch:true})).then(r => r || caches.match('index.html')));
+    return;
+  }
+  e.respondWith(caches.match(e.request, {ignoreSearch:true}).then(r => r || fetch(e.request).then(res => keep(e.request, res))).catch(() => caches.match('index.html')));
 });
