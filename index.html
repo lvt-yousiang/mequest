@@ -1494,6 +1494,22 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 4px 18px}
 .subtabs .gtab{min-height:44px;padding:8px 16px;margin:4px 0}
 @media (max-width:560px){ .tabs .tab{min-width:0;font-size:16px;margin:3px} .tabs{gap:4px} }
+/* Today on tablets: PLAY on the left, today's picks on the right in landscape */
+.tleft .hello{margin-bottom:14px}
+@media (min-width:700px){
+  .contcard{padding:20px 22px;gap:16px}
+  .contcard .cic{width:96px;height:96px;font-size:36px}
+  .contcard h3{font-size:34px}
+  .contcard p{font-size:17px}
+  .contcard .btn{min-height:76px;font-size:30px}
+  .tabbtn{font-size:16px;min-height:64px}
+  .melink{font-size:18px;min-height:64px}
+}
+@media (orientation:landscape) and (min-width:880px){
+  .today2{display:grid;grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);column-gap:28px;align-items:start}
+  .hub.tright{grid-template-columns:1fr;margin-bottom:0}
+  .hub.tright > .sech{margin-top:0 !important}
+}
 </style>
 
 </head>
@@ -5531,10 +5547,10 @@ function renderHome(){
   const SUB = SUBJECTS.find(x => x.id === curSub()); ORDER = orderOf(SUB.id);
   home.append(subjTabs());
   const next = ORDER.find(id => unlocked(id) && sk(id).lvl < 3) || null;
-  const hub = el('div', 'hub'); home.append(hub);
+  const two = el('div', 'today2'), tl = el('div', 'tleft'), hub = el('div', 'hub tright'); two.append(tl, hub); home.append(two);
   const left = Math.max(0, GOAL - dayXP());
   const hello = el('div', 'hello full', kibi(left ? 'happy' : 'wow', {scale:4}) + `<div class="bub">${left ? `${left} XP to reach today’s goal!` : 'You reached today’s goal! Amazing!'}</div>`);
-  hub.append(hello);
+  tl.append(hello);
   const cc = el('div', 'contcard full');
   if (next){
     const s = sk(next), u = unitOf(next); cc.style.setProperty('--u', u.color);
@@ -5544,7 +5560,7 @@ function renderHome(){
     cc.innerHTML = `<small>${SUB.label.toUpperCase()}</small><div class="crow"><div><h3>You mastered everything!</h3><p>Keep it strong with a mixed review.</p></div></div>`;
     const b = el('button', 'btn go', 'REVIEW'); b.onclick = () => { sfx.tap(); startLesson(null); }; cc.append(b);
   }
-  hub.append(cc);
+  tl.append(cc);
   const picks = todayPicks(SUB);
   hub.append(sech(`${icon('star', 2)} TODAY’S PICKS`));
   if (picks.length) picks.forEach(c => hub.append(c));
@@ -5553,7 +5569,7 @@ function renderHome(){
     if (P.buddy){ const b = P.own[P.buddy]; html = `${palSprite(P.buddy, b.form, 2)}<span>${esc(palName(P.buddy, b.form))} is waiting for you</span>`; }
     else if (P.egg) html = `${eggSprite(P.egg.id, 2)}<span>Your egg needs ${EGG_NEED - P.egg.xp} XP to hatch</span>`;
     else html = `${eggSprite(PALS[0].id, 2)}<span>Choose your first egg!</span>`;
-    const ml = el('button', 'melink full', html + '<b>▶</b>'); ml.onclick = () => { sfx.tap(); show('me'); }; hub.append(ml); }
+    const ml = el('button', 'melink full', html + '<b>▶</b>'); ml.onclick = () => { sfx.tap(); show('me'); }; tl.append(ml); }
   renderStats();
 }
 function renderLearn(){
