@@ -1,4 +1,4 @@
-const CACHE = 'kibi-263517550e';
+const CACHE = 'kibi-9ffa6cb044';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'favicon-32.png'];
 // Fresh copies on install (skip the browser's HTTP cache, or an old index.html can sneak back in).
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache:'reload'})))).then(() => self.skipWaiting())); });
