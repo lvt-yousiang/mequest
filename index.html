@@ -1493,6 +1493,7 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .starrows .srow > span:last-child{flex:0 0 64px;text-align:right}
 .starrows .sbar{flex:1;height:14px;background:#fff;box-shadow:var(--pf);margin:4px}
 .starrows .sbar i{display:block;height:100%;background:var(--good)}
+.verbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:18px 0 6px;font-size:15px}.verbox + .small{text-align:center;min-height:1.4em}
 .grownbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;background:none;border:0;font:700 16px/1 var(--display);color:var(--ink);text-decoration:underline;min-height:48px;padding:0 16px;cursor:pointer}
 .grownbtn.dot::after{content:"";width:12px;height:12px;background:#E0503A;box-shadow:0 0 0 3px #fff}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 4px 18px}
@@ -6683,6 +6684,22 @@ function renderPractice(){
   if (zh) group('WRITING 练字', [cbCard()]);
   if (!math) group(zh ? 'READING 阅读' : 'READING', [nwCard(sub), sbCard(sub)]);
 }
+/* ---------- version and update ----------
+   APPV must be the same text as "v" in version.json; raise both with every release. */
+const APPV = '2026-12-23 B';
+const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+async function checkUpdate(btn, note){
+  btn.disabled = true; note.textContent = 'Checking… 正在检查…';
+  let v = '';
+  try{ const r = await within(fetch('version.json?t=' + Date.now(), {cache:'no-store'}), 10000); if (r.ok) v = String((await r.json()).v || ''); }catch(e){}
+  btn.disabled = false;
+  if (!v){ note.textContent = 'Could not check. Is the internet on? 无法检查，请看看网络。'; return; }
+  if (v <= APPV){ note.textContent = 'This is the newest version ✓ 已是最新版'; return; }
+  if (inClaude()){ note.textContent = `Version ${v} is ready. Close this page, then open the app link again. 有新版本，请关掉这一页，再打开一次链接。`; return; }
+  note.textContent = 'Updating… 正在更新…'; saveLocal();
+  try{ const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('kibi-')).map(k => caches.delete(k))); }catch(e){}   // only the saved copy of the app; progress is kept elsewhere
+  location.reload();
+}
 function renderMe(){
   const m = $('#me'); m.innerHTML = '';
   const hub = el('div', 'hub'); m.append(hub);
@@ -6696,6 +6713,8 @@ function renderMe(){
   hub.append(st);
   const g = el('button', 'grownbtn', `${icon('lock', 2)} For grown-ups`); g.id = 'grownBtn'; g.onclick = () => { sfx.tap(); openAdmin(); };
   m.append(g);
+  const vb = el('div', 'verbox', `<span>Version 版本 ${APPV}</span>`), ub = el('button', 'btn ghost small', 'Check for update 检查更新'), un = el('p', 'small'); un.setAttribute('role', 'status');
+  ub.onclick = () => { sfx.tap(); checkUpdate(ub, un); }; vb.append(ub); m.append(vb, un);
 }
 const starHTML = n => [0, 1, 2].map(i => i < n ? icon('star', 3) : icon('star', 3, {Y:'#C9D0DC', h:'#E6EBF2'})).join('');
 function subjTabs(){

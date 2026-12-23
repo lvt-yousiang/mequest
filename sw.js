@@ -1,4 +1,4 @@
-const CACHE = 'kibi-a4fb36125e';
+const CACHE = 'kibi-93ce4697ca';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'favicon-32.png'];
 // Fresh copies on install (skip the browser's HTTP cache, or an old index.html can sneak back in).
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache:'reload'})))).then(() => self.skipWaiting())); });
@@ -7,7 +7,7 @@ const keep = (req, res) => { if (res.ok && new URL(req.url).origin === location.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith('/news.json')) return;   // daily news always comes from the network; the app keeps its own copy
+  if (/\/(news|version)\.json$/.test(url.pathname)) return;   // daily news always comes from the network; the app keeps its own copy
   // Opening the app: try the network first (a quick "not changed" check when nothing is new), so the newest version
   // shows up without closing and reopening. Offline or slow (over 4 s): use the saved copy.
   if (e.request.mode === 'navigate' || url.pathname.endsWith('/index.html')){
