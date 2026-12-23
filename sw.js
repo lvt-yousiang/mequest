@@ -1,7 +1,15 @@
 const CACHE = 'kibi-93ce4697ca';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'favicon-32.png'];
-// Fresh copies on install (skip the browser's HTTP cache, or an old index.html can sneak back in).
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache:'reload'})))).then(() => self.skipWaiting())); });
+const EXTRAS = ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'favicon-32.png'];
+// Fresh copies on install (skip the browser's HTTP cache, or an old index.html can sneak back in). The app page is over
+// 1 MB even when compressed, and an update is lost if the app is closed before the install ends: so download the page once
+// (it is saved under both of its names), and never let a missing icon stop an update.
+self.addEventListener('install', e => { e.waitUntil((async () => {
+  const c = await caches.open(CACHE), fresh = f => new Request(f, {cache:'reload'});
+  const page = await fetch(fresh('./')); if (!page.ok) throw new Error('page ' + page.status);
+  await Promise.all([c.put('./', page.clone()), c.put('index.html', page)]);
+  self.skipWaiting();   // not awaited: it only settles once this worker is active
+  await Promise.allSettled(EXTRAS.map(f => c.add(fresh(f))));
+})()); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const keep = (req, res) => { if (res.ok && new URL(req.url).origin === location.origin){ const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); } return res; };
 self.addEventListener('fetch', e => {
