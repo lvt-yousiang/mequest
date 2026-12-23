@@ -3324,7 +3324,9 @@ function ST(){
   return S.st || (S.st = {n:0, f:0, ms:0, msn:0, fw:0, hb:0, hu:0, sk:0, ws:0, vis:{y:[0, 0], n:[0, 0]}, au:[0, 0], nau:[0, 0], pos:{e:[0, 0], l:[0, 0]}, hr:{}, by:{}, sess:[], last:{}});
 }
 function rec(q, first, skipped){
-  if (!LS || LS.mode === 'learn') return;
+  if (!LS) return;
+  markSeen(q);
+  if (LS.mode === 'learn') return;
   const st = ST(), add = (a, ok) => { a[0]++; if (ok) a[1]++; };
   st.n++; if (first) st.f++;
   if (q.firstMs != null && q.firstMs < 120000){ st.ms += q.firstMs; st.msn++; }
@@ -4451,177 +4453,1019 @@ const SK2M = {
 };
 
 /* ================= Primary 2: English ================= */
-const tier = (d, E, C, H) => d <= 1 ? E.concat(C) : d <= 3 ? C.concat(E) : H.concat(H, C);
-const fillQ = (S, hints, extra) => cq(S[0], shuffle([S[1], ...S[2]]).map(x => opt(x, x, {txt:1})), S[1], hints, S[0].replace('___', S[1]), extra);
+/* P2 English question bank. Each skill has three sets: 1 star or less (easy), 2 stars (middle), 3 stars (hard).
+   One question a line: question|right answer|wrong|wrong. Lines that start with T: are the passage for the questions below them.
+   Edit or add lines freely; every question must have exactly one right answer. */
+const P2E = {
+e2_vowelteam: [`Which word has the same “ai” sound as RAIN?|train|ten|ran
+Which word has the same “ee” sound as TREE?|sheep|shop|step
+Which word has the same “oa” sound as BOAT?|coat|cot|cat
+Which word has the same “ay” sound as PLAY?|day|dog|did
+Which word has the same “ea” sound as LEAF?|bean|bed|bin
+Which word has the same “igh” sound as LIGHT?|night|net|knit
+Which word has the same “ow” sound as SNOW?|grow|frog|grab
+Which word has the same “ie” sound as PIE?|tie|tin|tea
+Which word rhymes with GREEN?|queen|grin|gran
+Which word rhymes with SNAIL?|tail|tall|till
+Which word rhymes with GOAT?|float|got|flat
+Which word rhymes with FIGHT?|right|fit|feet
+Which word rhymes with TRAY?|clay|tree|try
+Which word rhymes with BEACH?|teach|touch|back`, `Choose the correct spelling: The ___ fell all night long.|rain|rane|rayn
+Choose the correct spelling: I can see a ___ in the sky.|kite|kyte|kight
+Choose the correct spelling: The ___ is very bright tonight.|light|lihgt|liet
+Choose the correct spelling: Please ___ the door behind you.|close|cloas|clowse
+Choose the correct spelling: I like to ___ story books.|read|raed|reede
+Choose the correct spelling: The ___ jumped over the fence.|sheep|sheap|shepe
+Choose the correct spelling: We had buttered ___ for breakfast.|toast|towst|tost
+Choose the correct spelling: The ___ is moving slowly on the leaf.|snail|snale|snayl
+Choose the correct spelling: I brush my ___ every night.|teeth|teath|tethe
+Choose the correct spelling: The black ___ sat on the wire.|crow|croa|croe
+Choose the correct spelling: Wash your hands with ___.|soap|sope|sowp
+Choose the correct spelling: The plane flew ___ above the clouds.|high|hie|hige
+Choose the correct spelling: Turn left, not ___.|right|rihgt|riet
+Choose the correct spelling: We made pots out of ___.|clay|clai|claye`, `Which word does NOT have a long “a” sound?|bag|bake|paint
+Which word does NOT have a long “e” sound?|bed|team|field
+Which word does NOT have a long “i” sound?|pin|pie|night
+Which word does NOT have a long “o” sound?|pot|snow|toast
+In which word does “ea” sound like the “e” in BED?|bread|bean|beach
+In which word does “ow” sound like the “ow” in COW?|town|snow|grow
+In which word does “ie” say a long “e”, as in FIELD?|thief|tie|pie
+In which word does “ea” say a long “e”?|dream|head|heavy
+Which word has the same vowel sound as EIGHT?|day|die|tea
+Which word has the same vowel sound as KEY?|tea|day|toe
+Which two letters make the long “o” sound in TOE?|oe|to|te
+Which three letters make the long “i” sound in BRIGHT?|igh|bri|ght
+Choose the correct spelling: The puppy ran ___ in the garden.|away|awai|aweigh
+Choose the correct spelling: Please ___ to me what happened.|explain|explane|explayn`],
+e2_rcontrol: [`Which word has the “ar” sound as in CAR?|star|stay|stop
+Which word has the “or” sound as in FORK?|horse|house|hose
+Which word has the “er” sound as in HER?|bird|bid|bed
+Which word has the “ir” sound as in GIRL?|shirt|shot|shut
+Which word has the “ur” sound as in TURN?|nurse|nose|nice
+Which word has the “ar” sound as in PARK?|shark|shake|shack
+Which word has the “or” sound as in CORN?|storm|stem|stone
+Which word rhymes with CAR?|jar|jaw|joy
+Which word rhymes with FORK?|pork|pack|poke
+Which word rhymes with BIRD?|third|thread|bride
+Which word rhymes with DARK?|bark|bake|duck
+Which word rhymes with HORN?|corn|coin|can
+Which word rhymes with SKIRT?|dirt|dot|diet
+Which word rhymes with FARM?|arm|aim|foam`, `Fill in: The ___ (b_rd) is singing.|bird|berd|burd
+Fill in: Please ___ (t_rn) off the light.|turn|tern|tirn
+Fill in: My ___ (sh_rt) is blue.|shirt|shurt|shert
+Fill in: The ___ (st_rm) was loud.|storm|starm|sturm
+Fill in: We planted flowers in the ___ (g_rden).|garden|gorden|gerden
+Fill in: A ___ (sh_rk) has sharp teeth.|shark|shork|sherk
+Fill in: The ___ (n_rse) gave me a plaster.|nurse|nirse|nerse
+Fill in: The clown at the ___ (c_rcus) was funny.|circus|cercus|curcus
+Fill in: The ___ (t_rtle) hid in its shell.|turtle|tirtle|tertle
+Fill in: She wore a long ___ (sk_rt).|skirt|skurt|skert
+Fill in: My ___ (p_rple) crayon is missing.|purple|pirple|perple
+Fill in: We ate ___ (c_rn) on the cob.|corn|curn|cirn
+Fill in: I got a birthday ___ (c_rd).|card|cerd|curd
+Fill in: Do not ___ (b_rn) the toast!|burn|birn|bern`, `Choose the correct spelling: The ___ looked at the stars.|girl|gurl|gerl
+Choose the correct spelling: My ___ is in Primary 4.|sister|sistur|sistir
+Choose the correct spelling: I came in ___ and won a medal!|first|ferst|furst
+Choose the correct spelling: The farmer picked ___ apples.|thirteen|therteen|thurteen
+Choose the correct spelling: It is my ___ today.|birthday|berthday|burthday
+Choose the correct spelling: We wake up early in the ___.|morning|mirning|murning
+Choose the correct spelling: The ___ grew the carrots.|farmer|farmor|farmar
+Choose the correct spelling: The ___ showed us how to paint.|teacher|teachor|teachar
+Choose the correct spelling: I have a ___ in my shoe. Ouch!|thorn|thurn|thern
+Choose the correct spelling: The cat has soft ___.|fur|fer|fir
+Choose the correct spelling: Clouds of ___ covered the old books.|dirt|durt|dert
+Choose the correct spelling: Turn left at the ___.|corner|cerner|cirner
+Which word does NOT have an “er” sound?|farm|fern|first
+Which word does NOT have an “or” sound?|barn|born|short`],
+e2_silent: [`Which letter is silent in KNIFE?|k|n|f
+Which letter is silent in WRITE?|w|r|t
+Which letter is silent in LAMB?|b|l|m
+Which letter is silent in KNIT?|k|n|t
+Which letter is silent in THUMB?|b|m|u
+Which letter is silent in WRAP?|w|r|p
+Which letter is silent in COMB?|b|c|m
+Which letter is silent in KNOT?|k|n|t
+Which letter is silent in WRONG?|w|r|n
+Which word starts with a silent “k”?|knock|kick|king
+Which word starts with a silent “w”?|wrist|wind|wall
+Which word ends with a silent “b”?|climb|club|crab
+Which word starts with the same sound as NOSE?|knee|kite|key
+Which word starts with the same sound as RED?|write|white|wet`, `Choose the correct spelling: I ___ the answer!|know|knoe|kno
+Choose the correct spelling: Please ___ on the door.|knock|nock|knok
+Choose the correct spelling: Can you ___ a letter?|write|wriet|writ
+Choose the correct spelling: The baby can ___ up the stairs.|climb|clime|clim
+Choose the correct spelling: She wears a watch on her ___.|wrist|rist|wirst
+Choose the correct spelling: He cut the cake with a ___.|knife|nife|knief
+Choose the correct spelling: I hurt my ___ when I hit it with a hammer.|thumb|thum|thumm
+Choose the correct spelling: Help me ___ this present.|wrap|rapp|wrapp
+Choose the correct spelling: The ___ rode a white horse in the story.|knight|knigt|nihgt
+Choose the correct spelling: I use a ___ for my hair.|comb|come|coam
+Choose the correct spelling: Your answer is ___. Try again.|wrong|rong|worng
+Choose the correct spelling: Grandma likes to ___ scarves.|knit|nitt|knitt
+Choose the correct spelling: The bird ate every ___ of bread.|crumb|crum|crumm
+Choose the correct spelling: Turn the door ___ slowly.|knob|nob|knobb`, `Which word has a SOFT “c” (says s)?|city|cat|cup
+Which word has a SOFT “g” (says j)?|giant|goat|gate
+Which word says “f” but has no letter f?|phone|pony|hope
+Which word has a silent “h”?|hour|house|happy
+Which word has a silent “t”?|listen|winter|sister
+Which word has a silent “l”?|walk|wild|milk
+Which word has a HARD “c” (says k)?|candle|city|cereal
+Which word has a HARD “g”, as in GO?|garden|gentle|giraffe
+Which word has a silent “s”?|island|insect|inside
+Which word has a silent “gh”?|daughter|laugh|cough
+In which word does “gh” say “f”?|laugh|light|night
+Which word has the “ph” sound?|elephant|panther|helper
+Which letter is silent in HONEST?|h|n|t
+Which letter is silent in CASTLE?|t|c|s`],
+e2_spell: [`because|becuase|becos
+friend|freind|frend
+people|peple|peopel
+school|skool|scool
+there|thare|theer
+said|sed|siad
+what|wat|waht
+were|wer|weer
+come|cume|coem
+again|agen|agian
+little|littel|litle
+mother|muther|mothor
+water|warter|watter
+pretty|pritty|prety`, `different|diffrent|differant
+favourite|favrite|favourit
+answer|anser|answar
+library|libary|libery
+Wednesday|Wensday|Wednsday
+tomorrow|tomorow|tommorow
+already|allready|alredy
+minute|minit|minnute
+sentence|sentance|sentense
+enough|enuff|enouhg
+animal|animul|aminal
+breakfast|brekfast|breakfirst
+trouble|truble|troubel
+caught|cort|cawght`, `beautiful|beautifull|butiful
+February|Febuary|Februrary
+interesting|intresting|interisting
+probably|probly|probabley
+surprise|suprise|surprize
+believe|beleive|belive
+necessary|neccessary|necesary
+separate|seperate|separete
+vegetable|vegtable|vegetabel
+chocolate|choclate|chocolat
+temperature|temprature|temperture
+neighbour|nieghbour|neighber
+Saturday|Saterday|Satuday
+excellent|excelent|exellent`],
+e2_prefix: [`The opposite of HAPPY is ___.|unhappy|dishappy|rehappy
+The opposite of LOCK is ___.|unlock|dislock|relock
+The opposite of KIND is ___.|unkind|diskind|rekind
+The opposite of TIE is ___.|untie|distie|retie
+The opposite of AGREE is ___.|disagree|unagree|reagree
+The opposite of LUCKY is ___.|unlucky|dislucky|relucky
+The opposite of SAFE is ___.|unsafe|dissafe|resafe
+The opposite of WELL is ___.|unwell|diswell|rewell
+The opposite of HONEST is ___.|dishonest|unhonest|rehonest
+The opposite of OBEY is ___.|disobey|unobey|reobey
+To READ again is to ___.|reread|unread|disread
+To WRITE again is to ___.|rewrite|unwrite|diswrite
+To FILL again is to ___.|refill|unfill|disfill
+To HEAT again is to ___.|reheat|unheat|disheat`, `I spilt paint on my picture. I must ___ it.|redraw|undraw|disdraw
+The boy did not obey. He ___ his mother.|disobeyed|unobeyed|reobeyed
+We are home from our trip. Let us ___ the bags.|unpack|dispack|repack
+The room was messy. It was ___.|untidy|distidy|retidy
+My cup is empty. May I ___ it with water?|refill|unfill|disfill
+He told a lie. He was ___.|dishonest|unhonest|rehonest
+The sandcastle fell down. We had to ___ it.|rebuild|unbuild|disbuild
+It is my birthday! I cannot wait to ___ my presents.|unwrap|diswrap|rewrap
+I do not like the smell. I ___ it.|dislike|unlike|relike
+The soup is cold. Please ___ it.|reheat|unheat|disheat
+He has a fever. He feels ___.|unwell|diswell|rewell
+The film was so good that we want to ___ it.|rewatch|unwatch|diswatch
+Only one twin got a sweet. It was ___.|unfair|disfair|refair
+It is hot. ___ your jacket.|Unzip|Diszip|Rezip`, `Our team did not agree. We ___.|disagreed|unagreed|reagreed
+The magician made the coin vanish. It ___!|disappeared|unappeared|reappeared
+The sun went behind a cloud, then came out again. It ___.|reappeared|unappeared|disappeared
+Look through your work again. ___ your spelling.|Recheck|Uncheck|Discheck
+In REPLAY, what does “re-” mean?|again|not|before
+In UNABLE, what does “un-” mean?|not|again|full of
+Which word means “not comfortable”?|uncomfortable|discomfortable|recomfortable
+Which word means “to not trust someone”?|distrust|untrust|retrust
+Which word means “to use again”?|reuse|unuse|disuse
+Which word means “not usual”?|unusual|disusual|reusual
+Which word means “to connect no more”?|disconnect|unconnect|reconnect
+Which word means “to start again”?|restart|unstart|disstart
+Which word does NOT begin with a prefix?|uncle|unable|unkind
+Which word has NO prefix?|ready|reuse|rewrite`],
+e2_suffix: [`A dog that helps is ___.|helpful|helpless|helply
+She sang in a soft way. She sang ___.|softly|softful|softless
+A tree with no leaves is ___.|leafless|leafful|leafly
+A person who teaches is a ___.|teacher|teachful|teachly
+A person who sings is a ___.|singer|singful|singly
+Full of joy means ___.|joyful|joyless|joyly
+Without a home means ___.|homeless|homeful|homely
+In a slow way means ___.|slowly|slowful|slowless
+Full of colour means ___.|colourful|colourless|colourly
+In a loud way means ___.|loudly|loudful|loudless
+A person who paints is a ___.|painter|paintful|paintless
+Without a cloud means ___.|cloudless|cloudful|cloudly
+Full of hope means ___.|hopeful|hopeless|hopely
+In a brave way means ___.|bravely|braveful|braveless`, `Be ___ when you cross the road.|careful|careless|carely
+He ran ___ to catch the bus.|quickly|quickful|quickless
+The ___ boy forgot his bag again.|careless|careful|carely
+Thank you! This torch is very ___ in the dark.|useful|useless|usely
+A broken umbrella is ___ in the rain.|useless|useful|usely
+The ___ girl walked into the dark cave alone.|fearless|fearful|fearly
+Please close the door ___. The baby is asleep.|gently|gentless|gentful
+My knee is swollen and ___.|painful|painless|painly
+The ___ crossed the finish line first.|runner|runful|runless
+She is a fast ___. She won the swimming race.|swimmer|swimful|swimly
+The stars shone ___ in the sky.|brightly|brightful|brightless
+The kitten is very ___. It loves to play.|playful|playless|playly
+The night was dark and ___. There was no moon.|moonless|moonful|moonly
+We waited ___ behind the door for the surprise.|silently|silentful|silentless`, `My kite flew ___ than yours.|higher|highest|highly
+This is the ___ day of my life!|happiest|happyest|happier
+The baby is sleeping ___.|peacefully|peaceful|peacefuly
+Grandpa’s stories are always ___.|wonderful|wonderly|wonderless
+HAPPY + -ly = ___|happily|happyly|happly
+EASY + -ly = ___|easily|easyly|easly
+FUNNY + -er = ___|funnier|funnyer|funier
+BIG + -est = ___|biggest|bigest|biggist
+BEAUTY + -ful = ___|beautiful|beautyful|beautful
+BAKE + -er = ___|baker|bakeer|bakker
+In SPEECHLESS, what does “-less” mean?|without|full of|again
+In PEACEFUL, what does “-ful” mean?|full of|without|not
+Which word tells HOW someone did something?|angrily|angry|anger
+Which word means “without an end”?|endless|ending|ended`],
+e2_homophone: [`The ___ is shining brightly.|sun|son|sum
+I have ___ apples.|eight|ate|ait
+I can ___ a ship far away.|see|sea|sew
+We swam in the ___.|sea|see|she
+A ___ buzzed around the flower.|bee|be|bay
+My socks are ___, like the sky.|blue|blew|blow
+Come over ___, please.|here|hear|her
+We ___ a red bus at the zoo.|rode|road|rod
+Do not run across the ___.|road|rode|rod
+I put a ___ in the vase.|flower|flour|floor
+We need ___ to bake a cake.|flour|flower|floor
+Dad has only one ___, and it is me!|son|sun|soon
+The horse has a long ___.|tail|tale|tall
+I can write with my ___ hand.|right|write|rite`, `I ___ my lunch quickly.|ate|eight|eat
+The wind ___ my hat away.|blew|blue|blow
+Can you ___ the bell?|hear|here|hair
+We bought ___ new books, one for each of us.|two|too|to
+Look over ___!|there|their|they’re
+I want to come ___!|too|to|two
+We are going ___ the library.|to|too|two
+I ___ the answer to this sum.|know|no|now
+“___, thank you,” said Mei. “I am full.”|No|Know|Now
+Our team ___ the match!|won|one|own
+I have ___ brother and two sisters.|one|won|own
+Please ___ your name on the paper.|write|right|rite
+A ___ has thick brown fur.|bear|bare|beer
+The rabbit ate a ___ from the fruit bowl.|pear|pair|pare`, `The children packed ___ bags.|their|there|they’re
+I don’t know ___ it will rain.|whether|weather|wether
+___ going to the zoo tomorrow.|They’re|Their|There
+The ___ is hot and sunny today.|weather|whether|wether
+I bought a new ___ of shoes.|pair|pear|pare
+You can wear ___ blue shirt.|your|you’re|yours
+___ my best friend.|You’re|Your|Yours
+The dog hurt ___ paw.|its|it’s|it
+___ too late to go out now.|It’s|Its|It
+Grandma told us a ___ about a clever fox.|tale|tail|tell
+We had to ___ for the bus for an hour.|wait|weight|wet
+There is a ___ in my sock!|hole|whole|hall
+I ate the ___ pizza by myself.|whole|hole|hall
+Do not ___ paper. Use both sides.|waste|waist|west`],
+e2_agree: [`My brother ___ a red bicycle.|has|have|having
+The birds ___ singing.|are|is|am
+She ___ not like spiders.|does|do|doing
+I ___ seven years old.|am|is|are
+The cat ___ milk every morning.|drinks|drink|drinking
+My friends ___ in the same block.|live|lives|living
+This book ___ mine.|is|are|am
+These shoes ___ too small.|are|is|am
+Dad ___ to work by train.|goes|go|going
+We ___ a new teacher.|have|has|having
+The baby ___ a lot.|cries|cry|crying
+They ___ football after school.|play|plays|playing
+Mum and Dad ___ at home.|are|is|am
+Birds ___ two wings.|have|has|having`, `The flowers in the vase ___ pretty.|are|is|was
+There ___ many people at the party last night.|were|was|is
+There ___ a lizard on the wall now.|is|are|were
+Ali and I ___ in the same class.|are|is|am
+The box of crayons ___ on the table.|is|are|were
+My mother ___ delicious curry.|cooks|cook|cooking
+The boys ___ late for school yesterday.|were|was|is
+The scissors ___ sharp.|are|is|was
+My trousers ___ too long.|are|is|was
+The children ___ loudly when they are happy.|laugh|laughs|laughing
+Water ___ from the tap.|flows|flow|flowing
+___ your sister like durians?|Does|Do|Is
+___ your parents like durians?|Do|Does|Are
+The boy with the two dogs ___ my cousin.|is|are|were`, `Each of the boys ___ a book.|has|have|having
+Every pupil ___ a water bottle.|has|have|having
+One of my friends ___ in China.|lives|live|living
+The news ___ very exciting last night.|was|were|are
+Everybody ___ a turn.|gets|get|getting
+Nobody ___ the answer.|knows|know|knowing
+Someone ___ at the door.|is|are|am
+Everyone ___ here on time yesterday.|was|were|are
+The pair of scissors ___ on the desk.|is|are|were
+Two of my pencils ___ missing.|are|is|was
+The bag of marbles ___ heavy.|is|are|were
+A pair of socks ___ under the bed.|is|are|were
+Neither of the twins ___ milk.|drinks|drink|drinking
+Mathematics ___ my favourite subject.|is|are|am`],
+e2_ant: [`big|small|large|huge
+hot|cold|warm|sunny
+up|down|over|high
+happy|sad|glad|funny
+open|shut|wide|big
+wet|dry|cold|rainy
+long|short|thin|tall`, `brave|scared|strong|bold
+early|late|soon|first
+loud|quiet|noisy|happy
+empty|full|clean|open
+heavy|light|big|thick
+rough|smooth|hard|bumpy
+remember|forget|think|know`, `ancient|modern|old|broken
+generous|selfish|kind|rich
+shallow|deep|narrow|wet
+arrive|leave|reach|visit
+polite|rude|friendly|quiet
+lazy|hardworking|sleepy|slow
+increase|decrease|grow|add`],
+e2_syn: [`big|large|tiny|tall
+glad|happy|sad|angry
+fast|quick|slow|late
+little|small|huge|loud
+shut|close|open|push
+begin|start|end|stop
+sick|ill|well|strong`, `shout|yell|whisper|sing
+tired|sleepy|awake|hungry
+tiny|little|huge|heavy
+smart|clever|silly|kind
+present|gift|card|party
+jump|leap|crawl|fall
+scared|afraid|brave|bored`, `enormous|huge|tiny|heavy
+delighted|pleased|upset|tired
+furious|very angry|very happy|very sleepy
+difficult|hard|easy|long
+repair|fix|break|buy
+silent|quiet|noisy|dark
+speedy|quick|slow|careful`],
+e2_tense: [`Yesterday, I ___ to the park.|went|go|goes
+Last night, we ___ a movie.|watched|watch|watches
+She ___ a song at the concert last week.|sang|sing|sings
+Yesterday, he ___ an apple.|ate|eat|eats
+Last Sunday, Dad ___ us to the beach.|took|take|takes
+I ___ my bicycle yesterday.|rode|ride|rides
+We ___ the floor last night.|cleaned|clean|cleans
+Last week, Mum ___ me a new bag.|bought|buy|buys
+The dog ___ at the postman yesterday.|barked|bark|barks
+I ___ a letter to Grandma last month.|wrote|write|writes
+Every day, she ___ her teeth.|brushes|brush|brushing
+Every night, Dad ___ me a story.|reads|reading|read to
+Now, the baby ___.|is sleeping|slept|sleep
+Tomorrow, we ___ to the zoo.|will go|went|gone`, `Look! The cat ___ the fish.|is eating|are eating|eat
+When I came home, Mum ___ dinner.|was cooking|is cooking|cooks
+The children ___ when the bell rang.|were playing|was playing|are playing
+I ___ my homework every day.|do|does|doing
+Listen! Someone ___ the piano.|is playing|are playing|play
+Last year, I ___ how to swim.|learnt|learn|learning
+Be quiet! The baby ___.|is sleeping|sleep|are sleeping
+We ___ a rainbow after the rain yesterday.|saw|see|seen
+He ___ his arm last Friday.|broke|break|broken
+They ___ TV when the lights went out.|were watching|are watching|was watching
+The sun ___ in the east every day.|rises|rise|rising
+Mei ___ me her pencil this morning because I had lost mine.|gave|give|given
+I ___ my leg while I was running yesterday.|hurt|hurts|hurting
+Next week, my cousin ___ with us.|will stay|stayed|stay`, `Look at those dark clouds! It ___.|is going to rain|rained|has rain
+He ___ his keys yesterday, so he could not open the door.|lost|loses|losing
+While Dad ___ the car, it started to rain.|was washing|is washing|were washing
+Mei ___ the piano since she was five.|has played|plays|playing
+I ___ my homework already.|have finished|has finished|finishing
+The girls ___ when the teacher walked in.|were talking|was talking|are talking
+She ___ her glass of milk and then went to bed.|drank|drinks|drunk
+The bird ___ away when it saw the cat.|flew|flies|flown
+The balloon ___ with a loud pop just now.|burst|bursts|bursting
+Ali fell while he ___ down the stairs.|was running|is running|runs
+We ___ our lunch before the bell rang.|ate|eat|eaten
+He ___ never been to Japan.|has|have|is
+The thief ___ when he saw the police.|ran|runs|running
+Grandpa ___ us a funny story last night.|told|tells|telled`],
+e2_compare: [`An elephant is ___ than a cat.|bigger|big|biggest
+Ali is the ___ boy in the class.|tallest|taller|tall
+Today is ___ than yesterday.|hotter|hot|hottest
+A snail is ___ than a rabbit.|slower|slow|slowest
+This is the ___ box of all.|heaviest|heavier|heavy
+A river is ___ than a drain.|longer|long|longest
+Dad is ___ than me.|older|old|oldest
+The cheetah is the ___ land animal.|fastest|faster|fast
+My bag is ___ than yours.|lighter|light|lightest
+Which of the three pencils is the ___?|shortest|shorter|short
+Ice is ___ than water.|colder|cold|coldest
+This is the ___ room in the house.|smallest|smaller|small
+A lorry is ___ than a car.|louder|loud|loudest
+Sam is the ___ runner in our team.|quickest|quicker|quick`, `This puzzle is ___ than that one.|easier|easyer|easiest
+Mei is the ___ of the three sisters.|youngest|younger|young
+My drawing is ___ than yours.|better|gooder|best
+This is the ___ day of the year.|hottest|hotest|hotter
+The clown’s hat is ___ than his shoes.|funnier|funnyer|funniest
+This is the ___ cake I have ever eaten!|best|goodest|better
+My room is ___ than my brother’s.|tidier|tidyer|tidiest
+The kitten is ___ than the cat.|thinner|thiner|thinnest
+Of the two boxes, this one is ___.|larger|largest|large
+This is the ___ road in our town.|busiest|busyest|busier
+Your hands are ___ than mine.|dirtier|dirtyer|dirtiest
+A rose is ___ than a weed.|prettier|prettyer|prettiest
+He is the ___ boy I know.|kindest|kinder|kind
+The soup is ___ now than before.|hotter|hoter|hottest`, `This is the ___ story I have ever read.|most interesting|interestingest|more interesting
+Your cough is ___ today than yesterday.|worse|badder|worst
+Of all the fruits here, durians are the ___.|most expensive|expensivest|more expensive
+She ran ___ than anyone else.|faster|more fast|fastest
+A tiger is ___ than a cat.|more dangerous|dangerouser|most dangerous
+That was the ___ film I have ever seen. I fell asleep!|worst|worse|baddest
+This garden is ___ than ours.|more beautiful|beautifuller|most beautiful
+Ben has ___ stickers than me.|more|most|many
+Of us all, Siti has the ___ stickers.|most|more|many
+My house is ___ from school than yours.|farther|farthest|far
+You must be ___ next time.|more careful|carefuller|most careful
+He is as ___ as his father.|tall|taller|tallest
+This is the ___ comfortable chair in the shop.|most|more|much
+I feel ___ today than I did last week.|better|weller|best`],
+e2_adverb: [`The tortoise walked ___.|slowly|slow|slowness
+The baby slept ___.|quietly|quiet|quietness
+Jun ran ___ to the finish line.|quickly|quick|quickness
+She sang ___.|sweetly|sweet|sweetness
+The lion roared ___.|loudly|loud|loudness
+He smiled ___.|happily|happy|happiness
+The boy cried ___.|sadly|sad|sadness
+Hold the kitten ___.|gently|gentle|gentleness
+The soldier fought ___.|bravely|brave|bravery
+She spoke ___ to me.|kindly|kind|kindness
+Write your name ___.|neatly|neat|neatness
+The sun shone ___.|brightly|brighten|brightness
+Hold the rope ___!|tightly|tightened|tightness
+He answered ___.|politely|polite|politeness`, `She smiled ___ at the new girl.|warmly|warm|warmth
+The thunder roared ___ last night.|noisily|noisy|noise
+He did his work ___.|carefully|careful|care
+Please speak ___ in the library.|softly|soft|softness
+We crossed the road ___.|safely|safe|safety
+The dog waited ___ for its dinner.|hungrily|hungry|hunger
+She solved the sum ___.|easily|easy|ease
+He shouted ___ at the thief.|angrily|angry|anger
+The snow fell ___ on the roof.|lightly|lighter|lightness
+The boys shared the sweets ___.|equally|equal|equals
+She tiptoed ___ past the sleeping dog.|silently|silent|silence
+The children played ___ in the sun.|cheerfully|cheerful|cheer
+Dad drove ___ in the heavy rain.|cautiously|cautious|caution
+The clown danced ___.|foolishly|foolish|fool`, `The team played ___ and won the cup.|well|good|goodly
+The fire spread ___ through the forest.|rapidly|rapid|rapidness
+She ___ opened the old box.|nervously|nervous|nervousness
+The children waited ___ for the show to start.|patiently|patient|patience
+She worked very ___ and passed the test.|hard|hardly|harder than
+I was so tired that I could ___ walk.|hardly|hard|harder
+The plane landed ___ on the runway.|smoothly|smooth|smoothness
+He ___ forgot his homework, so he said sorry.|accidentally|accident|accidental
+Which word tells HOW? “Ali proudly showed his medal.”|proudly|showed|medal
+Which word tells HOW? “The old man walked slowly home.”|slowly|old|home
+Which word tells HOW? “Suddenly we heard a noise, and Mum quietly locked the door.”|quietly|noise|door
+Which word tells HOW? “The friendly girl waved shyly.”|shyly|friendly|waved
+Which word tells HOW? “The silly monkey ate the banana greedily.”|greedily|silly|monkey
+Which word tells HOW? “My lovely aunt hugged me tightly.”|tightly|lovely|hugged`],
+e2_preptime: [`My birthday is ___ May.|in|on|at
+We have swimming ___ Monday.|on|in|at
+School starts ___ 7.30 a.m.|at|on|in
+It rains a lot ___ December.|in|on|at
+We visit Grandma ___ Sunday.|on|in|at
+I go to bed ___ 9 o’clock.|at|on|in
+Our lesson ends ___ 1 o’clock.|at|on|in
+Children’s Day is ___ October.|in|on|at
+The party is ___ Friday.|on|in|at
+Lunch is ___ 12.30 p.m.|at|on|in
+School holidays start ___ June.|in|on|at
+I have piano ___ Tuesday.|on|in|at
+The bus comes ___ 6.45 a.m.|at|on|in
+Our class photo is ___ Wednesday.|on|in|at`, `I was born ___ 2019.|in|on|at
+We open presents ___ Christmas Day.|on|in|at
+The owl hunts ___ night.|at|in|on
+We play outside ___ the afternoon.|in|at|on
+I brush my teeth ___ the morning.|in|at|on
+National Day is ___ 9 August.|on|in|at
+We eat dinner ___ the evening.|in|on|at
+The sun is high in the sky ___ noon.|at|on|in
+We have a party ___ my birthday.|on|in|at
+Leaves fall ___ autumn.|in|on|at
+Everyone was asleep ___ midnight.|at|on|in
+My baby sister was born ___ 3 March.|on|in|at
+Our school was built ___ 1998.|in|on|at
+We wear new clothes ___ New Year’s Day.|on|in|at`, `The shop is closed ___ Sundays.|on|in|at
+I have lived here ___ three years.|for|since|at
+She has been waiting ___ 9 o’clock.|since|for|in
+We have a test ___ Monday morning.|on|in|at
+It rained ___ two hours.|for|since|on
+Wash your hands ___ you eat.|before|until|since
+The library is open from 9 a.m. ___ 5 p.m.|to|at|since
+I fell asleep ___ the long film.|during|while|since
+Ali has been sick ___ Tuesday.|since|for|in
+We went out to play ___ lunch, when we were full.|after|since|until
+Wait here ___ I come back.|until|since|during
+The show starts ___ ten minutes, so hurry!|in|since|on
+We stayed at the beach ___ sunset, then went home.|until|since|on
+We met ___ the first day of school.|on|in|at`],
+e2_quant: [`I have ___ sweets left. Only two!|a few|a little|much
+There is ___ milk in the glass.|a little|a few|many
+How ___ pencils do you have?|many|much|little
+How ___ water did you drink?|much|many|few
+There are ___ stars in the sky.|many|much|a little
+I have ___ apple.|an|some|many
+There are ___ birds on the tree.|some|much|a little
+Please give me ___ sugar.|a little|a few|many
+How ___ children are there?|many|much|little
+How ___ rice do you want?|much|many|few
+I can see ___ clouds today.|a few|much|a little
+She has ___ friends.|many|much|a little
+Add ___ salt to the soup.|a little|a few|many
+We saw ___ monkeys at the zoo.|some|much|a little`, `Is there ___ juice in the fridge?|any|many|few
+We need ___ eggs to bake a cake.|some|any|much
+There isn’t ___ time left.|much|many|few
+___ of the children like ice cream.|All|Every|Much
+I do not have ___ money with me.|any|many|few
+There are not ___ seats left on the bus.|many|much|little
+Do you have ___ brothers or sisters?|any|much|a little
+There is ___ sand in my shoe.|some|many|a few
+There aren’t ___ eggs in the box.|any|some|much
+We had too ___ homework yesterday.|much|many|few
+There were too ___ people in the lift.|many|much|little
+We do not have ___ bread left.|any|many|a few
+She put ___ honey in her tea.|a little|a few|many
+He made ___ mistakes, but only small ones.|a few|a little|much`, `There are ___ apples than oranges in the basket.|fewer|less|little
+I drank ___ water than my brother.|less|fewer|few
+___ student has a locker.|Every|All|Many
+Very ___ people came because of the rain.|few|little|less
+We have ___ food for everyone, so do not worry.|enough|few|many
+___ of my hands are dirty.|Both|Every|Much
+There is ___ traffic today than yesterday.|less|fewer|few
+There are ___ cars today than yesterday.|fewer|less|much
+The box is empty. There are ___ sweets in it.|no|any|some
+I have two kites. ___ of them can fly.|Neither|Every|Much
+___ of the cake is gone. Only one slice is left.|Most|Many|Every
+Hurry! We have very ___ time.|little|few|many
+A ___ of bread, please.|loaf|bunch|pair
+May I have a ___ of water?|glass|slice|pair`],
+e2_conj: [`I like apples ___ bananas.|and|but|so
+I was tired, ___ I went to bed early.|so|because|or
+Do you want rice ___ noodles?|or|so|because
+He is small ___ strong.|but|or|because
+I was hungry, ___ I ate a bun.|so|because|or
+She is crying ___ she fell down.|because|so|or
+We bought pens ___ paper.|and|but|so
+I can swim, ___ I cannot dive.|but|so|because
+Is it hot ___ cold?|or|so|because
+It was raining, ___ we took an umbrella.|so|because|or
+I am happy ___ it is my birthday.|because|so|or
+Tom ___ Ali are friends.|and|but|so
+I ran fast, ___ I missed the bus.|but|or|if
+Shall we walk ___ take the bus?|or|so|because`, `She stayed home ___ she was sick.|because|so|but
+I wanted to play, ___ it was raining.|but|so|because
+Brush your teeth ___ you go to bed.|before|because|or
+We dried ourselves ___ we finished swimming.|after|before|or
+The bag was heavy, ___ I helped her carry it.|so|because|or
+He looked left and right ___ he crossed the road.|before|because|or
+The shop was closed, ___ we went home.|so|because|or
+I love durian, ___ my sister hates it.|but|so|because
+The plant died ___ nobody watered it.|because|so|but
+Take off your shoes ___ you enter the house.|before|so|or
+Hurry up, ___ you will miss the bus!|or|because|but
+We clapped ___ the show ended.|when|or|but
+The phone rang ___ I was sleeping.|while|or|so
+She was thirsty, ___ she drank some water.|so|because|or`, `___ it was raining, we still played football.|Although|Because|So
+You cannot go out ___ you finish your homework.|until|and|so
+Hold my hand ___ we cross the road.|while|but|so
+I will help you ___ you help me.|if|but|or
+___ you are tired, you should rest.|If|Although|Until
+___ he was very rich, he was not happy.|Although|Because|If
+Mum has been cooking ___ she came home.|since|or|but
+Put on a coat ___ you will not feel cold.|so that|because|although
+You will be late ___ you leave now.|unless|because|so
+___ the bell rang, we lined up.|When|Unless|Although
+We will go to the beach ___ it does not rain.|if|unless|but
+She smiled even ___ she was sad.|though|because|so
+You can have ___ the cake or the ice cream, not both.|either|and|so
+___ I was sick, I did not go to school.|Because|Although|Unless`],
+e2_punct: [`Where is my bag?|Where is my bag.|where is my bag?
+What a beautiful day!|what a beautiful day.|What a beautiful day?
+My name is Mei.|my name is Mei.|My name is mei.
+I like ice cream.|i like ice cream.|I like ice cream
+Can you help me?|Can you help me.|can you help me?
+We live in Singapore.|We live in singapore.|we live in Singapore.
+Today is Monday.|Today is monday.|today is Monday.
+Look out!|look out!|Look out?
+How old are you?|How old are you.|how old are you?
+The cat is asleep.|the cat is asleep.|The cat is asleep?
+Ali and I are friends.|Ali and i are friends.|ali and I are friends.
+Who is that man?|Who is that man!|who is that man
+It is my birthday in June.|It is my birthday in june.|it is my birthday in June.
+Please sit down.|please sit down.|Please sit down?`, `I bought pens, pencils and erasers.|I bought pens pencils and erasers.|I bought, pens, pencils, and, erasers.
+“Come here,” said Mum.|Come here, said Mum.|“Come here, said Mum.”
+We went to Sentosa on Saturday.|We went to sentosa on saturday.|we went to Sentosa on Saturday.
+Tom’s dog is very friendly.|Toms dog is very friendly.|Tom’s dog is very friendly
+I can’t find my shoes.|I cant find my shoes.|I ca’nt find my shoes.
+We saw lions, tigers and bears.|We saw lions tigers and bears.|We saw lions, tigers and, bears.
+“I am hungry,” said Ben.|I am hungry, said Ben.|“I am hungry said Ben.”
+My sister’s bag is red.|My sisters bag is red.|My sister’s bag is Red.
+Yes, I would like some tea.|Yes I would like some tea|yes, I would like some tea.
+Don’t touch that!|Dont touch that!|Do’nt touch that!
+Is Mrs Tan your teacher?|Is mrs tan your teacher?|Is Mrs Tan your teacher.
+This is Dad’s car.|This is Dads car.|This is dads car.
+We visit Grandma every Chinese New Year.|We visit Grandma every chinese new year.|we visit grandma every Chinese New Year.
+It’s raining outside.|Its raining outside.|It’s raining outside`, `“Can we go to the park?” asked Ben.|“Can we go to the park.” asked Ben.|Can we go to the park? asked Ben.
+The girls’ bags are on the table. There are three girls.|The girl’s bags are on the table. There are three girls.|The girls bags are on the table. There are three girls.
+It’s time to feed the cat its dinner.|Its time to feed the cat it’s dinner.|It’s time to feed the cat it’s dinner.
+“Look out!” shouted Dad.|“Look out” shouted Dad!|Look out! shouted Dad.
+Mum said, “It is time for bed.”|Mum said, It is time for bed.|Mum said “it is time for bed”
+After lunch, we went home.|After lunch, we went home|after lunch, We went home.
+We’re going to Malaysia in June.|Were going to Malaysia in June.|We’re going to malaysia in june.
+“Where are you going?” asked Siti.|“Where are you going,” asked Siti?|Where are you going? asked Siti.
+The dog wagged its tail.|The dog wagged it’s tail.|the dog wagged its tail.
+I like Maths, but my brother likes Art.|I like Maths, but my brother likes Art|i like Maths, but my brother likes Art.
+“Happy birthday!” we shouted.|“Happy birthday” we shouted!|Happy birthday! we shouted.
+They’re playing with Ali’s ball.|They’re playing with Alis ball.|Theyre playing with Ali’s ball.
+“I love this book,” said Mei.|“I love this book” said, Mei.|“I love this book, said Mei.”
+Mr Lee’s shop sells bread, cakes and pies.|Mr Lees shop sells bread, cakes and pies.|Mr Lee’s shop sells bread cakes and pies.`],
+e2_edit: [`She go to school every day.|go|She|school
+I has two brothers.|has|I|brothers
+The dog wag its tail.|wag|dog|tail
+He are my best friend.|are|He|friend
+We is going home.|is|We|home
+I have three cat.|cat|three|have
+She like ice cream.|like|She|cream
+They was happy.|was|They|happy
+Him is my brother.|Him|is|brother
+I am a boys.|boys|am|I
+The birds is singing.|is|birds|singing
+There are five book on the desk.|book|five|desk
+My mother cook dinner every night.|cook|mother|night
+I see a elephant.|a|see|elephant`, `Yesterday we buyed some fruit.|buyed|Yesterday|fruit
+There is three cats on the wall.|is|three|wall
+He runned to the bus stop.|runned|He|stop
+Mei and me went shopping.|me|Mei|shopping
+She eated all the cake.|eated|She|cake
+We goed to the zoo last week.|goed|zoo|week
+Last night I see a shooting star.|see|night|star
+My foots are cold.|foots|My|cold
+The mouses ran away.|mouses|ran|away
+He is play football now.|play|football|now
+This shoes are new.|This|shoes|new
+Give the ball to he.|he|ball|Give
+We have swimming in Monday.|in|swimming|Monday
+I am more old than you.|more|am|you`, `Each of the boys have a pencil.|have|Each|pencil
+She is more taller than her sister.|more|taller|sister
+I have less friends than him.|less|friends|have
+The childrens are playing.|childrens|are|playing
+He sang very good at the concert.|good|sang|concert
+One of the plates are broken.|are|One|broken
+I didn’t saw the bus.|saw|didn’t|bus
+She don’t like milk.|don’t|like|milk
+He has went home already.|went|home|already
+There are too much people here.|much|There|people
+Everyone are ready to go.|are|Everyone|ready
+The cat hurt it’s paw.|it’s|cat|paw
+I have lived here since two years.|since|lived|years
+Your the best teacher in the school.|Your|best|teacher`],
+e2_join: [`I was hungry. I ate a sandwich.|I was hungry, so I ate a sandwich.|I was hungry, but I ate a sandwich.|I was hungry or I ate a sandwich.
+Ali likes cats. Ali likes dogs.|Ali likes cats and dogs.|Ali likes cats but dogs.|Ali likes cats so dogs.
+I have a pen. I have a ruler.|I have a pen and a ruler.|I have a pen or a ruler.|I have a pen so a ruler.
+Mei is tall. Her sister is short.|Mei is tall, but her sister is short.|Mei is tall because her sister is short.|Mei is tall, so her sister is short.
+It was hot. I turned on the fan.|It was hot, so I turned on the fan.|It was hot, but I turned on the fan.|It was hot because I turned on the fan.
+Dad can cook. Dad can bake.|Dad can cook and bake.|Dad can cook so bake.|Dad can cook because bake.
+The box is big. The box is light.|The box is big but light.|The box is big so light.|The box is big because light.
+I fell down. I cried.|I fell down and cried.|I fell down but crying.|I fell down or cried.
+Do you want milk? Do you want juice?|Do you want milk or juice?|Do you want milk so juice?|Do you want milk but juice?
+The baby is tired. She is yawning.|The baby is yawning because she is tired.|The baby is tired because she is yawning.|The baby is tired, but she is yawning.
+Tom ran. Tom jumped.|Tom ran and jumped.|Tom ran so jumped.|Tom ran because jumped.
+I like carrots. I do not like peas.|I like carrots, but I do not like peas.|I like carrots, so I do not like peas.|I like carrots because I do not like peas.
+My shoes were dirty. I washed them.|My shoes were dirty, so I washed them.|My shoes were dirty because I washed them.|My shoes were dirty or I washed them.
+The sky is blue. The sea is blue.|The sky and the sea are blue.|The sky but the sea is blue.|The sky or the sea are blue.`, `It rained. We stayed indoors.|We stayed indoors because it rained.|We stayed indoors, but it rained.|It rained because we stayed indoors.
+The cake was nice. It was too sweet.|The cake was nice, but it was too sweet.|The cake was nice, so it was too sweet.|The cake was nice because it was too sweet.
+Mei finished her homework. Then Mei watched TV.|After Mei finished her homework, she watched TV.|Before Mei finished her homework, she watched TV.|Mei watched TV, so she finished her homework.
+Ben missed the bus. He woke up late.|Ben missed the bus because he woke up late.|Ben woke up late because he missed the bus.|Ben missed the bus, so he woke up late.
+I washed my hands. Then I ate lunch.|I washed my hands before I ate lunch.|I washed my hands after I ate lunch.|I ate lunch before I washed my hands.
+The floor was wet. Siti slipped.|Siti slipped because the floor was wet.|The floor was wet because Siti slipped.|Siti slipped, but the floor was wet.
+Ravi is small. He is very strong.|Ravi is small, but he is very strong.|Ravi is small, so he is very strong.|Ravi is small because he is very strong.
+The lights went out. We lit a candle.|The lights went out, so we lit a candle.|The lights went out because we lit a candle.|We lit a candle, but the lights went out.
+We may go to the zoo. We may go to the beach.|We may go to the zoo or the beach.|We may go to the zoo so the beach.|We may go to the zoo because the beach.
+I brushed my teeth. Then I went to bed.|I brushed my teeth before I went to bed.|I went to bed before I brushed my teeth.|I brushed my teeth after I went to bed.
+The dog barked. It saw a cat.|The dog barked because it saw a cat.|The dog saw a cat because it barked.|The dog barked or it saw a cat.
+The bell rang. We went home then.|When the bell rang, we went home.|Before the bell rang, we went home.|The bell rang because we went home.
+Jun lost his ball. He was sad.|Jun was sad because he lost his ball.|Jun lost his ball because he was sad.|Jun lost his ball, but he was sad.
+I called my friend. She did not answer.|I called my friend, but she did not answer.|I called my friend, so she did not answer.|I called my friend because she did not answer.`, `The boy is my cousin. The boy is wearing a red cap.|The boy who is wearing a red cap is my cousin.|The boy which is wearing a red cap is my cousin.|The boy is my cousin who red cap.
+It was raining. We still went out.|Although it was raining, we still went out.|Because it was raining, we still went out.|It was raining, so we still went out.
+She was tired. She kept running.|Even though she was tired, she kept running.|She was tired, so she kept running.|She was tired because she kept running.
+The lady is my aunt. The lady is holding a baby.|The lady who is holding a baby is my aunt.|The lady which is holding a baby is my aunt.|The lady is holding a baby is my aunt.
+This is the book. I bought it yesterday.|This is the book which I bought yesterday.|This is the book who I bought yesterday.|This is the book because I bought yesterday.
+The phone rang. I was bathing at that time.|The phone rang while I was bathing.|The phone rang because I was bathing.|The phone rang until I was bathing.
+Do your homework first. Then you can play.|You can play after you do your homework.|You can play before you do your homework.|You can play, but you do your homework.
+The soup was hot. Ali drank it quickly.|Although the soup was hot, Ali drank it quickly.|Because the soup was hot, Ali drank it quickly.|The soup was hot because Ali drank it quickly.
+The dog is mine. The dog has a white tail.|The dog which has a white tail is mine.|The dog who it has a white tail is mine.|The dog has a white tail is mine.
+You must hurry. If not, you will be late.|You must hurry or you will be late.|You must hurry because you were late.|You must hurry and you will be late.
+We waited. At last, the rain stopped.|We waited until the rain stopped.|We waited because the rain stopped.|We waited, but the rain stopped.
+I may finish my work early. Then I will help you.|If I finish my work early, I will help you.|Although I finish my work early, I will help you.|I finish my work early because I will help you.
+Mina cannot swim. Her brother cannot swim.|Mina and her brother cannot swim.|Mina or her brother can swim.|Mina cannot swim, but her brother can.
+The farmer was old. He worked every day.|Although the farmer was old, he worked every day.|The farmer was old because he worked every day.|The farmer worked every day, so he was old.`],
+e2_build: [`My grandmother lives in a small flat.
+The children are playing in the field.
+We went to the zoo on Sunday.
+She has a pretty blue dress.
+Dad is washing his car.
+I like to eat noodles.
+The dog is under the table.
+My brother can ride a bicycle.
+We have a new teacher.
+The bird is in its nest.
+Can you help me, please?
+He put the ball into a box.
+There are many fish in the pond.
+Where is my school bag?`, `The little girl was scared of thunder.
+Every morning, Dad walks our dog in the park.
+My sister drew a picture of our house.
+The hungry boy ate three bowls of rice.
+Grandpa tells us a story every night.
+We must wash our hands before eating.
+The monkey climbed up the tall tree.
+Mum bought some fresh fish at the market.
+Why are you crying in your room?
+The bus was full of noisy children.
+I forgot to bring my water bottle.
+Our class is going to visit a farm.
+The baby laughed when she saw the clown.
+Please help me to carry this heavy box.`, `The tired farmer sat under a tree to rest.
+When the bell rang, all pupils lined up quietly.
+Although it was late, the children were still awake.
+The boy who won the race is my cousin.
+If it rains tomorrow, we will stay at home.
+I was so sleepy that my head dropped onto the desk.
+She has lived in Singapore since she was born.
+Mum was cooking dinner when I came home.
+Do not cross the road until you see a green man.
+We could not play outside because it was raining.
+My father is the tallest person in our family.
+How many books did you borrow from the library?
+The cake that my aunt baked was very delicious.
+After finishing his homework, Ravi went out to play.`],
+e2_seq: [`Ali felt very thirsty after football.|He walked to the canteen.|He bought a cold drink.|He drank it all at once.|He was not thirsty any more.
+The class planned a picnic.|Everyone packed food for it.|They took a bus to the park.|They ate under a big tree.|They cleaned up and went home.
+Mei woke up.|She got out of bed.|She put on her uniform.|She walked to school.|She sat down in her classroom.
+It was time for a bath.|Jun filled the tub with water.|He got in and washed himself.|He got out of the tub.|He dried himself with a towel.
+Dad bought a watermelon.|He carried it home.|He cut it into slices.|We ate the slices.|We threw away the skin.
+Siti got a new book.|She opened it at the first page.|She read until the middle.|She reached the last page.|She told her friend how it ended.
+Tom wanted to post a letter.|He wrote it neatly.|He put it into an envelope.|He stuck a stamp on the envelope.|He dropped it into the postbox.
+The baby began to cry.|Mum heard her.|Mum made some milk.|The baby drank it.|The baby went back to sleep, full and happy.
+We bought tickets for a film.|We found our seats.|The lights went off.|The film started.|The film ended and we went home.
+Ravi took out some paper.|He drew a fish on it.|He coloured the fish orange.|He cut the orange fish out.|He stuck it on the wall.
+Dark clouds filled the sky.|It began to rain.|The children ran inside.|The rain stopped.|The children went out to play again.
+Grandma planted a seed.|She watered the soil every day.|A tiny shoot came up.|The plant grew tall.|A yellow flower opened at the top.
+The alarm rang at the fire station.|The firemen jumped into the fire engine.|They drove to the burning shop.|They sprayed water on the fire.|The fire went out.
+Lily’s shoelace came loose.|She stepped on it.|She tripped and fell.|A teacher helped her up.|The teacher tied the lace for her.`, `The caterpillar hatched from a tiny egg.|It ate many leaves and grew bigger.|It made a hard shell around itself.|A butterfly came out of the shell.|The butterfly flew away.
+Mum mixed flour, sugar and eggs.|She poured the mixture into a tin.|She baked it in the oven.|She let the hot cake cool down.|We shared the cake with our neighbours.
+Priya found a lost kitten in the rain.|She carried it home in her jacket.|Mum dried it with a towel.|They gave the dry kitten some warm milk.|After its milk, the kitten fell asleep.
+Ben’s tooth felt wobbly.|He wiggled it with his tongue.|It fell out during lunch.|He put it in a small box.|At home, he opened the box to show Dad.
+Aisha saw a wallet on the floor.|She picked it up.|She gave it to a policeman.|The policeman found the owner.|The owner thanked Aisha.
+Kumar entered a race.|He practised every evening for a month.|The day of the race came.|He ran as fast as he could.|He won a gold medal.
+Our kite got stuck in a tree.|We asked Uncle Lim for help.|He fetched a ladder.|He climbed up and pulled the kite free.|We flew the kite again.
+Mina lost her pencil case.|She looked under her desk.|It was not there, so she asked her friends.|One friend had seen it in the library.|She ran to the library and found it.
+The hen sat on her eggs.|One egg began to crack.|A small beak poked out.|The whole chick came out, wet and tired.|Soon its feathers were dry and fluffy.
+Jay broke Mum’s vase.|He hid the pieces at first.|He felt bad about hiding them.|He told Mum the truth.|Mum forgave him for being honest.
+We arrived at the beach.|We began to build a sandcastle.|We put a flag on top of it.|A big wave rushed in.|The sandcastle was washed away.
+The bus broke down.|The driver phoned for help.|A second bus came.|We climbed onto the second bus.|It took us to school.
+Sara had a fever at school.|Her teacher called Dad.|Dad took her to the doctor.|The doctor gave her some medicine.|She took the medicine and got better.
+Leo wanted a robot.|He saved his coins in a jar.|One day, the jar was full.|He took the money to the toy shop.|He came home with his robot.`, `A thirsty crow saw a jug with a little water in it.|Its beak could not reach the water.|It dropped stones into the jug.|The water rose to the top.|The crow drank and flew off.
+A hare laughed at a slow tortoise.|The tortoise asked him to race.|The hare ran ahead and took a nap.|The tortoise walked past the sleeping hare.|The hare woke up too late to win.
+A lion caught a mouse.|The mouse begged, and the lion let it go.|Later, the lion was trapped in a net.|The mouse heard him roar and came.|It chewed the net and set him free.
+Nadia was nervous about her show.|Her name was called.|She walked onto the stage.|She sang her song without a mistake.|Everyone clapped and she smiled with relief.
+There was no wind, so our boat stopped.|We waited for an hour.|At last, a breeze began to blow.|The sails filled with air.|We sailed safely to land.
+Hugo heard a strange noise at night.|He switched on his torch.|He followed the noise to the kitchen.|There he saw a cat in the bin.|He laughed and let the cat out.
+The class wanted to raise money for a sick boy.|They baked biscuits at home.|They sold the biscuits at school.|They counted the money they had made.|They gave the money to the boy’s family.
+Wei Ming forgot his lunch.|By noon, his tummy was rumbling.|Omar heard it and asked where his food was.|Omar gave him half a sandwich.|The next day, Wei Ming brought a bun for Omar.
+The river was very dirty.|People in the town held a meeting about it.|They agreed to clean it on Saturday.|On Saturday, they picked up all the rubbish.|Fish came back to the clean water.
+Zara’s balloon slipped from her hand.|It floated up to the ceiling.|Her tall uncle reached for the string.|He pulled the balloon down.|He tied it to her wrist so it would not fly off again.
+Dan could not ride a bicycle.|His sister held the seat while he pedalled.|He wobbled and fell a few times.|One day, she let go and he did not fall.|Now he rides to school by himself.
+A baby bird fell from its nest.|Ken found it on the grass.|He told the zoo keeper about it.|The keeper looked after it for weeks.|When it was strong, the keeper set it free.
+Mum gave Ivy a shopping list.|Ivy went to the shop with it.|She put everything on the list into a basket.|She paid at the counter.|She carried the bags home to Mum.
+The old clock stopped ticking.|Grandpa opened the back of it.|He found a broken wheel inside.|He put in a new wheel.|The clock began to tick again.`],
+e2_comp: [`T:Last Saturday, Ravi and his father went fishing at the reservoir. They packed sandwiches and water. By noon, Ravi had caught three small fish. They let all the small fish go back into the water.
+When did Ravi go fishing?|last Saturday|last Sunday|yesterday
+How many fish did Ravi catch?|three|one|four
+What did they do with the small fish?|let them go|cooked them|sold them
+T:Mei has a pet rabbit called Snowy. Snowy is white with one black ear. It lives in a cage near the kitchen. Every evening, Mei feeds it carrots.
+What kind of animal is Snowy?|a rabbit|a cat|a hamster
+Which part of Snowy is black?|one ear|its tail|its nose
+When does Mei feed Snowy?|every evening|every morning|at noon
+T:It was Ben’s birthday. He turned seven. His aunt gave him a red kite and his grandmother baked a chocolate cake. After cutting the cake, Ben flew his kite in the park.
+How old is Ben?|seven|six|eight
+Who baked the cake?|his grandmother|his aunt|his mother
+Where did Ben fly his kite?|in the park|at the beach|at school
+T:Lina takes bus 12 to school. She always sits beside her friend Amy. The ride takes fifteen minutes. On Friday, the bus was late, so they had to run to class.
+Which bus does Lina take?|bus 12|bus 15|bus 20
+Who sits beside Lina?|Amy|her sister|her teacher
+Why did they run to class?|the bus was late|it was raining|they were hungry
+T:There was a big mango tree behind Uncle Tan’s house. In June, it was full of yellow mangoes. Uncle Tan used a long pole to pick them. He gave a bag of mangoes to each neighbour.
+Where was the mango tree?|behind the house|in the park|beside the road
+What did Uncle Tan use to pick the mangoes?|a long pole|a ladder|his hands
+Who got the bags of mangoes?|his neighbours|his pupils|his cousins`, `T:Siti’s class planted green beans in paper cups. Every day, they watered the beans and placed the cups near the window. After a week, tiny shoots appeared. Siti measured hers with a ruler. It was four centimetres tall!
+Where did the class put the cups?|near the window|under the table|in the cupboard
+When did the shoots appear?|after a week|after a day|after a month
+How tall was Siti’s plant?|four centimetres|four metres|forty centimetres
+T:On Sunday, the Lim family took the cable car to Sentosa. Jun was afraid of heights, so he held his mother’s hand tightly. His sister Hui looked down and pointed at the tiny ships below. When they reached the island, they went straight to the aquarium.
+How did the family get to Sentosa?|by cable car|by bus|by ship
+Why did Jun hold his mother’s hand?|he was afraid of heights|he was cold|he was lost
+Where did they go first on the island?|to the aquarium|to the beach|to a restaurant
+T:Otters live along some rivers in Singapore. They have thick brown fur that keeps them warm in the water. They hunt for fish early in the morning. Otters live in family groups, and the older ones teach the pups to swim.
+What keeps otters warm in the water?|their thick fur|the sun|their long tails
+When do otters hunt for fish?|early in the morning|at noon|late at night
+Who teaches the pups to swim?|the older otters|people|the fish
+T:Mrs Rao owns a small bakery. She gets up at four o’clock every morning to bake bread. By seven, there is always a long queue outside. Her raisin buns sell out first, so people who come late have to buy plain ones.
+What time does Mrs Rao get up?|four o’clock|seven o’clock|six o’clock
+What sells out first?|raisin buns|plain buns|cakes
+What do people who come late buy?|plain buns|raisin buns|biscuits
+T:Hana could not find her library book. She looked under her bed and inside her school bag. Then she remembered reading it in the car. She ran to the car park, and there it was, on the back seat.
+Where did Hana look first?|under her bed|in the car|in the library
+Where had she been reading the book?|in the car|in bed|at school
+Where was the book?|on the back seat|inside her school bag|on a shelf`, `T:Long ago, a farmer had a goose that laid one golden egg each day. He sold the eggs and became rich, but he wanted more. One night, he let the goose out to look inside its nest for more gold. There was nothing there, and the goose flew away for ever.
+How many golden eggs did the goose lay each day?|one|two|ten
+How did the farmer become rich?|he sold the eggs|he sold the goose|he found gold in a river
+What did the farmer find in the nest?|nothing|more eggs|a gold ring
+T:Snails move on one flat foot. They leave a trail of slime behind them, which helps them to slide over rough ground. In dry weather, a snail pulls itself into its shell and closes the opening. It comes out again when it rains.
+How many feet does a snail have?|one|two|four
+What does the slime help a snail to do?|slide over rough ground|find its food|make its shell
+When does a snail stay inside its shell?|in dry weather|when it rains|when it eats
+T:The pupils of 2B held a toy sale on Thursday. Each toy cost two dollars. Omar brought the most toys, but Nur sold the most because she called out to everyone who walked by. They used the money to buy books for a children’s home.
+How much did each toy cost?|two dollars|three dollars|ten dollars
+Who sold the most toys?|Nur|Omar|the teacher
+What did the class do with the money?|bought books for a children’s home|bought more toys|had a class party
+T:Grandpa’s old radio stopped working. Dad wanted to throw it away, but Kai asked if he could try to repair it. He opened it carefully and found that one wire was loose. After Kai and his uncle fixed the wire, Grandpa’s favourite songs filled the room again.
+What did Dad want to do with the radio?|throw it away|repair it|sell it
+What was wrong with the radio?|a loose wire|a dead battery|a broken button
+Who helped Kai to fix it?|his uncle|his dad|his grandpa`],
+e2_infer: [`T:Jun stared at the clock. It was almost ten. His tummy rumbled loudly. He had woken up late and had to rush out of the house.
+How did Jun feel?|hungry|full|sleepy
+What did Jun most likely miss?|his breakfast|his dinner|his supper
+Why did Jun keep looking at the clock?|he was waiting for a meal break|he had a new clock|the clock was broken
+T:The ground was wet and there were puddles everywhere. People were closing their umbrellas and the sun was peeping through the clouds.
+What had just happened?|it had rained|it had snowed|there had been a fire
+What is the weather like now?|it is clearing up|it is getting darker|a storm is starting
+Why were people closing their umbrellas?|the rain had stopped|the umbrellas were broken|it was night-time
+T:Mum put the candles on the cake and switched off the lights. Everyone hid behind the sofa. “Shh! She is coming!” whispered Dad.
+What was the family planning?|a surprise party|a picnic|a game of chess
+Why did Dad whisper?|he did not want to be heard|he had a sore throat|he was angry
+Why did everyone hide?|to surprise someone|they were scared|it was raining
+T:Ali put on his goggles and stretched his arms. He dipped one toe in. “Brrr!” he said. Then he took a deep breath and jumped.
+Where was Ali?|at a swimming pool|at the library|on a bus
+What was the water like?|cold|hot|dirty
+Why did Ali take a deep breath?|he was going under the water|he was tired|he was sleepy
+T:Sam’s eyes kept closing. His head dropped onto his book. Dad smiled, carried him to his room and switched off the lamp.
+How did Sam feel?|sleepy|excited|angry
+Where did Dad put Sam?|in bed|in the bath|in the car
+What time of day was it, most likely?|night|noon|morning`, `T:Aisha’s eyes filled with tears as she hugged her grandmother at the airport. “I will miss you,” she whispered. The plane would leave in an hour.
+How did Aisha feel?|sad|excited|angry
+Where was the grandmother probably going?|far away on a plane|to the market|to school
+How does Aisha feel about her grandmother?|she loves her|she is afraid of her|she does not know her
+T:Mr Goh looked at the empty hook by the door. He checked his pockets twice. Then he sighed and sat down on the steps outside his flat to wait for his wife.
+What had Mr Goh lost?|his keys|his shoes|his dog
+Why did he wait for his wife?|she could open the door|she had his dinner|she was at the airport
+How did Mr Goh feel?|annoyed|proud|excited
+T:The classroom was silent. Mina’s hand shook as she turned over her paper. She read the first question and a big smile spread across her face.
+What was Mina doing?|taking a test|painting a picture|watching a film
+How did she feel at first?|nervous|bored|sleepy
+Why did she smile?|she knew the answer|she saw a friend|the test was over
+T:Rex sat by the door with his lead in his mouth. His tail thumped on the floor. When Kim picked up her shoes, he barked and ran round in circles.
+What is Rex?|a dog|a bird|a cat
+What did Rex want?|to go for a walk|to go to sleep|to have a bath
+How did Rex feel when Kim picked up her shoes?|excited|scared|sad
+T:Nora looked at the last slice of pizza. Then she looked at her little brother, whose plate was empty. She pushed the slice towards him. “I am full,” she said, though her tummy still rumbled.
+Was Nora really full?|no, she was still hungry|yes, she had eaten too much|yes, she was feeling sick
+Why did she say she was full?|so that her brother would eat it|because she hated pizza|because she was in a hurry
+What kind of girl is Nora?|kind|greedy|lazy`, `T:Danny pushed his spinach under his rice and put down his spoon. “All done!” he said brightly. Mum lifted the rice with a fork and raised one eyebrow.
+What was Danny trying to do?|hide his spinach|cook some rice|help his mum
+How does Danny feel about spinach?|he does not like it|he loves it|he has never seen it
+What did Mum find out?|Danny had not eaten his spinach|Danny had eaten everything|the rice was cold
+T:The new girl stood alone at the edge of the playground, looking at her shoes. Priya stopped skipping. She walked over and held out one end of her rope.
+How did the new girl feel?|lonely|proud|angry
+What did Priya want the girl to do?|play with her|go home|tidy the rope
+What kind of girl is Priya?|friendly|selfish|rude
+T:By the time Grandfather reached the top of the stairs, he was holding the rail with both hands. He stopped to catch his breath. Leela took his shopping bags without a word.
+How did Grandfather feel?|tired|bored|excited
+Why did Leela take the bags?|to help him|to look inside them|to play a trick on him
+What do we learn about the stairs?|there were many of them|they were moving|they were wet
+T:Hassan’s sandcastle had taken all morning. He turned round to get his bucket. When he looked back, there was only a smooth patch of wet sand, and the water was sliding away.
+What happened to the sandcastle?|a wave washed it away|a dog knocked it down|a boy took it
+Where was Hassan?|at the beach|in the desert|in a classroom
+How did Hassan most likely feel?|disappointed|sleepy|proud`],
+e2_vocab: [`The puppy was so tiny that it could fit into Mei’s palm.|tiny|very small|very loud|very fast
+The soup was delicious, so Ali asked for more.|delicious|very tasty|very cold|very old
+The room was so noisy that I could not hear my friend.|noisy|very loud|very dark|very clean
+The giant was so enormous that his head touched the clouds.|enormous|very big|very kind|very sad
+Dad was furious when he saw the scratches on his new car. He shouted!|furious|very angry|very sleepy|very happy
+The classroom was spotless after we swept and wiped it.|spotless|very clean|full of dots|very noisy
+Siti was terrified of the big snake and ran away.|terrified|very scared|very proud|very hungry
+The path was narrow, so we had to walk one behind another.|narrow|not wide|not long|not dirty
+The ice was so slippery that I fell twice.|slippery|easy to slide on|easy to eat|hard to see
+He whispered the secret so that only I could hear it.|whispered|said very softly|shouted loudly|wrote down
+The box was too heavy to lift, so we dragged it across the floor.|dragged|pulled along|threw away|opened up
+The hungry boy gobbled up his food in one minute.|gobbled|ate very quickly|cooked slowly|gave away
+The clown’s jokes made us giggle all evening.|giggle|laugh|cry|sleep
+The balloon burst with a loud bang when it touched the thorn.|burst|broke open suddenly|grew bigger|floated away`, `After the long walk, Grandpa was exhausted and fell asleep on the sofa.|exhausted|very tired|very hungry|very happy
+The children were thrilled when they heard they were going to the beach.|thrilled|very excited|very scared|very bored
+The rabbit vanished into the bushes and we never saw it again.|vanished|disappeared|jumped|slept
+The library was so peaceful that I could read for hours.|peaceful|calm and quiet|full of people|far away
+The generous man gave all his coins to the poor boy.|generous|happy to share|good at counting|very rich
+She was puzzled by the riddle and scratched her head.|puzzled|confused|pleased|hurt
+We must protect baby turtles from birds that want to eat them.|protect|keep safe|catch|count
+The cup was cracked, so the water leaked out.|leaked|came out slowly through a hole|became hot|froze into ice
+The boys quarrelled over the toy and would not talk to each other.|quarrelled|argued|laughed|sang
+Ben trembled in the cold wind until Mum gave him a coat.|trembled|shook|danced|ran
+It is dangerous to play with fire because you may get burnt.|dangerous|not safe|not fun|not easy
+Wash the muddy shoes before you come in.|muddy|covered in wet earth|brand new|too small
+The lazy cat dozed in the sun all afternoon.|dozed|slept lightly|ran about|ate a lot
+He was grateful for our help and thanked us many times.|grateful|thankful|sorry|afraid`, `The old bridge was fragile, so only one person could cross at a time.|fragile|easily broken|very strong|very long
+Ben was reluctant to jump into the cold pool, so he stood at the side for a long time.|reluctant|not wanting to do something|very keen|too tired
+The streets were deserted. There was not a single person around.|deserted|empty|crowded|sandy
+The jar was full to the brim, so some juice spilt when I moved it.|brim|top edge|bottom|lid
+We were famished after the hike and finished every grain of rice.|famished|very hungry|very sleepy|very wet
+The clumsy waiter dropped three plates in one evening.|clumsy|often dropping or bumping into things|very careful|very friendly
+The two teams arrived simultaneously, so nobody had to wait.|simultaneously|at the same time|very late|one after another
+The ancient temple was built two thousand years ago.|ancient|very old|very tall|newly built
+She glanced at her watch and then went on reading.|glanced|looked quickly|stared for a long time|lost
+The path was so steep that we had to climb it on our hands and knees.|steep|going up sharply|flat and smooth|full of flowers
+The dog was obedient. It sat the moment its owner told it to.|obedient|doing what it is told|always hungry|very naughty
+The task seemed impossible, but in the end we found a way to do it.|impossible|not able to be done|very easy|very fun
+The stubborn donkey would not move, no matter how hard we pulled.|stubborn|refusing to change its mind|ready to help|too weak
+Drops of rain trickled down the window.|trickled|flowed slowly|flew quickly|froze`]
+};
+const P2E_SETS = {};
+function p2eSets(k){
+  return P2E_SETS[k] || (P2E_SETS[k] = P2E[k].map(set => { let t = ''; return set.split('\n').reduce((a, ln) => { if (ln.startsWith('T:')) t = ln.slice(2); else a.push({p:ln.split('|'), t}); return a; }, []); }));
+}
+/* d 0: easy · 1: mostly middle · 2: middle and hard · 3 and up: hard */
+function p2ePick(k, d){
+  const [E, C, H] = p2eSets(k);
+  return pick(d <= 0 ? E : d === 1 ? E.concat(C, C) : d === 2 ? C.concat(C, H) : H);
+}
+const txtOpts = a => shuffle(a).map(x => opt(x, x, {txt:1}));
+const p2eFill = (k, d, hints, extra) => { const S = p2ePick(k, d).p; return cq(S[0], txtOpts(S.slice(1)), S[1], hints, /___/.test(S[0]) ? S[0].replace('___', S[1]) : `The answer is “${S[1]}”.`, typeof extra === 'function' ? extra(S) : extra); };
+const p2eStory = (k, d, hints, lead) => { const {p:S, t} = p2ePick(k, d); return cq(S[0], txtOpts(S.slice(1)), S[1], hints, `${lead}: ${S[1]}.`, {visual:panel(`<p class="story">${hx(t)}</p>`), say:`${t} ${S[0]}`}); };
 const GEN2E = {
-e2_vowelteam(d){
-  const S = pick(tier(d,
-    [['Which word has the same “ai” sound as RAIN?', 'train', ['ten', 'ran']], ['Which word has the same “ee” sound as TREE?', 'sheep', ['shop', 'step']], ['Which word has the same “oa” sound as BOAT?', 'coat', ['cot', 'cat']], ['Which word has the same “ay” sound as PLAY?', 'day', ['dog', 'did']]],
-    [['Choose the correct spelling: The ___ is shining.', 'rain', ['rane', 'rayn']], ['Choose the correct spelling: I can see a ___ in the sky.', 'kite', ['kyte', 'kight']], ['Choose the correct spelling: We ___ to the beach.', 'went', ['wennt', 'whent']], ['Choose the correct spelling: The ___ is very bright tonight.', 'light', ['lite', 'lihgt']], ['Choose the correct spelling: Please ___ the window.', 'close', ['cloze', 'clowse']], ['Choose the correct spelling: I like to ___ books.', 'read', ['reed', 'raed']]],
-    [['Which word does NOT have a long “a” sound?', 'bag', ['bake', 'paint']], ['Which word does NOT have a long “e” sound?', 'bed', ['team', 'field']], ['Which word does NOT have a long “i” sound?', 'pin', ['pie', 'night']], ['Which word does NOT have a long “o” sound?', 'pot', ['snow', 'toast']]]));
-  return fillQ(S, ['Say each word out loud and listen to the vowel sound.', 'Two letters can make one long vowel sound: ai, ay, ee, ea, oa, ow, igh, ie.'], {say:S[0]});
-},
-e2_rcontrol(d){
-  const S = pick(tier(d,
-    [['Which word has the “ar” sound as in CAR?', 'star', ['stay', 'stop']], ['Which word has the “or” sound as in FORK?', 'horse', ['house', 'hose']], ['Which word has the “er” sound as in HER?', 'bird', ['bid', 'bed']]],
-    [['Fill in: The ___ (b_rd) is singing.', 'bird', ['berd', 'burd']], ['Fill in: Please ___ (t_rn) off the light.', 'turn', ['tern', 'tirn']], ['Fill in: My ___ (sh_rt) is blue.', 'shirt', ['shurt', 'shert']], ['Fill in: We went to the ___ (p_rk).', 'park', ['pork', 'perk']], ['Fill in: The ___ (st_rm) was loud.', 'storm', ['starm', 'sturm']]],
-    [['Choose the correct spelling: The ___ looked at the stars.', 'girl', ['gurl', 'gerl']], ['Choose the correct spelling: My ___ is in Primary 4.', 'sister', ['sistur', 'sistir']], ['Choose the correct spelling: I got the ___ prize!', 'first', ['ferst', 'furst']], ['Choose the correct spelling: The farmer has a big ___.', 'farm', ['form', 'ferm']]]));
-  return fillQ(S, ['Listen for the vowel + r sound.', 'er, ir and ur can sound the same. Picture the word in your storybook.'], {say:S[0]});
-},
-e2_silent(d){
-  const S = pick(tier(d,
-    [['Which letter is silent in KNIFE?', 'k', ['n', 'f']], ['Which letter is silent in WRITE?', 'w', ['r', 't']], ['Which letter is silent in LAMB?', 'b', ['l', 'm']]],
-    [['Choose the correct spelling: I ___ the answer!', 'know', ['no', 'kno']], ['Choose the correct spelling: Please ___ on the door.', 'knock', ['nock', 'knok']], ['Choose the correct spelling: Can you ___ a letter?', 'write', ['rite', 'wright']], ['Choose the correct spelling: The baby can ___ up the stairs.', 'climb', ['clime', 'clim']], ['Choose the correct spelling: The ___ on my watch is gold.', 'wrist', ['rist', 'wirst']]],
-    [['Which word has a SOFT “c” (says s)?', 'city', ['cat', 'cup']], ['Which word has a SOFT “g” (says j)?', 'giant', ['goat', 'gate']], ['Which word says “f” but has no letter f?', 'phone', ['pony', 'hope']], ['Which word has a silent “h”?', 'hour', ['house', 'happy']]]));
-  return fillQ(S, ['Say the word out loud. Which letters can you NOT hear?', 'Some letters are silent: kn, wr, mb. c and g can be soft before e, i and y.'], {say:S[0]});
-},
+e2_vowelteam:d => p2eFill('e2_vowelteam', d, ['Say each word out loud and listen to the vowel sound.', 'Two letters can make one long vowel sound: ai, ay, ee, ea, oa, ow, igh, ie.']),
+e2_rcontrol:d => p2eFill('e2_rcontrol', d, ['Listen for the vowel + r sound.', 'er, ir and ur can sound the same. Picture the word in your storybook.']),
+e2_silent:d => p2eFill('e2_silent', d, ['Say the word out loud. Which letters can you NOT hear?', 'Some letters are silent: kn, wr, mb. c and g can be soft before e, i and y.']),
 e2_spell(d){
-  const W = pick(tier(d,
-    [['because', ['becuase', 'becos']], ['friend', ['freind', 'frend']], ['people', ['peple', 'peopel']], ['school', ['skool', 'scool']], ['there', ['thare', 'ther']]],
-    [['beautiful', ['beautifull', 'butiful']], ['different', ['diffrent', 'differant']], ['favourite', ['favrite', 'favourit']], ['answer', ['anser', 'answar']], ['library', ['libary', 'libery']], ['Wednesday', ['Wensday', 'Wednsday']]],
-    [['February', ['Febuary', 'Februrary']], ['interesting', ['intresting', 'interisting']], ['probably', ['probly', 'probabley']], ['surprise', ['suprise', 'surprize']], ['believe', ['beleive', 'belive']]]));
-  return cq('Which word is spelled correctly?', shuffle([W[0], ...W[1]]).map(x => opt(x, x, {txt:1})), W[0], ['Say the word slowly in parts.', 'Check each part with how it looks in your books.'], `“${W[0]}” is spelled ${W[0].split('').join('-')}.`, {say:`Which word is spelled correctly? ${W[0]}.`});
+  const W = p2ePick('e2_spell', d).p;
+  return cq('Which word is spelled correctly?', txtOpts(W), W[0], ['Say the word slowly in parts.', 'Check each part with how it looks in your books.'], `“${W[0]}” is spelled ${W[0].split('').join('-')}.`, {say:`Which word is spelled correctly? ${W[0]}.`});
 },
-e2_prefix(d){
-  const S = pick(tier(d,
-    [['The opposite of HAPPY is ___.', 'unhappy', ['dishappy', 'rehappy']], ['The opposite of LOCK is ___.', 'unlock', ['dislock', 'relock']], ['The opposite of LIKE is ___.', 'dislike', ['unlike', 'relike']]],
-    [['I spilt my paint. I must ___ the picture.', 'redraw', ['undraw', 'disdraw']], ['The boy did not obey. He ___ his mother.', 'disobeyed', ['unobeyed', 'reobeyed']], ['Mum asked me to ___ my bag after the trip.', 'unpack', ['dispack', 'repack']], ['The room was not tidy. It was ___.', 'untidy', ['distidy', 'retidy']]],
-    [['Our team did not agree. We ___.', 'disagreed', ['unagreed', 'reagreed']], ['The magician made the coin ___.', 'disappear', ['unappear', 'reappear']], ['Please ___ your spelling before you hand it in.', 'recheck', ['uncheck', 'discheck']], ['It is not fair. It is ___.', 'unfair', ['disfair', 'refair']]]));
-  return fillQ(S, ['A prefix goes at the start of a word and changes its meaning.', 'un- and dis- mean “not” or “the opposite”. re- means “again”.']);
-},
-e2_suffix(d){
-  const S = pick(tier(d,
-    [['A dog that helps is ___.', 'helpful', ['helpless', 'helply']], ['She sang in a soft way. She sang ___.', 'softly', ['softful', 'softless']], ['A tree with no leaves is ___.', 'leafless', ['leafful', 'leafly']]],
-    [['Be ___ when you cross the road.', 'careful', ['careless', 'carely']], ['He ran ___ to catch the bus.', 'quickly', ['quickful', 'quickless']], ['The ___ boy forgot his bag again.', 'careless', ['careful', 'carely']], ['Thank you! You are very ___.', 'kind', ['kindless', 'kindful']]],
-    [['My kite flew ___ than yours.', 'higher', ['highest', 'more high']], ['This is the ___ day of my life!', 'happiest', ['happyest', 'happier']], ['The baby is sleeping ___.', 'peacefully', ['peaceful', 'peacefuly']], ['Grandpa’s stories are always ___.', 'wonderful', ['wonderly', 'wonderless']]]));
-  return fillQ(S, ['A suffix goes at the end of a word.', '-ful means “full of”, -less means “without”, -ly tells how something is done.']);
-},
-e2_homophone(d){
-  const S = pick(tier(d,
-    [['I ___ a big dog at the park.', 'saw', ['sore', 'sow']], ['The ___ is shining brightly.', 'sun', ['son', 'sum']], ['I have ___ apples.', 'eight', ['ate', 'ait']]],
-    [['I ___ my lunch quickly.', 'ate', ['eight', 'eat']], ['The wind ___ my hat away.', 'blew', ['blue', 'blow']], ['Can you ___ the bell?', 'hear', ['here', 'hair']], ['We bought ___ new books.', 'two', ['too', 'to']], ['Look over ___!', 'there', ['their', "they're"]]],
-    [['The children packed ___ bags.', 'their', ['there', "they're"]], ['I don’t know ___ it will rain.', 'whether', ['weather', 'wether']], ['The ___ carried the ball in its mouth.', 'dog', ['dock', 'dug']], ['___ going to the zoo tomorrow.', "They're", ['Their', 'There']], ['A ___ is a female deer.', 'doe', ['dough', 'do']]]));
-  return fillQ(S, ['Homophones sound the same but are spelled differently and mean different things.', 'Read the whole sentence. Which meaning fits?']);
-},
+e2_prefix:d => p2eFill('e2_prefix', d, ['A prefix goes at the start of a word and changes its meaning.', 'un- and dis- mean “not” or “the opposite”. re- means “again”.']),
+e2_suffix:d => p2eFill('e2_suffix', d, ['A suffix goes at the end of a word.', '-ful means “full of”, -less means “without”, -ly tells how something is done.']),
+e2_homophone:d => p2eFill('e2_homophone', d, ['Homophones sound the same but are spelled differently and mean different things.', 'Read the whole sentence. Which meaning fits?']),
 e2_synant(d){
-  const ant = coin();
-  const S = ant ? pick(tier(d, [['big', 'small', ['large', 'huge']], ['hot', 'cold', ['warm', 'sunny']], ['up', 'down', ['over', 'high']]], [['brave', 'scared', ['strong', 'bold']], ['early', 'late', ['soon', 'first']], ['loud', 'quiet', ['noisy', 'happy']], ['empty', 'full', ['clean', 'open']]], [['ancient', 'modern', ['old', 'broken']], ['generous', 'selfish', ['kind', 'rich']], ['shallow', 'deep', ['narrow', 'wet']]]))
-                : pick(tier(d, [['big', 'large', ['tiny', 'tall']], ['glad', 'happy', ['sad', 'angry']], ['fast', 'quick', ['slow', 'late']]], [['shout', 'yell', ['whisper', 'sing']], ['tired', 'sleepy', ['awake', 'hungry']], ['begin', 'start', ['finish', 'stop']], ['tiny', 'little', ['huge', 'heavy']]], [['enormous', 'huge', ['tiny', 'heavy']], ['delighted', 'pleased', ['upset', 'tired']], ['furious', 'very angry', ['very happy', 'very sleepy']]]));
-  return cq(`Which word means the ${ant ? 'OPPOSITE of' : 'SAME as'} “${S[0]}”?`, shuffle([S[1], ...S[2]]).map(x => opt(x, x, {txt:1})), S[1], [ant ? 'Opposite means as different as can be.' : 'Same means nearly the same meaning.', `Put each word into a sentence with “${S[0]}”. Does it ${ant ? 'flip' : 'keep'} the meaning?`], `“${S[0]}” and “${S[1]}” are ${ant ? 'opposites' : 'synonyms'}.`);
+  const ant = coin(), S = p2ePick(ant ? 'e2_ant' : 'e2_syn', d).p;
+  return cq(`Which word means the ${ant ? 'OPPOSITE of' : 'SAME as'} “${S[0]}”?`, txtOpts(S.slice(1)), S[1], [ant ? 'Opposite means as different as can be.' : 'Same means nearly the same meaning.', `Put each word into a sentence with “${S[0]}”. Does it ${ant ? 'flip' : 'keep'} the meaning?`], `“${S[0]}” and “${S[1]}” are ${ant ? 'opposites' : 'synonyms'}.`);
 },
-e2_tense(d){
-  const S = pick(tier(d,
-    [['Yesterday, I ___ to the park.', 'went', ['go', 'goes']], ['Last night, we ___ a movie.', 'watched', ['watch', 'watches']], ['She ___ a song at the concert last week.', 'sang', ['sing', 'sings']]],
-    [['Look! The cat ___ the fish.', 'is eating', ['ate', 'eats']], ['When I came home, Mum ___ dinner.', 'was cooking', ['is cooking', 'cooks']], ['The children ___ when the bell rang.', 'were playing', ['was playing', 'are playing']], ['I ___ my homework every day.', 'do', ['did', 'doing']]],
-    [['By the time we arrived, the bus ___.', 'had left', ['has left', 'leaves']], ['He ___ his keys, so he could not open the door.', 'had lost', ['loses', 'has lose']], ['While Dad ___ the car, it started to rain.', 'was washing', ['washed', 'is washing']], ['Mei ___ the piano since she was five.', 'has played', ['plays', 'played']]]));
-  return fillQ(S, ['Look for time clues: yesterday, now, look!, when, while, every day.', 'Past = already happened. -ing with am/is/are = happening now; with was/were = happening in the past.']);
-},
-e2_agree(d){
-  const S = pick(tier(d,
-    [['My brother ___ a red bicycle.', 'has', ['have', 'having']], ['The birds ___ singing.', 'are', ['is', 'am']], ['She ___ not like spiders.', 'does', ['do', 'doing']]],
-    [['Each of the boys ___ a book.', 'has', ['have', 'are']], ['The flowers in the vase ___ pretty.', 'are', ['is', 'was']], ['Neither Ali nor Ben ___ here.', 'is', ['are', 'were']], ['There ___ many people at the party.', 'were', ['was', 'is']]],
-    [['A flock of birds ___ flying south.', 'is', ['are', 'were']], ['One of my friends ___ in China.', 'lives', ['live', 'living']], ['The news ___ very exciting.', 'was', ['were', 'are']], ['Everybody ___ a turn.', 'gets', ['get', 'getting']]]));
-  return fillQ(S, ['Find WHO or WHAT the sentence is about.', 'One person or thing: is, has, does, -s. More than one: are, have, do.']);
-},
+e2_tense:d => p2eFill('e2_tense', d, ['Look for time clues: yesterday, now, look!, when, while, every day.', 'Past = already happened. -ing with am/is/are = happening now; with was/were = happening in the past.']),
+e2_agree:d => p2eFill('e2_agree', d, ['Find WHO or WHAT the sentence is about.', 'One person or thing: is, has, does, -s. More than one: are, have, do.']),
 e2_compare(d){
-  const S = pick(tier(d,
-    [['An elephant is ___ than a cat.', 'bigger', ['big', 'biggest']], ['Ali is the ___ boy in the class.', 'tallest', ['taller', 'tall']], ['Today is ___ than yesterday.', 'hotter', ['hot', 'hottest']]],
-    [['This puzzle is ___ than that one.', 'easier', ['easyer', 'easiest']], ['Mei is the ___ of the three sisters.', 'youngest', ['younger', 'young']], ['My drawing is ___ than yours.', 'better', ['gooder', 'best']], ['This is the ___ day of the year.', 'hottest', ['hotest', 'hotter']]],
-    [['This is the ___ story I have ever read.', 'most interesting', ['interestingest', 'more interesting']], ['Your cough is ___ today than yesterday.', 'worse', ['badder', 'worst']], ['Of all the fruits, durians are the ___.', 'most expensive', ['expensivest', 'more expensive']], ['She ran ___ than anyone else.', 'faster', ['more fast', 'fastest']]]));
-  return fillQ(S, ['Comparing two things? Use -er or “more”.', /better|best/.test(S[1]) ? 'Some words change completely: bad → worse → worst.' : 'Some words change completely: good → better → best.']);
+  const q = p2eFill('e2_compare', d, ['Comparing two things? Use -er or “more”. Three or more? Use -est or “most”.']);
+  q.hints.push(/^(better|best)$/.test(q.answer) ? 'Some words change completely: bad → worse → worst.' : 'Some words change completely: good → better → best.');
+  return q;
 },
-e2_adverb(d){
-  const S = pick(tier(d,
-    [['The tortoise walked ___.', 'slowly', ['slow', 'slowed']], ['The baby slept ___.', 'quietly', ['quiet', 'quieter']], ['Jun ran ___ to the finish line.', 'quickly', ['quick', 'quicker']]],
-    [['She smiled ___ at the new girl.', 'kindly', ['kind', 'kindness']], ['The thunder roared ___.', 'loudly', ['loud', 'louder']], ['He did his work ___.', 'carefully', ['careful', 'care']], ['Please speak ___ in the library.', 'softly', ['soft', 'softer']]],
-    [['The team played ___ and won the cup.', 'well', ['good', 'goodly']], ['The fire spread ___ through the forest.', 'rapidly', ['rapid', 'rapidness']], ['She ___ opened the old box.', 'carefully', ['careful', 'carefulness']], ['The children waited ___ for the show to start.', 'patiently', ['patient', 'patience']]]));
-  return fillQ(S, ['The missing word tells HOW something is done.', 'Many “how” words end in -ly.']);
-},
-e2_preptime(d){
-  const S = pick(tier(d,
-    [['My birthday is ___ May.', 'in', ['on', 'at']], ['We have swimming ___ Monday.', 'on', ['in', 'at']], ['School starts ___ 7.30 a.m.', 'at', ['on', 'in']]],
-    [['I was born ___ 2019.', 'in', ['on', 'at']], ['We open presents ___ Christmas Day.', 'on', ['in', 'at']], ['The owl hunts ___ night.', 'at', ['in', 'on']], ['We play outside ___ the afternoon.', 'in', ['at', 'on']]],
-    [['The shop is closed ___ Sundays.', 'on', ['in', 'at']], ['Please finish your work ___ Friday.', 'by', ['at', 'in']], ['I have lived here ___ three years.', 'for', ['since', 'at']], ['She has been waiting ___ 9 o’clock.', 'since', ['for', 'on']]]));
-  return fillQ(S, ['in → months, years, parts of the day. on → days and dates. at → clock times and night.', 'Read the time word right after the gap.']);
-},
-e2_quant(d){
-  const S = pick(tier(d,
-    [['I have ___ sweets left. Only two!', 'a few', ['a little', 'much']], ['There is ___ milk in the glass.', 'a little', ['a few', 'many']], ['How ___ pencils do you have?', 'many', ['much', 'little']]],
-    [['Is there ___ juice in the fridge?', 'any', ['some', 'many']], ['We need ___ eggs to bake a cake.', 'some', ['any', 'much']], ['There isn’t ___ time left.', 'much', ['many', 'few']], ['___ of the children like ice cream.', 'All', ['Every', 'Each']]],
-    [['There are ___ apples in the basket than oranges.', 'fewer', ['less', 'little']], ['I drank ___ water than my brother.', 'less', ['fewer', 'few']], ['___ student has a locker.', 'Every', ['All', 'Many']], ['Very ___ people came because of the rain.', 'few', ['little', 'less']]]));
-  return fillQ(S, ['Can you count the thing one by one (sweets)? Or not (milk)?', 'Countable: many, a few, fewer. Uncountable: much, a little, less. Questions and “not”: any.']);
-},
-e2_conj(d){
-  const S = pick(tier(d,
-    [['I like apples ___ bananas.', 'and', ['but', 'so']], ['I was tired, ___ I went to bed early.', 'so', ['and', 'or']], ['Do you want rice ___ noodles?', 'or', ['so', 'because']]],
-    [['She stayed home ___ she was sick.', 'because', ['so', 'but']], ['I wanted to play, ___ it was raining.', 'but', ['so', 'or']], ['Brush your teeth ___ you go to bed.', 'before', ['after', 'because']], ['We went for a swim ___ we finished lunch.', 'after', ['before', 'or']]],
-    [['___ it was raining, we still played football.', 'Although', ['Because', 'So']], ['You cannot go out ___ you finish your homework.', 'until', ['and', 'because']], ['Hold my hand ___ we cross the road.', 'while', ['but', 'so']], ['I will help you ___ you help me.', 'if', ['but', 'or']]]));
-  return fillQ(S, ['Joining words link ideas.', 'and = add · but = surprise · so = result · because = reason · or = choice · before/after = time.']);
-},
+e2_adverb:d => p2eFill('e2_adverb', d, ['Find the word that tells HOW something is done.', 'Many “how” words end in -ly.']),
+e2_preptime:d => p2eFill('e2_preptime', d, ['in → months, years, parts of the day. on → days and dates. at → clock times and night.', 'Read the time word right after the gap.']),
+e2_quant:d => p2eFill('e2_quant', d, ['Can you count the thing one by one (sweets)? Or not (milk)?', 'Countable: many, a few, fewer. Uncountable: much, a little, less. Questions and “not”: any.']),
+e2_conj:d => p2eFill('e2_conj', d, ['Joining words link ideas.', 'and = add · but = surprise · so = result · because = reason · or = choice · before/after = time.']),
 e2_punct(d){
-  const set = pick(tier(d,
-    [['Where is my bag?', 'Where is my bag.', 'where is my bag?'], ['What a beautiful day!', 'what a beautiful day.', 'What a beautiful day?'], ['My name is Mei.', 'my name is Mei.', 'My name is mei.']],
-    [['I bought pens, pencils and erasers.', 'I bought pens pencils and erasers.', 'I bought, pens, pencils, and, erasers.'], ['“Come here,” said Mum.', 'Come here, said Mum.', '“Come here, said Mum.”'], ['We went to Sentosa on Saturday.', 'We went to sentosa on saturday.', 'we went to Sentosa on Saturday.'], ['Tom’s dog is very friendly.', 'Toms dog is very friendly.', 'Toms’ dog is very friendly.']],
-    [['“Can we go to the park?” asked Ben.', '“Can we go to the park.” asked Ben.', 'Can we go to the park? asked Ben.'], ['The girls’ bags are on the table.', 'The girl’s bags are on the table.', 'The girls bags are on the table.'], ['It’s time to feed the cat its dinner.', 'Its time to feed the cat it’s dinner.', 'It’s time to feed the cat it’s dinner.']]));
-  return cq('Which sentence is written correctly?', shuffle(set).map(x => opt(x, x, {txt:1})), set[0], ['Check: capital letter at the start and for names; the right mark at the end.', 'Commas go between things in a list. Speech marks go around the exact words spoken. ’s shows who owns something.'], `“${set[0]}” is correct.`);
+  const S = p2ePick('e2_punct', d).p;
+  return cq('Which sentence is written correctly?', txtOpts(S), S[0], ['Check: capital letter at the start and for names; the right mark at the end.', 'Commas go between things in a list. Speech marks go around the exact words spoken. ’s shows who owns something.'], `${S[0]} ← This one is correct.`);
 },
 e2_edit(d){
-  const S = pick(tier(d,
-    [['Find the wrong word: “She go to school every day.”', 'go', ['She', 'school']], ['Find the wrong word: “I has two brothers.”', 'has', ['I', 'brothers']], ['Find the wrong word: “The dog wag its tail.”', 'wag', ['dog', 'tail']]],
-    [['Find the wrong word: “Yesterday we buyed some fruit.”', 'buyed', ['Yesterday', 'fruit']], ['Find the wrong word: “There is three cats on the wall.”', 'is', ['three', 'wall']], ['Find the wrong word: “He runned to the bus stop.”', 'runned', ['He', 'stop']], ['Find the wrong word: “Mei and me went shopping.”', 'me', ['Mei', 'shopping']]],
-    [['Find the wrong word: “Each of the boys have a pencil.”', 'have', ['Each', 'pencil']], ['Find the wrong word: “She is more taller than her sister.”', 'more', ['taller', 'sister']], ['Find the wrong word: “I have less friends than him.”', 'less', ['friends', 'have']], ['Find the wrong word: “The childrens are playing.”', 'childrens', ['are', 'playing']]]));
-  return fillQ(S, ['Read the sentence aloud. Which word sounds wrong?', 'Check the action word: does it match who is doing it and when?']);
+  const S = p2ePick('e2_edit', d).p;
+  return cq(`Find the wrong word: “${S[0]}”`, txtOpts(S.slice(1)), S[1], ['Read the sentence aloud. Which word sounds wrong?', 'Check the action word: does it match who is doing it and when?'], `“${S[1]}” is the wrong word in this sentence.`);
 },
 e2_join(d){
-  const S = pick(tier(d,
-    [['I was hungry. I ate a sandwich.', 'I was hungry, so I ate a sandwich.', ['I was hungry but I ate a sandwich.', 'I was hungry or I ate a sandwich.']], ['Ali likes cats. Ali likes dogs.', 'Ali likes cats and dogs.', ['Ali likes cats but dogs.', 'Ali likes cats so dogs.']]],
-    [['It rained. We stayed indoors.', 'We stayed indoors because it rained.', ['We stayed indoors but it rained.', 'It rained because we stayed indoors.']], ['The cake was nice. It was too sweet.', 'The cake was nice but it was too sweet.', ['The cake was nice so it was too sweet.', 'The cake was nice because it was too sweet.']], ['Mei finished her homework. Mei watched TV.', 'After Mei finished her homework, she watched TV.', ['Before Mei finished her homework, she watched TV.', 'Mei watched TV, so she finished her homework.']]],
-    [['The boy is my cousin. The boy is wearing a red cap.', 'The boy who is wearing a red cap is my cousin.', ['The boy which is wearing a red cap is my cousin.', 'The boy is my cousin who red cap.']], ['It was raining. We still went out.', 'Although it was raining, we still went out.', ['Because it was raining, we still went out.', 'It was raining so we still went out.']], ['She was tired. She kept running.', 'Even though she was tired, she kept running.', ['She was tired so she kept running.', 'She was tired because she kept running.']]]));
-  return cq(`Join the sentences: “${S[0]}”`, shuffle([S[1], ...S[2]]).map(x => opt(x, x, {txt:1})), S[1], ['How are the two ideas linked: adding, a reason, a result, a surprise or time?', 'Read your joined sentence. Does it mean the same as the two sentences?'], S[1]);
+  const S = p2ePick('e2_join', d).p;
+  return cq(`Join the sentences: “${S[0]}”`, txtOpts(S.slice(1)), S[1], ['How are the two ideas linked: adding, a reason, a result, a surprise or time?', 'Read your joined sentence. Does it mean the same as the two sentences?'], S[1]);
 },
 e2_build(d){
-  const sen = pick(tier(d,
-    ['My grandmother lives in a small flat.', 'The children are playing in the field.', 'We went to the zoo on Sunday.'],
-    ['After lunch, my brother and I played chess.', 'The little girl was scared of the loud thunder.', 'Every morning, Dad walks our dog in the park.'],
-    ['Although it was late, the children were still wide awake.', 'The tired farmer sat under the tree and fell asleep.', 'When the bell rang, all the pupils lined up quietly.']));
-  const ws = sen.split(' ');
-  return {prompt:'Make a sentence. Tap the words in the right order.', visual:'', kind:'order', tiles:shuffle(ws), answer:ws, longTiles:1, hints:['Find the word with a capital letter. It goes first.', 'Who is the sentence about? What did they do?', 'The word with the full stop goes last. Read it aloud to check.'], explain:sen};
+  const sen = p2ePick('e2_build', d).p[0], ws = sen.split(' ');
+  return {prompt:'Make a sentence. Tap the words in the right order.', visual:'', kind:'order', tiles:shuffle(ws), answer:ws, longTiles:1, hints:['Find the word with a capital letter. It goes first.', 'Who is the sentence about? What did they do?', 'The word with the full stop or question mark goes last. Read it aloud to check.'], explain:sen};
 },
-e2_comp(d){
-  const P = pick([
-    {t:'Last Saturday, Ravi and his father went fishing at the reservoir. They woke up at six o’clock and packed sandwiches, water and bait. By noon, Ravi had caught three small fish. His father caught one big one. They let all the small fish go back into the water.', q:[['When did Ravi go fishing?', 'last Saturday', ['last Sunday', 'yesterday']], ['How many fish did Ravi catch?', 'three', ['one', 'four']], ['What did they do with the small fish?', 'let them go', ['cooked them', 'sold them']]]},
-    {t:'Siti’s class planted green beans in paper cups. Every day, they watered the beans and placed the cups near the window. After a week, tiny shoots appeared. Siti measured hers with a ruler. It was four centimetres tall!', q:[['Where did the class put the cups?', 'near the window', ['under the table', 'in the cupboard']], ['When did the shoots appear?', 'after a week', ['after a day', 'after a month']], ['How tall was Siti’s plant?', 'four centimetres', ['four metres', 'forty centimetres']]]}
-  ]);
-  const [q, a, bad] = pick(P.q);
-  return cq(q, shuffle([a, ...bad]).map(x => opt(x, x, {txt:1})), a, ['Find the key word from the question in the story.', 'Read the sentence around it carefully.'], `The story says: ${a}.`, {visual:panel(`<p class="story">${hx(P.t)}</p>`), say:`${P.t} ${q}`});
-},
-e2_infer(d){
-  const P = pick([
-    {t:'Jun stared at the clock. It was almost ten. His tummy rumbled loudly. He had skipped breakfast because he woke up late.', q:[['How did Jun feel?', 'hungry', ['full', 'sleepy']], ['Why did Jun skip breakfast?', 'he woke up late', ['he was not hungry', 'there was no food']]]},
-    {t:'Aisha’s eyes filled with tears as she hugged her grandmother at the airport. “I will miss you,” she whispered. The plane would leave in an hour.', q:[['How did Aisha feel?', 'sad', ['excited', 'angry']], ['Where was the grandmother probably going?', 'away on a plane', ['to the market', 'to school']]]},
-    {t:'The ground was wet and there were puddles everywhere. People were closing their umbrellas and the sun was peeping through the clouds.', q:[['What had just happened?', 'it had just rained', ['it was snowing', 'there was a fire']], ['What is the weather like now?', 'it is clearing up', ['it is getting darker', 'a storm is starting']]]}
-  ]);
-  const [q, a, bad] = pick(P.q);
-  return cq(q, shuffle([a, ...bad]).map(x => opt(x, x, {txt:1})), a, ['The story does not say it directly. Look for clues.', 'What do the clues tell you? Use what you know too.'], `The clues tell us: ${a}.`, {visual:panel(`<p class="story">${hx(P.t)}</p>`), say:`${P.t} ${q}`});
-},
+e2_comp:d => p2eStory('e2_comp', d, ['Find the key word from the question in the story.', 'Read the sentence around it carefully.'], 'The story says'),
+e2_infer:d => p2eStory('e2_infer', d, ['The story does not say it directly. Look for clues.', 'What do the clues tell you? Use what you know too.'], 'The clues tell us'),
 e2_vocab(d){
-  const P = pick([
-    {t:'The puppy was so tiny that it could fit into Mei’s palm.', w:'tiny', a:'very small', o:['very loud', 'very fast']},
-    {t:'After the long walk, Grandpa was exhausted and fell asleep on the sofa.', w:'exhausted', a:'very tired', o:['very hungry', 'very happy']},
-    {t:'The children were thrilled when they heard they were going to the beach.', w:'thrilled', a:'very excited', o:['very scared', 'very bored']},
-    {t:'The old bridge was fragile, so only one person could cross at a time.', w:'fragile', a:'easily broken', o:['very strong', 'very long']},
-    {t:'Ben was reluctant to jump into the cold pool.', w:'reluctant', a:'not wanting to', o:['very keen', 'too tired']}
-  ]);
-  return cq(`What does “${P.w}” mean?`, shuffle([P.a, ...P.o]).map(x => opt(x, x, {txt:1})), P.a, ['Find the word in the sentence.', 'Read the rest of the sentence. What clues tell you the meaning?'], `“${P.w}” means ${P.a}.`, {visual:panel(`<p class="story">${hx(P.t)}</p>`), say:P.t});
+  const [t, w, a, x, y] = p2ePick('e2_vocab', d).p;
+  return cq(`What does “${w}” mean?`, txtOpts([a, x, y]), a, ['Find the word in the sentence.', 'Read the rest of the sentence. What clues tell you the meaning?'], `“${w}” means ${a}.`, {visual:panel(`<p class="story">${hx(t)}</p>`), say:t});
 },
 e2_seq(d){
-  const s = pick([
-    ['Ali felt very thirsty after football.', 'He walked to the canteen.', 'He bought a cold drink.', 'He drank it all at once.', 'He felt much better.'],
-    ['The caterpillar hatched from a tiny egg.', 'It ate many leaves and grew bigger.', 'It made a hard shell around itself.', 'A butterfly came out of the shell.', 'The butterfly flew away.'],
-    ['Mum mixed flour, sugar and eggs.', 'She poured the mixture into a tin.', 'She baked it in the oven.', 'She let the cake cool down.', 'We shared the cake with our neighbours.'],
-    ['Priya found a lost kitten in the rain.', 'She carried it home in her jacket.', 'Mum dried it with a towel.', 'They gave it some warm milk.', 'The kitten fell asleep on the sofa.'],
-    ['The class planned a picnic.', 'Everyone packed food and drinks.', 'They took a bus to the park.', 'They ate under a big tree.', 'They cleaned up and went home.'],
-    ['Ben’s tooth felt wobbly.', 'He wiggled it with his tongue.', 'It fell out during lunch.', 'He put it in a small box.', 'He showed it proudly to Dad.']]);
+  const s = p2ePick('e2_seq', d).p;
   return {prompt:'Put the story in order. Tap what happened first.', visual:'', kind:'order', tiles:shuffle(s), answer:s, longTiles:1, hints:['What must happen before anything else?', 'Read your order like a story. Does each step make sense after the one before?'], explain:s.join(' ')};
 }
 };
@@ -5587,20 +6431,100 @@ const blank = () => ({v:1, skills:{}, xp:0, day:{date:'', xp:0}, streak:{n:0, la
 function loadLocal(){ try{ const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) return Object.assign(blank(), j); }catch(e){} return blank(); }
 let S = loadLocal();
 const sk = id => S.skills[id] || (S.skills[id] = {lvl:0, lessons:0, first:0, tries:0});
-let remoteRef = null, writing = false, again = false, syncNote = 'Progress is saved on this device.';
+let remoteRef = null, remoteId = '', writing = false, again = false, syncNote = 'Progress is saved on this device.';
+function saveLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function save(){
   S.updatedAt = Date.now();
-  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
-  pushRemote();
+  saveLocal();
+  syncNow();
 }
-async function pushRemote(){
+/* ---------- sync between devices ----------
+   syncBase is the copy this device and the account last agreed on. Every sync reads the account copy first and merges three
+   ways: what only one side changed is kept, counters add up both sides' changes. So a page left open on a phone can never
+   put old progress over new progress from the iPad. */
+const BASEKEY = KEY + '-base';
+let syncBase = null;
+const jcopy = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+const canon = x => JSON.stringify(x, (k, v) => isObj(v) ? Object.fromEntries(Object.keys(v).sort().map(i => [i, v[i]])) : v);   // same text whatever order the keys come in
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+function same(a, b){
+  if (a === b) return true;
+  if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every((x, i) => same(x, b[i]));
+  if (!isObj(a) || !isObj(b)) return false;
+  const ka = Object.keys(a).filter(k => a[k] !== undefined), kb = Object.keys(b).filter(k => b[k] !== undefined);
+  return ka.length === kb.length && ka.every(k => same(a[k], b[k]));
+}
+const M_COUNT = new Set(['coins', 'xp', 'n', 'f', 'ms', 'msn', 'fw', 'hb', 'hu', 'sk', 'ws', 'm', 'g', 'berries', 'fixed', 'wins', 'fr', 'lessons', 'first', 'tries', 'miss', 'mok', 'mfix', 'madd', 'cb']);
+const M_MAX = new Set(['lvl', 'adv', 'best', 'form', 'updatedAt', 'v', 'v2', 'lastLesson']);
+const M_NEWER = new Set(['r', 'gr', 'plan', 'settings', 'coach']);   // taken whole from the side that was saved last
+function merge3(b, l, r, key, lNew){
+  if (same(l, b)) return r;
+  if (same(r, b) || same(l, r)) return l;
+  const newer = lNew ? l : r;
+  if (M_NEWER.has(key) && l !== undefined && r !== undefined) return newer;
+  if (l === undefined || r === undefined) return l === undefined ? r : l;      // removed here, changed there: keep the change
+  if (l === null || r === null) return newer;
+  if (typeof l === 'boolean' && typeof r === 'boolean') return newer;
+  if (typeof l === 'number' && typeof r === 'number'){
+    if (M_MAX.has(key)) return Math.max(l, r);
+    return M_COUNT.has(key) ? Math.max(0, r + l - (typeof b === 'number' ? b : 0)) : newer;
+  }
+  if (key === 'streak' && isObj(l) && isObj(r)) return l.last === r.last ? (l.n >= r.n ? l : r) : l.last > r.last ? l : r;
+  if (isObj(l) && isObj(r)){
+    const dk = ['date', 'wk'].find(k => typeof l[k] === 'string' && typeof r[k] === 'string');   // things that start again each day or week
+    if (dk && l[dk] !== r[dk]) return l[dk] > r[dk] ? l : r;
+    const B = isObj(b) && (!dk || b[dk] === l[dk]) ? b : {}, out = {};
+    new Set([...Object.keys(r), ...Object.keys(l)]).forEach(k => { const v = merge3(B[k], l[k], r[k], k, lNew); if (v !== undefined) out[k] = v; });
+    return out;
+  }
+  if (Array.isArray(l) && Array.isArray(r)){
+    const nums = a => a.every(x => typeof x === 'number');
+    if (l.length && l.length === r.length && l.length <= 3 && nums(l) && nums(r)) return l.map((x, i) => Math.max(0, r[i] + x - (Array.isArray(b) && typeof b[i] === 'number' ? b[i] : 0)));
+    const id = x => isObj(x) && (x.id || x.rid) && !x.rid ? 'i' + x.id : isObj(x) && x.rid ? 'r' + x.rid : canon(x);
+    const ids = a => new Map(a.map(x => [id(x), x])), B = ids(Array.isArray(b) ? b : []), L = ids(l), R = ids(r), out = [];
+    const first = l.length && !B.has(id(l[0]));                                   // newest-first lists (coin log) get new lines on top
+    R.forEach((x, k) => { if (L.has(k)) out.push(merge3(B.get(k), L.get(k), x, '', lNew)); else if (!B.has(k) || !same(B.get(k), x)) out.push(x); });
+    const add = []; L.forEach((x, k) => { if (!R.has(k) && (!B.has(k) || !same(B.get(k), x))) add.push(x); });
+    return first ? add.concat(out) : out.concat(add);
+  }
+  return newer;
+}
+/* change S in place, so screens that hold on to a part of it keep working */
+function patchInto(t, m){
+  Object.keys(t).forEach(k => { if (m[k] === undefined) delete t[k]; });
+  Object.keys(m).forEach(k => {
+    const a = t[k], v = m[k];
+    if (isObj(a) && isObj(v)) patchInto(a, v);
+    else if (Array.isArray(a) && Array.isArray(v)){
+      const old = new Map(a.filter(x => isObj(x) && x.id).map(x => [x.id, x]));
+      const next = v.map(x => { const o = isObj(x) && x.id && old.get(x.id); if (!o) return jcopy(x); patchInto(o, x); return o; });
+      a.length = 0; next.forEach(x => a.push(x));
+    } else t[k] = jcopy(v);
+  });
+}
+function setBase(x){ syncBase = x; try{ localStorage.setItem(BASEKEY, JSON.stringify({id:remoteId, s:x})); }catch(e){ try{ localStorage.removeItem(BASEKEY); }catch(_){} } }
+const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({code:'timeout'}), ms))]);
+async function syncNow(){
   if (!remoteRef) return;
   if (writing){ again = true; return; }
   writing = true;
-  try{ await remoteRef.set(JSON.parse(JSON.stringify(S))); }
-  catch(e){ if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { remoteRef = null; syncNote = 'Progress is saved on this device.'; } }
+  try{
+    const snap = await within(remoteRef.get(), 10000), d = snap.exists ? jcopy(snap.data()) : null, r = d && d.v === 1 ? d : null;
+    let changed = false;
+    if (r){
+      const l = jcopy(S), lNew = (l.updatedAt || 0) >= (r.updatedAt || 0);
+      const m = syncBase ? merge3(syncBase, l, r, '', lNew) : lNew ? l : r;
+      if (!same(m, l)){ patchInto(S, Object.assign(blank(), jcopy(m))); saveLocal(); changed = true; }
+    }
+    if (S.updatedAt){
+      const out = jcopy(S);
+      if (!r || !same(out, r)) await remoteRef.set(out);
+      setBase(out);
+    }
+    if (changed && !LS && $('#modal').hidden){ if (view === 'admin') renderStats(); else render(); }
+  }catch(e){ if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { remoteRef = null; syncNote = 'Progress is saved on this device.'; } }   // offline: tried again at the next save or when the app comes back
   writing = false;
-  if (again){ again = false; pushRemote(); }
+  if (again){ again = false; syncNow(); }
 }
 async function connectRemote(){
   try{
@@ -5608,17 +6532,15 @@ async function connectRemote(){
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
     if (!db || !user) return;
     const id = await user.id(); if (!id) return;
-    const ref = db.doc('data/users/' + id + '/progress');
-    const snap = await Promise.race([ref.get(), new Promise((_, rej) => setTimeout(() => rej({code:'timeout'}), 10000))]);
-    remoteRef = ref; syncNote = 'Progress is saved to your Claude account, so it follows you to other devices.';
-    const r = snap.exists ? snap.data() : null;
-    if (r && r.v === 1 && (r.updatedAt || 0) > (S.updatedAt || 0)){
-      S = Object.assign(blank(), JSON.parse(JSON.stringify(r)));
-      try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
-      if (!LS) render();
-    } else if (S.updatedAt) pushRemote();
+    remoteId = String(id);
+    try{ const b = JSON.parse(localStorage.getItem(BASEKEY) || 'null'); syncBase = b && b.id === remoteId && isObj(b.s) ? b.s : null; }catch(e){ syncBase = null; }
+    remoteRef = db.doc('data/users/' + id + '/progress'); syncNote = 'Progress is saved to your Claude account, so it follows you to other devices.';
+    await syncNow();
   }catch(e){}
 }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
+window.addEventListener('pageshow', e => { if (e.persisted) syncNow(); });
+window.addEventListener('online', () => syncNow());
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
 const yesterday = () => { const d = new Date(Date.now() - 864e5); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
@@ -6775,12 +7697,25 @@ function genQ(id, d){
   if (d >= 4) return advQ(id, Math.min(5, d));
   const L = Math.max(0, Math.min(3, d)), q = GEN[id](L); q.lvl = L; return q;
 }
+/* fixed question banks (P2 English): remember the last 30 questions of each skill, so new lessons bring new ones */
+const isBank = id => /^e2_/.test(id);
+const qHash = k => { let h = 5381; for (let i = 0; i < k.length; i++) h = (h * 33 ^ k.charCodeAt(i)) >>> 0; return h.toString(36); };
+function markSeen(q){
+  if (!isBank(q.skill) || !q.key) return;
+  const all = S.seenq = S.seenq || {}, h = qHash(q.key), a = (all[q.skill] || []).filter(x => x !== h);
+  a.push(h); all[q.skill] = a.slice(-30);
+}
 function makeQ(id, d){
-  for (let tries = 0; tries < 12; tries++){
+  const seen = isBank(id) ? (S.seenq || {})[id] || [] : null; let best = null, bestAt = 1e9;
+  for (let tries = 0; tries < (seen ? 60 : 12); tries++){
     const q = genQ(id, d);
     q.skill = id; q.key = q.prompt + '|' + JSON.stringify(q.answer) + '|' + (q.visual || '').length;
-    if (!LS || !LS.keys.has(q.key)) { if (LS) LS.keys.add(q.key); return tagWP(q); }
+    if (LS && LS.keys.has(q.key)) continue;
+    const at = seen ? seen.indexOf(qHash(q.key)) : -1;
+    if (at < 0){ best = q; break; }
+    if (at < bestAt){ best = q; bestAt = at; }   // everything was seen lately: take the one seen longest ago
   }
+  if (best){ if (LS) LS.keys.add(best.key); return tagWP(best); }
   return tagWP(Object.assign(genQ(id, d), {skill:id}));
 }
 /* a maths story sum gets the drawing pad */
