@@ -1022,6 +1022,16 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 .cbmini{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .cbmini span{width:34px;height:34px;display:grid;place-items:center;background:#fff;box-shadow:var(--pf);font:400 24px/1 var(--zhfont);margin:3px}
 .cbmini span.ok{background:#DFF5D3;color:#2E7F34}
+/* writing from memory, character scenes */
+.cblayer{position:absolute;pointer-events:none}.cblayer svg{display:block;width:100%;height:100%}
+.cbcap{margin:0;font:700 24px/2 var(--zhfont);text-align:center}.cbcap rt,.cbhint rt{font:400 13px/1 var(--body)}.cbcap small{font:700 14px/1.3 var(--body);color:var(--muted)}
+.cbhint{margin:0;background:#FFF6DC;box-shadow:inset 0 0 0 4px var(--sun);padding:8px 14px;font:700 22px/2 var(--zhfont);text-align:center}
+.cbscreen{position:relative;width:100%;box-shadow:var(--pf);margin:4px;background:#171433}.cbscreen canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated}
+.cbslots{display:flex;align-items:center;gap:10px;font:700 30px/1 var(--display)}.cbslots>span{width:92px;height:92px;padding:8px;background:#FFEFC2;box-shadow:inset 0 0 0 4px #D88A12}.cbslots svg,.cbradopts svg{display:block;width:100%;height:100%}
+.cbradopts{display:flex;gap:10px;justify-content:center}.cbradopts .choice{width:84px;height:92px;min-width:0;min-height:0;padding:8px}.cbradopts .choice:disabled{opacity:.35}
+.cbfam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}.cbnote{text-align:center;max-width:44em;margin:0 auto}
+@media (max-width:560px){.cbfam{grid-template-columns:minmax(0,1fr)}.cbradopts .choice{width:68px;height:78px}.cbslots>span{width:72px;height:72px}.cbcap{font-size:20px}.cbhint{font-size:18px}}
+@media (orientation:landscape) and (min-width:700px){.cbpad:has(.cbscreen){flex:1 1 56%}.cbside{flex:1 1 40%}}
 /* landscape: info beside the writing grid */
 @media (orientation:landscape) and (min-width:700px){
   .cbsess{flex-direction:row;align-items:center;justify-content:center;gap:28px}
@@ -5977,8 +5987,199 @@ function playPal(){
 /* buddy chats during lessons */
 function buddySay(t){ const b = $('#buddyb'); if (!b || b.hidden) return; b.querySelectorAll('.petbub').forEach(x => x.remove()); const s = el('span', 'petbub help', t); b.append(s); setTimeout(() => s.remove(), 1500); }
 
+/* ================= 汉字小剧场: pixel scenes that show why a character is written the way it is =================
+   192 x 108 pixels. kit() is the paint box (also used by the pet Q&A trial page). A scene is a function (q, u, t): u runs 0 to 1 once, t = seconds. */
+const SCENES_ZH = (() => {
+function kit(){
+const W=192,H=108;
+const C={k:'#1E1A2B',w:'#FFFFFF',g:'#B9B9C3',G:'#6B6B7A',r:'#E0503A',o:'#F08A3C',y:'#F6C23E',Y:'#FFF1A0',e:'#5DAA3C',E:'#2C7F34',b:'#4FA3F0',B:'#2456B8',c:'#A9E4FF',p:'#F59AB5',P:'#8A5CC9',n:'#8A5A34',N:'#5A3620',s:'#F7D3BC',t:'#4FCFB8'};
+/* 16 x 16 pictures: "colour x y w h" is a box, "colour x y r" is a disc */
+const ART={
+sun:'y 7 0 2 16;y 0 7 16 2;y 2 2 2 2;y 12 2 2 2;y 2 12 2 2;y 12 12 2 2;y 8 8 5.4;Y 7 7 2.6',
+moon:'Y 8 8 7;y 5 6 1.6;y 10 11 2;y 11 5 1.2',earth:'b 8 8 7.6;e 3 3 5 4;e 5 7 3 3;e 9 8 5 4;e 10 3 3 2;w 6 0 4 1;w 6 14 4 1',
+star:'y 7 1 2 3;y 5 4 6 2;y 1 6 14 3;y 3 9 10 2;y 3 11 4 3;y 9 11 4 3;Y 6 6 3 2',cloud:'w 5 8 4;w 10 7 4.6;w 1 8 14 4;c 2 11 12 1',
+drop:'b 7 2 2 3;b 6 5 4 2;b 8 10 4.4;c 6 8 2 3',tree:'n 7 9 3 7;e 8 5 5;e 5 7 3.4;e 11 7 3.4;E 9 8 4 2;E 4 9 3 1',leaf:'e 8 7 5;e 11 3 3 3;E 5 7 7 1;n 1 11 4 2',
+flower:'E 7 9 2 7;e 9 12 3 2;p 4 5 2.4;p 12 5 2.4;p 8 2 2.4;p 8 8 2.4;y 8 5 2',seed:'n 8 9 4;n 7 4 2 2;o 6 7 2 3',sprout:'E 7 7 2 9;e 2 4 5 4;e 9 2 5 4;E 4 6 3 1',
+house:'r 7 1 2 2;r 5 3 6 2;r 3 5 10 2;r 1 7 14 1;Y 3 8 10 8;n 7 11 3 5;b 4 9 2 3;b 11 9 2 3',kid:'k 8 4 4.2;s 5 4 6 5;k 6 6 1 1;k 9 6 1 1;b 5 9 6 4;s 3 9 2 3;s 11 9 2 3;B 5 13 2 3;B 9 13 2 3',
+fish:'o 7 8 5;o 12 5 2 7;o 14 3 2 11;Y 5 10 4 2;w 4 6 2 2;k 4 6 1 2',bird:'b 8 8 4.6;b 1 6 4 3;B 5 8 5 2;w 9 5 2 2;k 10 5 1 2;o 13 7 3 2;o 6 13 1 2;o 9 13 1 2',bee:'c 6 3 2.6;c 10 3 2.6;y 8 9 4.6;k 6 5 2 8;k 10 6 2 6;k 2 8 2 2',
+cat:'o 3 1 3 4;o 10 1 3 4;o 3 4 10 8;k 5 6 2 2;k 9 6 2 2;p 7 9 2 1;w 5 10 6 2;o 4 12 8 4',dog:'n 3 3 10 8;N 1 3 3 7;N 12 3 3 7;k 5 6 2 2;k 9 6 2 2;w 6 8 4 3;k 7 8 2 1;n 4 11 8 5',
+train:'B 1 4 7 8;c 2 5 4 3;r 8 6 6 6;k 11 2 2 4;y 14 8 1 2;G 1 12 14 1;k 4 13 2.2;k 11 13 2.2',car:'r 4 4 8 4;c 5 5 3 3;c 9 5 2 3;r 1 8 14 4;y 14 9 1 1;k 4 12 2.2;k 11 12 2.2',boat:'n 7 1 1 9;w 8 2 5 6;r 1 10 14 2;r 3 12 10 2',
+rocket:'r 7 0 2 2;w 5 2 6 10;b 8 6 1.8;r 3 9 2 4;r 11 9 2 4;o 6 12 4 2;y 7 14 2 2',plane:'w 1 7 14 3;g 6 2 3 5;g 6 10 3 4;b 12 7 2 1;r 1 3 2 5',ball:'r 8 8 6;w 2 7 12 2;Y 5 4 2 2',apple:'r 5 9 4.2;r 10 9 4.2;n 7 2 1 4;e 8 2 4 2;p 4 7 2 2',
+heart:'r 5 5 3.4;r 10 5 3.4;r 2 6 11 3;r 4 9 7 2;r 6 11 3 2;p 3 4 2 2',fire:'r 8 10 5;r 6 3 3 5;o 8 11 3.6;o 8 6 2 3;y 8 12 2.2',ice:'c 2 2 12 12;w 3 3 4 2;w 3 3 2 5;b 12 4 2 10;b 4 12 10 2',snow:'w 7 0 2 16;w 0 7 16 2;w 3 3 2 2;w 11 3 2 2;w 3 11 2 2;w 11 11 2 2;c 7 7 2 2',
+rock:'g 8 9 6;G 3 11 11 4;w 5 5 3 2',mountain:'w 7 1 2 2;w 6 3 4 2;G 5 5 6 2;G 4 7 8 3;G 2 10 12 3;G 0 13 16 3;g 5 6 2 7',volcano:'r 6 1 4 3;n 5 4 6 3;n 3 7 10 4;n 1 11 14 5;r 7 4 2 7;o 9 8 2 4',
+magnet:'r 2 1 4 10;b 10 1 4 10;r 3 9 5 5;b 8 9 5 5;w 2 1 4 3;w 10 1 4 3',dino:'e 9 1 6 5;w 11 2 1 1;k 12 2 1 1;e 9 5 3 4;e 4 7 7 6;e 0 9 5 2;E 4 12 2 4;E 8 12 2 4;Y 6 10 4 2',egg:'Y 8 9 5.6;Y 6 1 4 4;o 5 7 2 2;o 9 10 2 2',
+bulb:'y 8 6 5;Y 6 4 2 2;o 6 10 4 1;G 6 11 4 4',book:'B 0 3 16 11;w 1 2 6 10;w 9 2 6 10;g 2 4 4 1;g 2 7 4 1;g 10 4 4 1;g 10 7 4 1',tooth:'w 3 2 10 7;w 3 8 4 6;w 9 8 4 6;c 4 3 2 3',bone:'w 3 5 2.2;w 3 10 2.2;w 13 5 2.2;w 13 10 2.2;w 3 6 10 4',
+arrow:'y 1 6 8 4;y 9 3 2 10;y 11 5 2 6;y 13 7 2 2',sound:'P 2 6 2 4;P 6 4 2 8;P 10 2 2 12;P 14 6 1 4',block:'o 2 2 12 12;Y 3 3 10 2;n 3 12 10 1',coin:'y 8 8 6;Y 6 4 2 8;o 10 5 1 6',germ:'e 8 8 4.6;e 7 1 2 14;e 1 7 14 2;k 5 7 2 2;k 9 7 2 2',
+battery:'G 6 0 4 2;y 3 2 10 5;k 3 7 10 8',clock:'n 8 8 7;w 8 8 5.4;k 7 4 1 5;k 8 8 4 1',cup:'c 3 2 10 13;b 4 6 8 8;w 4 3 2 4',eye:'w 8 8 5.6;w 1 6 14 4;b 8 8 3.4;k 8 8 1.8',cell:'r 8 8 6;p 8 8 3'};
+const R=Math.round,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,u)=>a+(b-a)*u,ease=(u,a=0,b=1)=>{u=cl((u-a)/((b-a)||1));return u*u*(3-2*u)};
+const seen={},rgb=c=>{if(seen[c])return seen[c];let h=C[c]||String(c);if(/^#[0-9a-f]{3}$/i.test(h))h='#'+[...h.slice(1)].map(x=>x+x).join('');if(!/^#[0-9a-f]{6}$/i.test(h))h='#6B6B7A';const n=parseInt(h.slice(1),16);return seen[c]=[n>>16,n>>8&255,n&255]};
+const shot={};
+function art(name){ /* a picture as an 18 x 18 grid of colours with the dark edge that the pets have */
+  if(!Object.hasOwn(ART,name))return null;if(shot[name])return shot[name];
+  const m={};for(const c of ART[name].split(';')){const[k,...n]=c.split(' '),[x,y,w,h]=n.map(Number);
+    if(n.length===4){for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)m[i+','+j]=k}
+    else for(let j=0;j<16;j++)for(let i=0;i<16;i++)if((i-x)**2+(j-y)**2<=w*w)m[i+','+j]=k}
+  const at=(x,y)=>x<0||y<0||x>15||y>15?'':m[x+','+y]||'',g=[];
+  for(let y=-1;y<17;y++)for(let x=-1;x<17;x++)g.push(at(x,y)||(at(x+1,y)||at(x-1,y)||at(x,y+1)||at(x,y-1)?'k':''));
+  return shot[name]=g;
+}
+/* the brush: every scene paints with it on a buffer of W x H pixels */
+function brush(labels){
+  let F=new Uint8ClampedArray(W*H*4);
+  const span=(c,x,y,w)=>{y=R(y);if(y<0||y>=H)return;const a=Math.max(0,R(x)),b=Math.min(W,R(x+w)),[r,g,l]=rgb(c);for(let i=(y*W+a)*4,e=(y*W+b)*4;i<e;i+=4){F[i]=r;F[i+1]=g;F[i+2]=l;F[i+3]=255}};
+  const q={W,H,mix,ease,data:()=>F,
+    box(c,x,y,w,h){const a=R(y),b=R(y+h);for(let j=Math.max(0,a);j<Math.min(H,b);j++)span(c,x,j,w)},
+    oval(c,x,y,rx,ry){x=R(x);y=R(y);for(let j=-Math.min(200,Math.floor(ry));j<=Math.min(200,ry);j++){const w=Math.floor(rx*Math.sqrt(Math.max(0,1-j*j/((ry+.3)*(ry+.3)))));span(c,x-w,y+j,w*2+1)}},
+    disc(c,x,y,r){if(r>0)q.oval(c,x,y,r,r)},
+    ring(c,x,y,r,w=2){x=R(x);y=R(y);const n=Math.ceil(r)+1;for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const d=Math.sqrt(i*i+j*j);if(d<=r&&d>r-w)span(c,x+i,y+j,1)}},
+    line(c,x,y,X,Y,w=1){const n=Math.min(600,Math.max(Math.abs(X-x),Math.abs(Y-y),1));for(let i=0;i<=n;i++)q.box(c,R(x+(X-x)*i/n-w/2),R(y+(Y-y)*i/n-w/2),w,w)},
+    poly(c,p){p=p.flat();const n=p.length>>1;let a=1e9,b=-1e9;for(let i=0;i<n;i++){a=Math.min(a,p[i*2+1]);b=Math.max(b,p[i*2+1])}
+      for(let y=Math.max(0,Math.floor(a));y<=Math.min(H-1,b);y++){const xs=[];for(let i=0;i<n;i++){const k=(i+1)%n,x1=p[i*2],y1=p[i*2+1],x2=p[k*2],y2=p[k*2+1],m=y+.5;if((y1<=m)!==(y2<=m))xs.push(x1+(m-y1)/(y2-y1)*(x2-x1))}xs.sort((u,v)=>u-v);for(let i=0;i+1<xs.length;i+=2)span(c,xs[i],y,Math.max(1,xs[i+1]-xs[i]))}},
+    /* paints a group of shapes as one thing with one dark edge round it */
+    outline(fn,c='k'){const back=F;F=new Uint8ClampedArray(W*H*4);try{fn()}finally{const T=F;F=back;const on=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&T[(y*W+x)*4+3],e=rgb(c);
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(T[i+3]){F[i]=T[i];F[i+1]=T[i+1];F[i+2]=T[i+2];F[i+3]=255}else if(on(x+1,y)||on(x-1,y)||on(x,y+1)||on(x,y-1)){F[i]=e[0];F[i+1]=e[1];F[i+2]=e[2];F[i+3]=255}}}},
+    pic(n,x,y,s=1,o={}){const g=art(n);if(!g)return;const a=-(o.turn||0)*Math.PI/180,co=Math.cos(a),si=Math.sin(a),m=Math.min(140,Math.ceil(9*s*(o.turn?1.45:1)));x=R(x);y=R(y);
+      for(let j=-m;j<m;j++)for(let i=-m;i<m;i++){const I=i+.5,J=j+.5;let X=Math.floor((I*co-J*si)/s+9);const Y=Math.floor((I*si+J*co)/s+9);if(X<0||Y<0||X>17||Y>17)continue;if(o.flip)X=17-X;const c=g[Y*18+X];if(c)span(c,x+i,y+j,1)}},
+    dark(a,x=0,y=0,w=W,h=H){a=cl(a);for(let j=Math.max(0,R(y));j<Math.min(H,R(y+h));j++)for(let i=Math.max(0,R(x));i<Math.min(W,R(x+w));i++){const p=(j*W+i)*4;F[p]=mix(F[p],20,a);F[p+1]=mix(F[p+1],16,a);F[p+2]=mix(F[p+2],44,a);if(!F[p+3])F[p+3]=255}},
+    label(x,y,s){labels.push([x,y,String(s).slice(0,16)])}, /* percent */
+    tag(x,y,s){labels.push([cl(x/W*100,5,95),cl(y/H*100,5,95),String(s).slice(0,16)])}, /* pixels */
+    bg(k,t=0){
+      const clouds=()=>{for(const[x,y]of[[20,14],[90,24],[150,10]]){const X=(x+t*3)%230-20;q.box('w',X,y,22,5);q.box('w',X+5,y-4,11,5)}};
+      if(k==='space'||k==='night'){q.box(k==='space'?'#171433':'#232B5C',0,0,W,H);for(let i=0;i<34;i++)if((i*7+Math.floor(t*2))%9)q.box(i%3?'#8E90C4':'w',(i*53)%W,(i*37)%(k==='night'?74:H),1,1);if(k==='night'){q.box('#2A5A33',0,86,W,4);q.box('#1D3D26',0,90,W,18)}}
+      else if(k==='sea'){q.box('#3F93DB',0,0,W,H);q.box('#2F7CC4',0,40,W,68);q.box('#2465A8',0,76,W,32);for(let i=0;i<9;i++)q.box('#7CC0F2',(i*47+t*6)%W,(i*31)%70+4,8,1);q.box('#E5C98B',0,100,W,8)}
+      else if(k==='room'){q.box('#FFE9C9',0,0,W,86);for(let i=0;i<W;i+=24)q.box('#F8DDB5',i,0,12,86);q.box('n',0,86,W,22);q.box('N',0,86,W,2)}
+      else if(k==='underground'){q.box('#9BD8FF',0,0,W,26);q.box('e',0,26,W,5);q.box('n',0,31,W,77);for(let i=0;i<26;i++)q.box('N',(i*41)%W,36+(i*29)%68,3,2)}
+      else if(k==='body'){q.box('#F6B8A8',0,0,W,H);for(let i=0;i<22;i++)q.box('#EFA090',(i*47)%W,(i*31)%H,5,3)}
+      else if(k==='plain')q.box('#EAF5FF',0,0,W,H);
+      else{q.box('#9BD8FF',0,0,W,H);clouds();q.box('e',0,86,W,5);q.box('E',0,91,W,2);q.box('n',0,93,W,15)}
+    }
+  };
+  return q;
+}
+return{C,ART,R,cl,mix,ease,brush};
+}function hand(q,x,y){q.outline(()=>{for(let i=0;i<4;i++){const h=[30,36,34,25][i];q.box('s',x-22+i*12,y-10-h,9,h+8);q.disc('s',x-18+i*12,y-10-h,4)}q.box('s',x-22,y-12,45,38);q.poly('s',[x+22,y+16,x+38,y-6,x+44,y-2,x+34,y+20,x+22,y+26]);q.box('s',x-14,y+24,30,30);q.box('#E9BBA0',x-22,y+20,40,2);q.box('#E9BBA0',x-14,y+4,26,1)})}
+const KIT=kit(),{R,cl,mix,ease,brush}=KIT,TAU=Math.PI*2;
+const HAIR='#2A2535',RAD='#E0503A',BAO='#2456B8';
+
+/* Kibi as in the app: short hair, striped shirt, blue shorts. (x, y) is the floor between the feet, s the size.
+   o: look, mouth, shut, belly, run, L and R (hands), hold (drawn under the arms), bag */
+function kid(q,x,y,s,o={}){
+  const X=v=>x+v*s,Y=v=>y+v*s,b=o.run!=null?-Math.abs(Math.sin(o.run))*2:0,lk=o.look||0;
+  if(o.bag)q.outline(()=>{q.oval('r',X(-10),Y(-19+b),6*s,8*s);q.box('#B93A2C',X(-16),Y(-16+b),7*s,2*s)});
+  q.outline(()=>{
+    if(o.run!=null)for(const k of[0,Math.PI]){const a=o.run+k,fx=Math.sin(a)*10,fy=-2-Math.max(0,Math.cos(a))*6;q.line('#8FB8E8',X(0),Y(-10+b),X(fx*.6),Y((fy-9)/2-1),4*s);q.line('s',X(fx*.6),Y((fy-9)/2-1),X(fx),Y(fy),3.2*s);q.box('w',X(fx-2),Y(fy-1),7*s,2*s);q.box('#A9CF7A',X(fx-2),Y(fy+1),7*s,1.4*s)}
+    else for(const k of[-5.4,1.4]){q.box('s',X(k),Y(-7),4*s,5*s);q.box('w',X(k-.6),Y(-3),5*s,2*s);q.box('#A9CF7A',X(k-.6),Y(-1),5*s,1.4*s)}
+    q.box('#8FB8E8',X(-7),Y(-12+b),14*s,6*s);
+    const tw=o.belly?(7+o.belly*5)*s:7*s;for(let j=0;j<13;j++){const f=o.belly?Math.sqrt(Math.max(0,1-((j-7)/8)**2)):1,w=o.belly?Math.max(7*s*(j<2?.95:1),tw*f):7*s;q.box(Math.floor(j/2)%2?HAIR:'w',x-w,Y(-25+j+b),w*2,1*s+1)}
+    q.box('s',X(-12),Y(-35+b),24*s,4*s);
+    q.oval(HAIR,X(0),Y(-38+b),12*s,10.5*s);q.oval('s',X(lk*.4),Y(-33+b),9.6*s,7.4*s);q.box(HAIR,X(-10),Y(-45+b),20*s,7*s);
+  });
+  for(let i=0;i<4;i++)q.box('#4A4460',X(-7+i*4),Y(-46+b+(i%2)),2*s,1*s);
+  for(const e of[-5,3]){if(o.shut)q.box('k',X(e+lk),Y(-34+b),3*s,1*s);else{q.box('k',X(e+lk),Y(-37+b),2.4*s,4*s);q.box('w',X(e+lk),Y(-37+b),1*s,1*s)}}
+  q.box('p',X(-8+lk),Y(-32+b),2.4*s,1.6*s);q.box('p',X(5.6+lk),Y(-32+b),2.4*s,1.6*s);
+  const m=o.mouth||'smile';if(m==='smile'){q.box('#A33A2E',X(-2+lk),Y(-31+b),4*s,1*s);q.box('#A33A2E',X(-1+lk),Y(-30+b),2*s,1*s)}else if(m==='open')q.oval('#A33A2E',X(lk),Y(-30+b),2*s,1.6*s);else{q.box('#A33A2E',X(-1+lk),Y(-31+b),2*s,1*s);q.box('#A33A2E',X(-2+lk),Y(-30+b),1*s,1*s);q.box('#A33A2E',X(1+lk),Y(-30+b),1*s,1*s)}
+  if(o.hold)o.hold();
+  const arm=(sx,h)=>{if(!h)return;q.outline(()=>{q.line('w',X(sx),Y(-22+b),mix(X(sx),h[0],.45),mix(Y(-22+b),h[1],.45),4*s);q.line('s',mix(X(sx),h[0],.45),mix(Y(-22+b),h[1],.45),h[0],h[1],3*s);q.disc('s',h[0],h[1],2.2*s)})};
+  arm(-6,o.L||[X(-11),Y(-10+b)]);arm(6,o.R||[X(11),Y(-10+b)]);
+}
+function pup(q,x,y,s,o={}){const X=v=>x+v*s,Y=v=>y+v*s;
+  q.outline(()=>{q.line('n',X(8),Y(-4),X(13),Y(-8+(o.wag||0)),2.4*s);q.oval('n',X(1),Y(-6),8*s,6*s);q.box('n',X(-6),Y(-4),3*s,4*s);q.box('n',X(4),Y(-4),3*s,4*s);q.oval('n',X(-4),Y(-15),7*s,6*s);q.oval('N',X(-10.5),Y(-14),2*s,5*s);q.oval('N',X(2.5),Y(-14),2*s,5*s)});
+  q.oval('w',X(-4),Y(-12),3.6*s,2.6*s);q.box('k',X(-5),Y(-14),2*s,1.4*s);for(const e of[-8,-2])o.shut?q.box('k',X(e),Y(-16),2.4*s,1*s):q.box('k',X(e),Y(-18),1.8*s,2.6*s);
+  if(o.happy)q.box('p',X(-4.6),Y(-11),2*s,2*s)}
+function bowl(q,x,y,s,full){q.outline(()=>{if(full>.02)q.oval('w',x,y,13*s,9*s*full);q.poly('r',[x-15*s,y,x+15*s,y,x+8*s,y+12*s,x-8*s,y+12*s]);q.box('r',x-6*s,y+12*s,12*s,2*s)});q.box('Y',x-12*s,y+3*s,24*s,2*s)}
+function swaddle(q,x,y,s,f){ /* f: 0 open cloth, 1 wrapped */
+  const P=(c,a)=>q.outline(()=>q.poly(c,a.map((v,i)=>i%2?y+v*s:x+v*s)));
+  const a=ease(f,.05,.5),b=ease(f,.45,.95);
+  P('o',[mix(-34,-15,a),0,0,mix(-30,-24,b),mix(34,15,b),0,mix(0,8,b),mix(30,27,b),mix(0,-8,a),mix(30,27,a)]);
+  q.outline(()=>{q.oval('s',x,y+4*s,8*s,13*s);q.disc('s',x,y-11*s,8.5*s)});
+  for(const e of[-4,2])q.box('k',x+e*s,y-12*s,2*s,1*s);q.box('p',x-6*s,y-10*s,2*s,1.4*s);q.box('p',x+4*s,y-10*s,2*s,1.4*s);q.box('#A33A2E',x-1*s,y-8*s,2*s,1*s);q.box(HAIR,x-2*s,y-20*s,4*s,3*s);
+  if(a>0)P('y',[-15,0,mix(-15,13,a),2,mix(-15,8,a),26,-8,27]);
+  if(b>0)P('#F6A35C',[15,0,mix(15,-14,b),4,mix(15,-8,b),27,8,27]);
+}
+function foot(q,x,y,s){q.outline(()=>{q.box('s',x-7*s,y-26*s,10*s,20*s);q.box('w',x-8*s,y-12*s,12*s,5*s);q.poly('r',[x-9*s,y-8*s,x+4*s,y-8*s,x+16*s,y,x+17*s,y+6*s,x-9*s,y+6*s]);q.box('w',x-9*s,y+6*s,27*s,3*s)});q.box('w',x+3*s,y-4*s,5*s,1.6*s)}
+function drops(q,x,y,s){q.outline(()=>{for(const[dx,dy,r]of[[-6,-24,7],[-12,0,7],[2,20,9]]){q.disc('b',x+dx*s,y+dy*s,r*s);q.poly('b',[x+(dx-r*.8)*s,y+(dy-r*.5)*s,x+dx*s,y+(dy-r*2)*s,x+(dx+r*.8)*s,y+(dy-r*.5)*s]);q.box('w',x+(dx-r*.5)*s,y+(dy-r*.2)*s,2*s,3*s)}})}
+
+/* a character as pixels, from the same stroke shapes the child writes on */
+const glyphs={};
+function glyph(c,n){const k=c+n;if(glyphs[k])return glyphs[k];
+  const cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d',{willReadFrequently:true}),f=n/1024;
+  return glyphs[k]=HZ[c].strokes.map(p=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,n,n);g.setTransform(f,0,0,-f,0,900*f);g.fill(new Path2D(p));const D=g.getImageData(0,0,n,n).data,o=[];for(let i=0;i<n*n;i++)if(D[i*4+3]>110)o.push([i%n,Math.floor(i/n)]);return o})}
+const near=(a,b)=>(R(a[1]/5)-R(b[1]/5))||a[0]-b[0];
+const bitsOf={};
+function bits(key,fn){if(bitsOf[key])return bitsOf[key];const q=brush([]);fn(q);const F=q.data(),o=[];for(let i=0;i<192*108;i++)if(F[i*4+3])o.push([i%192,Math.floor(i/192),'#'+[0,1,2].map(j=>F[i*4+j].toString(16).padStart(2,'0')).join('')]);return bitsOf[key]=o.sort(near)}
+/* the picture's own pixels fly over and become the strokes */
+function morph(q,key,fn,target,color,u){const S=bits(key,fn),T=[...target].sort(near),n=Math.max(S.length,T.length);
+  if(u<=0){for(const[x,y,c]of S)q.box(c,x,y,1,1);return}
+  for(let i=0;i<n;i++){const a=S[Math.floor(i*S.length/n)],b=T[Math.floor(i*T.length/n)],e=ease(u,(i*37%100)/250,.6+(i*37%100)/250);q.box(e>.7?color:a[2],mix(a[0],b[0],e),mix(a[1],b[1],e)-Math.sin(e*Math.PI)*10,1,1)}}
+
+const GX=74,GY=10,GN=88;
+function become(q,c,cut,u,src,extra){ /* first strokes = the picture's part, the rest = 包 */
+  q.bg('plain');const G=glyph(c,GN).map(s=>s.map(([x,y])=>[x+GX,y+GY])),A=G.slice(0,cut).flat(),B=G.slice(cut).flat();
+  const f=ease(u,.55,.75),dx=(1-f)*90;for(const[x,y]of B)q.box(BAO,x+dx,y,1,1);
+  morph(q,c,src,A,RAD,(u-.18)/.36);
+}
+const window_=(q,x,y,c)=>{q.box('k',x-1,y-1,42,34);q.box('w',x,y,40,32);q.box(c,x+3,y+3,34,26);q.box('w',x+18,y+3,3,26);q.box('w',x+3,y+14,34,3)};
+const table=(q,x,y,w)=>{q.outline(()=>{q.box('#C98A4B',x,y,w,5);q.box('n',x+5,y+5,4,24);q.box('n',x+w-9,y+5,4,24)})};
+
+const SC={
+包:{cut:2,
+ story(q,u,t){q.bg('room');q.outline(()=>q.oval('#D9B98C',96,92,62,9));swaddle(q,96,56+Math.sin(t*2),1.35,cl((u-.15)*1.7))},
+ turn(q,u){q.bg('plain');const G=glyph('包',GN).map(s=>s.map(([x,y])=>[x+52,y+GY])),o=(u-.18)/.36;
+  morph(q,'包in',q=>{q.outline(()=>{q.disc('s',96,48,11);q.oval('s',96,68,9,12)});for(const e of[-5,3])q.box('k',96+e,47,2,2)},G.slice(2).flat(),BAO,o);
+  morph(q,'包out',q=>{q.outline(()=>{q.poly('o',[66,40,84,20,112,20,130,44,126,86,114,90,116,50,106,32,88,32,74,50])})},G.slice(0,2).flat(),RAD,o)}},
+抱:{cut:3,
+ story(q,u,t){q.bg('room');const g=ease(u,.3,.55),fl=u<.4&&Math.floor(t*5)%7===0;window_(q,8,12,g>.6?'#9BD8FF':fl?'Y':'#3A4170');
+  if(g<.6)for(let i=0;i<7;i++)q.box('#8FB4E8',12+(i*13+t*9)%30,16+(i*17+t*40)%22,1,3);
+  const px=mix(142,95,g),py=mix(92,86,g),sh=g<.5?Math.sin(t*30):0;
+  kid(q,88,96,1.55,{look:g<.6?2:1,shut:g>.9,hold:()=>pup(q,px+sh,py,1.25,{shut:g>.9||fl,happy:g>.9,wag:g>.9?Math.sin(t*12)*2:0}),
+   L:[mix(74,93,g),mix(74,82,g)],R:[mix(118,106,g),mix(74,74,g)]});
+  if(g>.95)for(let i=0;i<3;i++)q.pic('heart',124+i*12,44-((t*9+i*11)%30),.6)},
+ turn(q,u){become(q,'抱',3,u,q=>hand(q,42,52))}},
+泡:{cut:3,
+ story(q,u,t){q.box('#CDEBF5',0,0,192,108);for(let i=0;i<192;i+=16)for(let j=0;j<80;j+=16)q.box('#BCE0EC',i,j,15,15);
+  const w=Math.sin(t*8)*3;kid(q,64,100,1.55,{look:1.5,L:[96+w,68],R:[102-w,64]});
+  q.outline(()=>{q.box('g',128,34,6,44);q.box('g',104,34,30,6);q.box('g',102,34,6,10)});if(u<.35)q.box('b',103,44,4,30);
+  for(let i=0;i<8;i++)q.disc('w',90+(i*5)%20,64+(i*7)%9,cl(u*3)*4);
+  q.outline(()=>{q.poly('w',[70,78,160,78,150,100,80,100]);q.box('g',66,76,98,4)});
+  for(let i=0;i<9;i++){const f=cl(u*2.4-.5-i*.1);if(f<=0)continue;const r=(i%3*2.5+5)*f,x=104+(i*29)%74-10+Math.sin(t+i)*2,y=62-((t*7+i*19)%58)*f;q.ring('#4FA3F0',x,y,r,1.6);q.box('w',x-r*.5,y-r*.5,2,2)}},
+ turn(q,u){become(q,'泡',3,u,q=>drops(q,46,52,1.15))}},
+饱:{cut:3,
+ story(q,u,t){q.bg('room');const e=cl((u-.2)*1.6),eat=e>0&&e<1,k=eat?(Math.sin(t*7)+1)/2:0,n=e>=1;
+  kid(q,66,98,1.65,{look:n?0:2,belly:e*1.05,mouth:e===0?'sad':eat&&k>.6?'open':'smile',shut:n,L:n?[56,76]:null,R:n?[78,78]:e>0?[mix(118,78,k),mix(66,52,k)]:null});
+  table(q,104,78,76);bowl(q,138,63,1,1-e);if(eat)q.disc('w',mix(122,80,k),mix(62,48,k),2);
+  if(e===0)for(let i=0;i<3;i++)q.box('w',130+i*7+Math.sin(t*4+i)*1.5,38+i%2*3-(t*5%5),2,7);
+  if(n)for(let i=0;i<3;i++)q.pic('star',[24,108,120][i],[34,26,44][i]+Math.sin(t*4+i)*2,.6)},
+ turn(q,u){become(q,'饱',3,u,q=>bowl(q,42,42,1.5,1))}},
+跑:{cut:7,
+ story(q,u,t){const v=t*62,go=u>.12;q.bg('sky',0);for(let i=0;i<4;i++)q.pic('tree',((i*62-(go?v:0)*.7)%248+248)%248-20,74,1.3);
+  for(let i=0;i<9;i++)q.box('E',((i*26-(go?v:0))%234+234)%234-20,96+i%2*4,9,1);
+  kid(q,92,96,1.6,{bag:1,look:3,run:go?t*11:null,mouth:'open',L:go?[78+Math.sin(t*11)*9,66]:null,R:go?[108-Math.sin(t*11)*9,66]:null});
+  if(go)for(let i=0;i<4;i++){const f=(t*2+i/4)%1;q.disc('w',74-f*34,92-f*6,3*(1-f)+1)}},
+ turn(q,u){become(q,'跑',7,u,q=>foot(q,38,54,1.5))}}
+};
+/* what is said and asked for each character; "字zì" pairs become ruby. cut = strokes in the picture's part */
+const W3 = (w, py, en) => ({w, t:[...w].map((h, i) => [h, py.split(' ')[i]]), en, e:''});
+const INFO = {
+包:{py:'bāo', cut:2, word:W3('书包', 'shū bāo', 'school bag'), a:'古gǔ时shí候hou，“包bāo”画huà的de是shì一yí个gè小xiǎo宝bǎo宝bao，被bèi布bù包bāo起qǐ来lái。', b:'外wài面miàn是shì布bù，里lǐ面miàn是shì小xiǎo宝bǎo宝bao。', h:'先xiān写xiě外wài面miàn的de布bù。', h2:'里lǐ面miàn是shì小xiǎo宝bǎo宝bao。', why:''},
+抱:{py:'bào', cut:3, word:W3('抱小狗', 'bào xiǎo gǒu', 'to hug a puppy'), a:'小xiǎo狗gǒu怕pà打dǎ雷léi，Kibi 用yòng手shǒu把bǎ它tā抱bào起qǐ来lái。', b:'用yòng手shǒu抱bào，所suǒ以yǐ左zuǒ边biān是shì手shǒu。', h:'Kibi 用yòng什shén么me抱bào小xiǎo狗gǒu？左zuǒ边biān就jiù写xiě它tā。', why:'这zhè是shì手shǒu，和hé“包bāo”在zài一yì起qǐ是shì“抱bào”。'},
+泡:{py:'pào', cut:3, word:W3('肥皂泡', 'féi zào pào', 'soap bubbles'), a:'Kibi 洗xǐ手shǒu，肥féi皂zào水shuǐ变biàn出chū好hǎo多duō泡pào泡pao。', b:'泡pào泡pao里lǐ有yǒu水shuǐ，所suǒ以yǐ左zuǒ边biān是shì水shuǐ。', h:'泡pào泡pao是shì用yòng什shén么me做zuò的de？左zuǒ边biān就jiù写xiě它tā。', why:'这zhè是shì水shuǐ，和hé“包bāo”在zài一yì起qǐ是shì“泡pào”。'},
+饱:{py:'bǎo', cut:3, word:W3('吃饱了', 'chī bǎo le', 'full after eating'), a:'Kibi 肚dù子zi饿è了le，吃chī完wán一yì碗wǎn饭fàn，肚dù子zi圆yuán圆yuán的de。', b:'吃chī了le食shí物wù才cái会huì饱bǎo，所suǒ以yǐ左zuǒ边biān是shì食shí物wù。', h:'吃chī了le什shén么me才cái会huì饱bǎo？左zuǒ边biān就jiù写xiě它tā。', why:'这zhè是shì食shí物wù，和hé“包bāo”在zài一yì起qǐ是shì“饱bǎo”。'},
+跑:{py:'pǎo', cut:7, word:W3('跑步', 'pǎo bù', 'to run, to jog'), a:'快kuài迟chí到dào了le！Kibi 背bēi着zhe书shū包bāo跑pǎo起qǐ来lái。', b:'用yòng脚jiǎo跑pǎo，所suǒ以yǐ左zuǒ边biān是shì脚jiǎo。', h:'Kibi 用yòng什shén么me跑pǎo？左zuǒ边biān就jiù写xiě它tā。', why:'这zhè是shì脚jiǎo，和hé“包bāo”在zài一yì起qǐ是shì“跑pǎo”。'}
+};
+for (const c in INFO) if (c !== '包') INFO[c].h2 = '右yòu边biān每měi次cì都dōu一yí样yàng，就jiù是shì“包bāo”。';
+/* plays one scene; resolves after it has run once, then it keeps moving until the next scene or the page changes */
+let reel = 0;
+function play(cv, c, k, secs){
+  const id = ++reel, g = cv.getContext('2d'), I = g.createImageData(192, 108), t0 = performance.now(), fn = SC[c][k];
+  const paint = (u, t) => { const q = brush([]); fn(q, u, t); I.data.set(q.data()); g.putImageData(I, 0, 0); };
+  if (REDUCE){ paint(1, secs); return new Promise(r => setTimeout(r, secs * 1000)); }
+  return new Promise(done => { const f = now => { if (id !== reel || !cv.isConnected) return done(); const t = Math.max(0, now - t0) / 1000; paint(cl(t / secs), t); if (t >= secs) done(); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+}
+return {INFO, SC, brush, play, stop:() => { reel++; }};
+})();
+
 /* ================= 练字本 Copybook =================
-   Daily 5 characters · 3 steps each (trace → faint → memory) · stars & gold stamp ·
+   Daily 5 characters · written from memory with small hints, twice with a gap · stars & gold stamp ·
    pictograph chars come alive · 字卡图鉴 · 闪现记忆 · 部件拼字 · spaced review */
 const CB_DAILY = 5, CB_GAP = [1, 2, 4, 7, 14, 30];
 /* pictographs that come alive: emoji, animation, meaning */
@@ -6076,20 +6277,20 @@ function cbClose(){ if (CBV){ CBV.remove(); CBV = null; } document.body.style.ov
 function cbFrame(tab, inner){
   const D = cbPlan(), done = Object.keys(D.done).length;
   CBV.innerHTML = `<div class="cbbar"><button class="iconbtn" id="cbX" aria-label="Close">${icon('cross', 3)}</button><b class="zh">练字本</b><span class="cbtoday">今天 ${done}/${D.plan.length}</span></div>
-    <div class="cbtabs">${[['today', '✍️ 今天'], ['album', '📚 字卡图鉴'], ['flash', '⚡ 闪现记忆'], ['parts', '🧩 部件拼字']].map(([k, t]) => `<button class="cbtab${k === tab ? ' on' : ''}" data-t="${k}">${t}</button>`).join('')}</div>
+    <div class="cbtabs">${[['today', '✍️ 今天'], ['album', '📚 字卡图鉴'], ['flash', '⚡ 闪现记忆'], ['parts', '🧩 部件拼字'], ['family', '🎬 小剧场']].map(([k, t]) => `<button class="cbtab${k === tab ? ' on' : ''}" data-t="${k}">${t}</button>`).join('')}</div>
     <div class="cbbody"></div>`;
   CBV.querySelector('#cbX').onclick = cbClose;
   CBV.querySelectorAll('.cbtab').forEach(b => b.onclick = () => { sfx.tap(); cbTab(b.dataset.t); });
   const body = CBV.querySelector('.cbbody'); if (inner) body.append(inner); return body;
 }
-function cbTab(t){ ({today:cbToday, album:cbAlbum, flash:cbFlash, parts:cbParts})[t](); }
+function cbTab(t){ SCENES_ZH.stop(); ({today:cbToday, album:cbAlbum, flash:cbFlash, parts:cbParts, family:cbFamily})[t](); }
 
 /* ---------- today ---------- */
 function cbToday(){
   const body = cbFrame('today'), C = cbS(), D = cbPlan(), done = Object.keys(D.done).length;
   const srcs = [['auto', '课本生字'], ...cbGroups().map(g => [g.id, g.title]), ...dictLists().filter(L => L.lang === 'zh').map(L => ['d' + L.id, '听写：' + L.name])];
   const tiles = D.plan.map(c => { const d = D.done[c], r = C.chars[c]; return `<div class="cbtile${d ? ' done' : ''}${r && r.due && r.due <= today() && !d ? ' due' : ''}"><span class="zh">${c}</span>${d ? cbStars(d.stars) + (d.gold ? '<em class="gold">金</em>' : '') : r ? '<small>复习</small>' : '<small>新字</small>'}</div>`; }).join('');
-  body.innerHTML = `<div class="cbhero">${palState().buddy ? palSprite(palState().buddy, palState().own[palState().buddy].form, 3) : kibi('happy', {scale:3})}<div><h3>${done >= D.plan.length && D.plan.length ? '今天的字都写完了！' : '今天写 ' + D.plan.length + ' 个字'}</h3><p>${done >= D.plan.length && D.plan.length ? 'Great job! Come back tomorrow, or play ⚡ 闪现记忆 and 🧩 部件拼字.' : 'Each character: ① trace ② faint lines ③ from memory. Finish all 5 to earn 1 🍓.'}</p></div></div>
+  body.innerHTML = `<div class="cbhero">${palState().buddy ? palSprite(palState().buddy, palState().own[palState().buddy].form, 3) : kibi('happy', {scale:3})}<div><h3>${done >= D.plan.length && D.plan.length ? '今天的字都写完了！' : '今天写 ' + D.plan.length + ' 个字'}</h3><p>${done >= D.plan.length && D.plan.length ? 'Great job! Come back tomorrow, or play ⚡ 闪现记忆 and 🧩 部件拼字.' : 'Write each character from memory. Stuck? Tap 💡 for one small hint. Finish all 5 to earn 1 🍓.'}</p></div></div>
     <div class="cbtiles">${tiles || '<p class="small">No characters found for this list.</p>'}</div>
     <div class="cbgo"></div>
     <div class="cbsrc"><small>Characters from</small><select id="cbSrc">${srcs.map(([v, t]) => `<option value="${v}"${(C.src || 'auto') === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
@@ -6100,60 +6301,160 @@ function cbToday(){
   body.querySelector('#cbSrc').onchange = e => { C.src = e.target.value; if (!Object.keys(D.done).length) C.day = {}; save(); cbToday(); };
 }
 
-/* ---------- writing session: 3 steps per char ---------- */
+/* ---------- writing session: write from memory, in small steps ----------
+   Kibi can read these characters but gets stuck writing them, so no model is shown while writing.
+   New character: a clue first (a pixel scene, or trace it once), then write it from memory. Stuck: one small hint at a time
+   (think of the part → see the part → next stroke → the whole character for 2.5 s). It comes back a few
+   characters later to be written once more; that second writing gives the stars. A known character written with no help is done at once. */
+const cbRB = s => s.replace(/([\u4e00-\u9fff])([a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ]+)/g, '<ruby>$1<rt>$2</rt></ruby>');
+const cbTxt = s => s.replace(/([\u4e00-\u9fff])[a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ]+/g, '$1');
+/* the part written first (L left, T top) or last (B bottom): name, number of strokes, characters */
+const CB_RAD = {
+  L:[['提tí手shǒu旁páng', 3, '打把拾抱扫扶拍接捉排护摸掉拼推拔持指抹拉找捏抢撞摘挖操抓摊捡折'], ['三sān点diǎn水shuǐ', 3, '河没汤洗泡汁法游演泳沙浇滴浪流渴海漂满澡活泥清池淋湿消温油汽'], ['单dān人rén旁páng', 2, '你他们体什件作做伙伴伸停位保住像健倒伤伯借候但低'], ['口kǒu字zì旁páng', 3, '吗吃叶唱喝啊听叫哪咖啡味呢吧吹吐吵响'], ['言yán字zì旁páng', 2, '说语请谢谁课讲认试读记许识讨诉话该让'], ['女nǚ字zì旁páng', 3, '她妈奶姐妹好姨娃始'], ['木mù字zì旁páng', 4, '校树棋根样桶杯桥椅机枝棵梯楼植林'], ['火huǒ字zì旁páng', 4, '灯炒炸烤'], ['提tí土tǔ旁páng', 3, '地坏场坡块城'], ['日rì字zì旁páng', 4, '时明晚昨晴暗'], ['竖shù心xīn旁páng', 3, '快忙怕情怪惜'], ['绞jiǎo丝sī旁páng', 3, '红给组级绿经结纸绳绘约细线'], ['金jīn字zì旁páng', 5, '铃'], ['食shí字zì旁páng', 3, '饭饿饱饼饮馆'], ['足zú字zì旁páng', 7, '跑路踏跳跟踢'], ['虫chóng字zì旁páng', 6, '蚂蚁蜂蛙虹'], ['米mǐ字zì旁páng', 6, '粒糖糕粗料'], ['衣yī字zì旁páng', 5, '袜被'], ['示shì字zì旁páng', 4, '祝福礼'], ['反fǎn犬quǎn旁páng', 3, '狗猫狮猪猜'], ['月yuè字zì旁páng', 4, '朋脸脚肠服'], ['目mù字zì旁páng', 5, '眼睛睡'], ['双shuāng人rén旁páng', 3, '很往行得街'], ['王wáng字zì旁páng', 4, '玩球班现'], ['石shí字zì旁páng', 5, '碗破碰'], ['两liǎng点diǎn水shuǐ', 2, '冲凉净冰冷次'], ['贝bèi字zì旁páng', 4, '贴贩'], ['禾hé木mù旁páng', 5, '种利和积'], ['左zuǒ耳ěr旁páng', 2, '阴除附院阵队防阳阿'], ['车chē字zì旁páng', 4, '轻转'], ['马mǎ字zì旁páng', 3, '骑'], ['牛niú字zì旁páng', 4, '物特'], ['又yòu字zì旁páng', 2, '对鸡欢戏双难观'], ['立lì字zì旁páng', 5, '站'], ['弓gōng字zì旁páng', 3, '张'], ['酉yǒu字zì旁páng', 7, '醒']],
+  T:[['草cǎo字zì头tóu', 3, '苗花菜苦节蓝茶芽萝英草茄'], ['宝bǎo盖gài头tóu', 3, '字安家完客定室灾容宝宠实害案它'], ['竹zhú字zì头tóu', 6, '笑笔筷第答等箱筝'], ['雨yǔ字zì头tóu', 8, '雪雷'], ['穴xué字zì头tóu', 5, '空穿窗窝'], ['尸shī字zì头tóu', 3, '尾屋居']],
+  B:[['走zǒu之zhī底dǐ', 3, '边这还进送运远迷道遍逛连过选适递追迎'], ['四sì点diǎn底dǐ', 4, '点黑热然照煮'], ['心xīn字zì底dǐ', 4, '怎您想忘急愿总']]
+};
+/* → {k: strokes before the second part, first: name, where} or null */
+function cbCut(c){
+  const F = SCENES_ZH.INFO[c], n = hzStrokes(c);
+  if (F) return {k:F.cut, h1:F.h, h2:F.h2, part:F.part};
+  for (const w in CB_RAD) for (const [name, num, cs] of CB_RAD[w]) if (cs.includes(c)){
+    if (w === 'B') return {k:n - num, h1:'', h2:`下xià面miàn是shì“${name}”。`, part:''};
+    return {k:num, h1:`${w === 'L' ? '左zuǒ边biān' : '上shàng面miàn'}是shì“${name}”，先xiān写xiě它tā。`, h2:'', part:name};
+  }
+  return null;
+}
+/* strokes as a picture; col(i) gives the colour, '' leaves the stroke out */
+const cbZi = (c, col, box = '0 0 1024 1024') => `<svg viewBox="${box}" aria-hidden="true"><g transform="translate(0,900) scale(1,-1)">${hzData(c).strokes.map((p, i) => col(i) ? `<path d="${p}" fill="${col(i)}"/>` : '').join('')}</g></svg>`;
+const cbTwo = c => { const t = cbCut(c); return cbZi(c, i => t && i < t.k ? '#E0503A' : t ? '#2456B8' : '#1E1A2B'); };
+
 function cbSession(list, kind){
-  let idx = 0;
-  const STEPS = [['描红', 'Trace'], ['虚线', 'Faint lines'], ['默写', 'From memory']];
+  const queue = list.map(c => ({c, again:false})), res = {}, C = cbS();
+  let at = 0, turn = 0;
+  const isNew = c => kind === 'family' || !(C.chars[c] || {}).n;
+  const later = c => queue.splice(Math.min(queue.length, at + 3), 0, {c, again:true});
   const run = () => {
     if (!CBV) return;
-    if (idx >= list.length) return cbFinish(kind, list);
-    const c = list[idx], I = cbInfo(c);
-    const body = cbFrame('today');
-    body.innerHTML = `<div class="cbsess"><div class="cbside">
-        <div class="cbprog">${list.map((x, i) => `<i class="${i < idx ? 'ok' : i === idx ? 'now' : ''}"></i>`).join('')}</div>
-        <div class="cbsteps">${STEPS.map((s, i) => `<span data-i="${i}"><b>${i + 1}</b>${s[0]}<small>${s[1]}</small></span>`).join('')}</div>
-        <div class="cbq"></div>
-        <div class="cbbtns"><button class="btn small" id="cbSay">🔊 读一读</button><button class="btn small" id="cbShow">👀 笔顺</button></div>
-      </div><div class="cbpad"></div></div>`;
-    const pad = body.querySelector('.cbpad'), q = body.querySelector('.cbq');
-    let step = 0, mist = 0, hinted = false, writer = null, wrap = null;
-    const box = () => {
-      const B = body.getBoundingClientRect(), land = matchMedia('(orientation:landscape) and (min-width:700px)').matches;
-      const w = land ? B.width * .56 : B.width - 24, h = land ? B.height - 52 : innerHeight - pad.getBoundingClientRect().top - 30;
-      return Math.round(Math.max(200, Math.min(w, h, 460)));
-    };
-    const ask = () => {
-      body.querySelectorAll('.cbsteps span').forEach(s => s.classList.toggle('on', +s.dataset.i === step));
-      body.querySelectorAll('.cbsteps span').forEach(s => s.classList.toggle('ok', +s.dataset.i < step));
-      const ctx = I.word ? `<div class="zword cbword">${step === 2 ? zhBlank(I.word, c, true) : RB(I.word.t)}</div>${zmean(I.word)}` : '';
-      q.innerHTML = step < 2 ? `<div class="cbbig zh"><ruby>${c}<rt>${I.py}</rt></ruby></div>${ctx}` : `<div class="cbpy">${I.py}</div>${ctx}<p class="small">Write it from memory!</p>`;
-      pad.innerHTML = ''; const s = box();
-      wrap = el('div', 'hzwrap', TZG(s)); wrap.style.width = wrap.style.height = s + 'px';
-      const tgt = el('div', 'hztgt'); wrap.append(tgt); pad.append(wrap);
-      writer = HanziWriter.create(tgt, c, {width:s, height:s, padding:Math.round(s * .07), showCharacter:false, showOutline:step < 2,
-        outlineColor:step === 0 ? '#C9D3E0' : '#EEF2F7', strokeColor:'#1E1A2B', drawingColor:'#2F6FDE', drawingWidth:Math.max(12, Math.round(s / 20)),
-        highlightColor:'#F6C23E', strokeAnimationSpeed:1.2, delayBetweenStrokes:220, charDataLoader:hzLoader});
-      const quiz = () => writer.quiz({leniency:step === 2 ? 1.25 : 1.4, showHintAfterMisses:2, markStrokeCorrectAfterMisses:4, highlightOnComplete:true,
-        onMistake:() => { if (step === 2) mist++; fxAnim(wrap, 'shake', 400); tone([300], .06, 'sine', .05); },
-        onCorrectStroke:d => tone([523 * Math.pow(2, Math.min(d.strokeNum, 12) / 12)], .05, 'triangle', .05),
-        onComplete:() => setTimeout(next, 500)});
-      if (step === 0 && !(cbS().chars[c] || {}).n && !REDUCE) writer.animateCharacter({onComplete:() => { writer.hideCharacter(); setTimeout(quiz, 150); }});
-      else quiz();
-      if (step === 0) cbSay(c);
-    };
-    const next = () => {
-      if (!CBV) return;
-      if (step < 2){ step++; sfx.good(); burstAt(wrap, {n:8, r:60}); setTimeout(ask, REDUCE ? 0 : 350); return; }
-      const stars = mist === 0 && !hinted ? 3 : mist <= 2 ? 2 : 1, gold = stars === 3;
-      cbRecord(c, stars, gold);
-      if (kind === 'daily'){ const D = cbPlan(); D.done[c] = {stars, gold}; save(); }
-      cbAlive(c, stars, gold, pad, q, () => { idx++; run(); });
-    };
-    body.querySelector('#cbSay').onclick = () => cbSay(c);
-    body.querySelector('#cbShow').onclick = () => { if (!writer) return; if (step === 2) hinted = true; writer.cancelQuiz && writer.cancelQuiz(); writer.animateCharacter({onComplete:() => { writer.hideCharacter(); ask(); }}); };
-    ask();
+    turn++; SCENES_ZH.stop();
+    if (at >= queue.length) return cbFinish(kind, list, res);
+    const {c, again} = queue[at];
+    if (again || !isNew(c)) return write(c, again);
+    if (SCENES_ZH.INFO[c]) return clue(c);
+    trace(c);
   };
+  const next = () => { at++; run(); };
+  const frame = (side, main) => {
+    const body = cbFrame(kind === 'family' ? 'family' : 'today');
+    body.innerHTML = `<div class="cbsess"><div class="cbside"><div class="cbprog">${queue.map((x, i) => `<i class="${i < at ? 'ok' : i === at ? 'now' : ''}"></i>`).join('')}</div>${side}</div><div class="cbpad">${main}</div></div>`;
+    return body;
+  };
+  const ctxOf = (c, show) => { const I = cbInfo(c), F = SCENES_ZH.INFO[c], w = F ? F.word : I.word;
+    return w ? `<div class="zword cbword">${show ? RB(w.t) : zhBlank(w, c, true)}</div>${zmean(w)}` : `<div class="cbpy">${I.py}</div>`; };
+  const sayIt = c => { const F = SCENES_ZH.INFO[c]; F ? speak(F.word.w, 'zh') : cbSay(c); };
+  const screen = '<div class="cbscreen"><canvas width="192" height="108"></canvas></div>';
+
+  /* a clue: the story, then the picture turns into the part */
+  async function clue(c){
+    const F = SCENES_ZH.INFO[c], me = ++turn;
+    const body = frame(`<div class="cbq">${ctxOf(c, true)}</div><p class="cbcap"></p><div class="cbbtns"><button class="btn small" id="cbRe">再看一次</button><button class="btn go" id="cbOn">下一步 NEXT</button></div>`, screen);
+    body.querySelector('#cbRe').onclick = () => clue(c); body.querySelector('#cbOn').onclick = () => { sfx.tap(); parts(c); };
+    for (const [k, s] of [['story', F.a], ['turn', F.b]]){
+      const t = cbTxt(s), secs = Math.max(k === 'story' ? 6 : 5, 1.5 + t.length * .25);
+      body.querySelector('.cbcap').innerHTML = cbRB(s); speak(t, 'zh');
+      await SCENES_ZH.play(body.querySelector('canvas'), c, k, secs);
+      if (me !== turn || !CBV) return;
+    }
+  }
+  /* which part goes with 包? The character is not shown. */
+  function parts(c){
+    const me = ++turn, F = SCENES_ZH.INFO[c], own = c === '包', red = n => i => i < n ? '#E0503A' : '';
+    const T = shuffle(own ? [['包', '', cbZi('包', i => i > 1 ? '#E0503A' : '', '130 280 800 740')], ['句', '里lǐ面miàn是shì口kǒu，那nà是shì“句jù”。', cbZi('口', () => '#E0503A')], ['旬', '里lǐ面miàn是shì日rì，那nà是shì“旬xún”。', cbZi('日', () => '#E0503A')]]
+      : ['抱', '泡', '饱', '跑'].map(k => [k, SCENES_ZH.INFO[k].why, cbZi(k, red(SCENES_ZH.INFO[k].cut), '0 40 470 960')]));
+    const bao = `<span>${cbZi('包', i => !own || i < 2 ? '#2456B8' : '')}</span>`, slot = '<span id="cbSl"></span>';
+    const body = frame(`<div class="cbq">${ctxOf(c)}</div><div class="cbslots">${own ? bao + '+' + slot : slot + '+' + bao}</div><p class="cbcap">${cbRB(own ? '里lǐ面miàn是shì哪nǎ一yí个gè？' : '左zuǒ边biān是shì哪nǎ一yí个gè？')}</p>
+      <div class="cbradopts">${T.map((x, i) => `<button class="choice" data-i="${i}" aria-label="部件 ${i + 1}">${x[2]}</button>`).join('')}</div><p class="cbhint" hidden></p>`, screen);
+    SCENES_ZH.play(body.querySelector('canvas'), c, 'story', 6); sayIt(c);
+    let done = false;
+    body.querySelectorAll('.cbradopts button').forEach(b => b.onclick = () => {
+      if (done) return; const x = T[b.dataset.i], fb = body.querySelector('.cbhint');
+      if (x[0] !== c){ b.disabled = true; sfx.think(); fb.hidden = false; fb.innerHTML = cbRB(x[1]); speak(cbTxt(x[1]), 'zh'); return; }
+      done = true; sfx.good(); fb.hidden = true; const sl = body.querySelector('#cbSl'); sl.innerHTML = x[2]; burstAt(sl, {n:12, r:70});
+      setTimeout(() => { if (me === turn && CBV) write(c, false); }, 1000);
+    });
+  }
+  /* the square to write in. guide: grey strokes under the pen, over: strokes on top */
+  function padIn(body, c, outline, on){
+    const spot = body.querySelector('.cbpad'), B = body.getBoundingClientRect(), land = matchMedia('(orientation:landscape) and (min-width:700px)').matches;
+    const s = Math.round(Math.max(200, Math.min(land ? B.width * .56 : B.width - 24, land ? B.height - 52 : innerHeight - spot.getBoundingClientRect().top - 30, 460))), pad = Math.round(s * .07);
+    const wrap = el('div', 'hzwrap', TZG(s)); wrap.style.width = wrap.style.height = s + 'px';
+    const layer = () => { const e = el('div', 'cblayer'); e.style.inset = pad + 'px'; return e; };
+    const under = layer(), tgt = el('div', 'hztgt'), over = layer(); wrap.append(under, tgt, over); spot.append(wrap);
+    const w = HanziWriter.create(tgt, c, {width:s, height:s, padding:pad, showCharacter:false, showOutline:outline, outlineColor:'#C9D3E0', strokeColor:'#1E1A2B', drawingColor:'#2F6FDE',
+      drawingWidth:Math.max(12, Math.round(s / 20)), highlightColor:'#F6C23E', strokeAnimationSpeed:1.2, delayBetweenStrokes:220, charDataLoader:hzLoader});
+    const quiz = () => w.quiz(Object.assign({leniency:outline ? 1.4 : 1.3, highlightOnComplete:true}, on));
+    return {wrap, under, over, w, quiz};
+  }
+  const bad = wrap => { fxAnim(wrap, 'shake', 400); tone([300], .06, 'sine', .05); }, ding = i => tone([523 * Math.pow(2, Math.min(i, 12) / 12)], .05, 'triangle', .05);
+  /* a new character without a scene: watch it, trace it once */
+  function trace(c){
+    const me = ++turn, I = cbInfo(c), t = cbCut(c);
+    const body = frame(`<div class="cbq"><div class="cbbig zh"><ruby>${c}<rt>${I.py}</rt></ruby></div>${ctxOf(c, true)}</div><p class="cbcap">${cbRB('先xiān看kàn，再zài描miáo一yí次cì，记jì住zhù它tā。')}</p>${t && t.part ? `<p class="cbhint">${cbRB(t.h1)}</p>` : ''}<div class="cbbtns"><button class="btn small" id="cbSay">🔊 读一读</button></div>`, '');
+    body.querySelector('#cbSay').onclick = () => cbSay(c);
+    const P = padIn(body, c, true, {showHintAfterMisses:2, markStrokeCorrectAfterMisses:4, onMistake:() => bad(P.wrap), onCorrectStroke:d => ding(d.strokeNum),
+      onComplete:() => setTimeout(() => { if (me === turn && CBV){ sfx.good(); write(c, false); } }, 600)});
+    if (REDUCE) P.quiz(); else P.w.animateCharacter({onComplete:() => { if (me !== turn || !CBV) return; P.w.hideCharacter(); setTimeout(P.quiz, 150); }});
+    cbSay(c);
+  }
+  function write(c, again){
+    const me = ++turn, n = hzStrokes(c), t = cbCut(c), fresh = !again && isNew(c);
+    let i = 0, rung = 0, miss = 0, slips = 0, hints = 0;
+    const body = frame(`<div class="cbq">${ctxOf(c)}<p class="cbcap">${cbRB(again ? '还hái记jì得de吗ma？再zài写xiě一yí次cì。' : '不bú看kàn范fàn字zì，自zì己jǐ写xiě。')}</p></div><p class="cbhint" hidden></p>
+      <div class="cbbtns"><button class="btn warm" id="cbHint">💡 给我一点提示</button><button class="btn small" id="cbSay">🔊 读一读</button></div>`, '');
+    const pad = body.querySelector('.cbpad'), q = body.querySelector('.cbq'), H = body.querySelector('.cbhint');
+    const tell = (s, aloud) => { H.hidden = false; H.innerHTML = cbRB(s); if (aloud) speak(cbTxt(s), 'zh'); };
+    const hint = () => {
+      if (me !== turn || !CBV || i >= n) return;
+      hints++; miss = 0; sfx.tap();
+      const inA = t && i < t.k, words = t ? (inA ? t.h1 : t.h2) : '';
+      rung = !t ? Math.max(3, rung + 1) : rung === 0 && !words ? 2 : rung + 1;
+      if (rung === 1) tell(words, true);
+      else if (rung === 2){ tell('跟gēn着zhe灰huī色sè的de部bù分fen写xiě。'); P.under.innerHTML = cbZi(c, j => (j < t.k) === inA ? '#C3CCD8' : ''); }
+      else if (rung === 3){ tell('黄huáng色sè的de是shì下xià一yì笔bǐ。'); P.over.innerHTML = cbZi(c, j => j === i ? '#F6C23E' : ''); }
+      else { tell('看kàn清qīng楚chu，记jì住zhù，再zài接jiē着zhe写xiě。'); P.over.innerHTML = cbTwo(c); rung = 2; const k = i; setTimeout(() => { if (me === turn && i === k) P.over.innerHTML = ''; }, 2500); }
+    };
+    const P = padIn(body, c, false, {showHintAfterMisses:false,
+      onMistake:() => { miss++; slips++; bad(P.wrap); if (miss >= 3) hint(); },
+      onCorrectStroke:d => { i = d.strokeNum + 1; miss = 0; ding(d.strokeNum); P.over.innerHTML = ''; rung = Math.min(rung, 2); if (t && i === t.k){ rung = 0; P.under.innerHTML = ''; H.hidden = true; } },
+      onComplete:() => setTimeout(finish, 500)});
+    const finish = () => {
+      if (me !== turn || !CBV) return;
+      P.under.innerHTML = P.over.innerHTML = ''; H.hidden = true; (res[c] = res[c] || []).push(hints);
+      const clean = !hints && slips <= 2;
+      if (!again && (fresh || !clean)){   /* comes back after another character */
+        later(c); sfx.good(); burstAt(P.wrap, {n:12, r:70});
+        q.innerHTML = `${ctxOf(c, true)}<p class="cbcap">${cbRB(hints ? '写xiě好hǎo了le！等děng一yí下xià再zài写xiě一yí次cì。' : '你nǐ自zì己jǐ写xiě出chū来lái了le！等děng一yí下xià再zài写xiě一yí次cì。')}</p>`;
+        const bt = body.querySelector('.cbbtns'); bt.innerHTML = '<button class="btn go wide">下一个 NEXT ▶</button>'; bt.firstChild.onclick = () => { sfx.tap(); next(); };
+        return;
+      }
+      const stars = clean ? 3 : hints <= 1 && slips <= 4 ? 2 : 1, gold = stars === 3;
+      cbRecord(c, stars, gold);
+      const D = cbPlan(); if (D.plan.includes(c) && (kind === 'daily' || !D.done[c])){ D.done[c] = {stars, gold}; save(); }
+      cbAlive(c, stars, gold, pad, q, next);
+    };
+    body.querySelector('#cbHint').onclick = hint; body.querySelector('#cbSay').onclick = () => sayIt(c);
+    P.quiz(); sayIt(c);
+  }
   run();
+}
+/* ---------- 🎬 character families ---------- */
+function cbFamily(){
+  const body = cbFrame('family'), C = cbS(), cs = Object.keys(SCENES_ZH.INFO);
+  body.innerHTML = `<div class="cbfam"><div class="cbscreen"><canvas width="192" height="108"></canvas></div><div class="cbhero"><div><h3>“包”家族</h3><p>看动画，记部件，再自己写出来。</p><p>Five characters with 包 inside. Watch, remember the part, then write from memory.</p></div></div></div>
+    <div class="cbtiles">${cs.map(c => { const r = C.chars[c]; return `<div class="cbtile${r ? ' done' : ''}"><span class="zh">${c}</span>${r ? cbStars(r.best) : `<small>${SCENES_ZH.INFO[c].py}</small>`}</div>`; }).join('')}</div>
+    <div class="cbgo"></div><p class="small cbnote">给家长：“包”像被包着的宝宝，这个说法出自《说文解字》。抱、泡、饱、跑的左边表示意思，右边的“包”提示读音。小狗、洗手、吃饭、上学的故事是为了帮助记忆编的，不是字源。</p>`;
+  SCENES_ZH.play(body.querySelector('canvas'), '跑', 'story', 3);
+  const go = body.querySelector('.cbgo'), b = el('button', 'btn go wide', '开始 START'); b.onclick = () => { sfx.tap(); cbSession(cs, 'family'); }; go.append(b);
+  if (cs.every(c => C.chars[c])){ const d = el('button', 'btn wide', '直接默写 Write from memory'); d.onclick = () => { sfx.tap(); cbSession(shuffle(cs), 'extra'); }; go.append(d); }
 }
 /* the character comes alive */
 function cbAlive(c, stars, gold, pad, q, done){
@@ -6164,21 +6465,22 @@ function cbAlive(c, stars, gold, pad, q, done){
   const sess = pad.closest('.cbsess'); if (sess){ sess.querySelectorAll('.cbsteps span').forEach(x => { x.classList.remove('on'); x.classList.add('ok'); }); const bb = sess.querySelector('.cbbtns'); if (bb) bb.hidden = true; }
   if (stars === 3) sfx.star(); else sfx.good();
   burstAt(wrap, {n:gold ? 26 : 14, cols:gold ? ['#FFD23F', '#FFF3A0', '#fff'] : ['#7BD15A', '#FFD23F', '#fff'], r:gold ? 140 : 90});
-  q.innerHTML = `<div class="cbres"><div class="cbbig zh"><ruby>${c}<rt>${I.py}</rt></ruby></div>${A ? `<div class="cbmean">${A[0]} ${A[2]}</div>` : ''}${I.word ? `<div class="zword cbword">${RB(I.word.t)}</div>` : ''}<div class="cbstars">${cbStars(stars)}</div>${gold ? '<div class="goldstamp zh">金字</div>' : stars === 2 ? '<p class="small">Great! Write it with no mistakes for the gold stamp.</p>' : '<p class="small">Good try! This character will come back for practice.</p>'}</div>`;
+  q.innerHTML = `<div class="cbres"><div class="cbbig zh"><ruby>${c}<rt>${I.py}</rt></ruby></div>${A ? `<div class="cbmean">${A[0]} ${A[2]}</div>` : ''}${I.word ? `<div class="zword cbword">${RB(I.word.t)}</div>` : ''}<div class="cbstars">${cbStars(stars)}</div>${gold ? '<div class="goldstamp zh">金字</div>' : stars === 2 ? '<p class="small">Great! Write it with no hints for the gold stamp.</p>' : '<p class="small">Good try! This character will come back for practice.</p>'}</div>`;
   const b = el('button', 'btn go wide', '下一个 NEXT ▶'); b.onclick = () => { sfx.tap(); done(); };
   q.append(b);
   if (A) setTimeout(() => speak(c, 'zh'), 300);
 }
-function cbFinish(kind, list){
+function cbFinish(kind, list, res = {}){
   const D = cbPlan(), body = cbFrame('today');
   let reward = '';
   if (kind === 'daily' && Object.keys(D.done).length >= D.plan.length && !D.berry){
     D.berry = true; const P = palState(); P.berries = (P.berries || 0) + 1; if (P.buddy) addFr(P.buddy, 2); cbCredit(20);
     reward = `<p class="cbreward">🍓 +1 berry · ⚡ +20 XP${P.buddy ? ` · ${palName(P.buddy, P.own[P.buddy].form)} ♥ +2` : ''}</p>`;
   }
-  const C = cbS(), golds = list.filter(c => (D.done[c] || {}).gold).length;
+  const C = cbS(), golds = list.filter(c => (D.done[c] || {}).gold).length, stuck = list.filter(c => res[c] && res[c][res[c].length - 1] > 0);
   body.innerHTML = `<div class="cbdone">${kibi('wow', {scale:5})}<h2>写完了！Well done!</h2>${reward}
     <div class="cbtiles">${list.map(c => `<div class="cbtile done"><span class="zh">${c}</span>${cbStars((C.chars[c] || {}).best || 0)}</div>`).join('')}</div>
+    ${stuck.length ? `<p class="cbcap">${cbRB('还hái会huì卡kǎ住zhù')}：${stuck.map(c => `<span class="zh">${c}</span>`).join(' ')}<br><small>Still needs hints. These will come back soon.</small></p>` : `<p class="cbcap">${cbRB('都dōu自zì己jǐ写xiě出chū来lái了le！')}</p>`}
     <p>${golds ? `${golds} gold stamp${golds > 1 ? 's' : ''} today! 🏅 ` : ''}Your characters are now in the 📚 字卡图鉴.</p>
     <div class="acts"><button class="btn" data-g="album">📚 图鉴</button><button class="btn warm" data-g="flash">⚡ 闪现记忆</button><button class="btn go" data-g="x">DONE</button></div></div>`;
   confetti();
@@ -6686,7 +6988,7 @@ function renderPractice(){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-23 B';
+const APPV = '2026-12-24 A';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8212,7 +8514,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(win
      small "tap to update" button and reload the next time the app comes back to the front. */
   const sw = navigator.serviceWorker;
   let hadCtl = !!sw.controller, pending = false, going = false;
-  const busy = () => { const l = document.getElementById('lesson'), s = document.getElementById('sheet'); return !!((l && !l.hidden) || (s && !s.hidden)); };
+  const busy = () => { const l = document.getElementById('lesson'), s = document.getElementById('sheet'); return !!((l && !l.hidden) || (s && !s.hidden) || document.querySelector('.cbov')); };
   const go = () => { if (going) return; going = true; location.reload(); };
   const pill = () => {
     if (document.getElementById('updPill')) return;
