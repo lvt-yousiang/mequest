@@ -6243,7 +6243,7 @@ function cbPlan(){
   const C = cbS(), D = C.day;
   if (D.date === today() && D.plan && D.plan.length) return D;
   const pool = cbPool(), seen = C.chars;
-  const due = Object.keys(seen).filter(c => hzData(c) && seen[c].due && seen[c].due <= today()).sort((a, b) => (seen[a].best || 0) - (seen[b].best || 0) || (seen[a].due < seen[b].due ? -1 : 1)).slice(0, 3);
+  const due = Object.keys(seen).filter(c => hzData(c) && seen[c].due && seen[c].due <= today()).sort((a, b) => (seen[a].box || 0) - (seen[b].box || 0) || (seen[a].due < seen[b].due ? -1 : 1)).slice(0, 3);
   const fresh = pool.filter(c => !seen[c] && !due.includes(c));
   let plan = due.concat(fresh).slice(0, CB_DAILY);
   if (plan.length < CB_DAILY){ const weak = Object.keys(seen).filter(c => hzData(c) && !plan.includes(c)).sort((a, b) => (seen[a].best || 0) - (seen[b].best || 0)); plan = plan.concat(weak).slice(0, CB_DAILY); }
@@ -6253,7 +6253,7 @@ function cbPlan(){
 function cbRecord(c, stars, gold){
   const C = cbS(), r = C.chars[c] = C.chars[c] || {best:0, gold:false, n:0, box:0};
   r.n++; r.last = today(); r.best = Math.max(r.best || 0, stars); if (gold) r.gold = true; dlog('cb');
-  r.box = stars >= 3 ? Math.min(CB_GAP.length - 1, (r.box || 0) + 1) : stars === 2 ? (r.box || 0) : 0;
+  r.box = stars >= 3 ? Math.min(CB_GAP.length - 1, (r.box || 0) + 1) : stars === 2 ? Math.min(1, r.box || 0) : 0;   /* needed help: back in 1 or 2 days */
   r.due = cbDate(CB_GAP[r.box]);
   save();
 }
@@ -6988,7 +6988,7 @@ function renderPractice(){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-24 A';
+const APPV = '2026-12-24 B';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
