@@ -392,7 +392,7 @@ rt{font:700 .48em/1 var(--body);color:#6A6380;letter-spacing:0}
 .sw input:focus-visible + span{outline:4px solid var(--sun);outline-offset:6px}
 .field{margin-top:14px}
 .flab{display:block;font:700 16px/1.2 var(--display);margin-bottom:8px}
-.field input[type=text],.field input:not([type]),.field input[type=number]{width:100%;font:700 18px/1 var(--display);padding:12px;border:0;box-shadow:inset 0 0 0 3px var(--line);background:#fff;color:var(--ink)}
+.field input[type=text],.field input[type=password],.field input:not([type]),.field input[type=number]{width:100%;font:700 18px/1 var(--display);padding:12px;border:0;box-shadow:inset 0 0 0 3px var(--line);background:#fff;color:var(--ink)}
 .field input:focus{outline:none;box-shadow:inset 0 0 0 3px var(--grp)}
 .emopick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .emo{font-size:24px;height:44px;background:var(--sky2)}
@@ -6990,7 +6990,7 @@ function renderPractice(){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-24 C';
+const APPV = '2026-12-24 D';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -7225,7 +7225,7 @@ function renderAdmin(){
   const grp = ADMIN_GROUPS.find(g => g[1].includes(adminTab)) || ADMIN_GROUPS[0];
   ADMIN_GROUPS.forEach(g => { const on = g === grp, b = el('button', 'tab' + (on ? ' on' : ''), g[0]); b.setAttribute('aria-pressed', on); b.onclick = () => { adminTab = g[1][0]; renderAdmin(); }; tabs.append(b); });
   m.append(tabs);
-  if (grp[1].length > 1){ const st = el('div', 'subtabs'); grp[1].filter(k => k !== 'ask' || askOK).forEach(k => { const b = el('button', 'gtab' + (k === adminTab ? ' on' : ''), ADMIN_TABS.find(t => t[0] === k)[1]); b.setAttribute('aria-pressed', k === adminTab); b.onclick = () => { adminTab = k; renderAdmin(); }; st.append(b); }); m.append(st); }
+  if (grp[1].length > 1){ const st = el('div', 'subtabs'); grp[1].filter(k => k !== 'ask' || askOK || askWeb()).forEach(k => { const b = el('button', 'gtab' + (k === adminTab ? ' on' : ''), ADMIN_TABS.find(t => t[0] === k)[1]); b.setAttribute('aria-pressed', k === adminTab); b.onclick = () => { adminTab = k; renderAdmin(); }; st.append(b); }); m.append(st); }
   const body = el('div', 'adminbody'); m.append(body);
   ({week:adminWeek, report:adminReport, coach:adminCoach, ask:adminAsk, dict:adminDict, rewards:adminRewards, tasks:adminTasks, coins:adminCoins, history:adminHistory, settings:adminSettings})[adminTab](body);
 }
@@ -8501,14 +8501,95 @@ function confetti(){
 }
 
 /* ================= ask the pet, and the "why?" theatre =================
-   Sixteen ready-made pixel animations play everywhere. The question box needs Claude, and is only for the
-   owner of the app in Claude: the page is public, so a visitor and the web copy get the animations alone.
+   Sixteen ready-made pixel animations play everywhere. The question box needs AI, and both pages are public:
+   in Claude it is only for the app's owner; on the web only on a device where a parent saved their own Claude
+   API key (Admin, This week, Pet Q&A). Everyone else gets the animations alone.
    Everything lives in a shadow root, so its styles and the app's do not touch each other.
-   Questions and answers are kept in the collection "asks", which only the owner can read or write. */
+   Questions and answers are kept in the collection "asks", which only the owner can read or write; on the web,
+   on the device itself (IndexedDB). */
 let askOK = false, askWait = null;
+const askWeb = () => !inClaude();
+/* The key stays in this one place on this device. Never put it in S (backups and sync carry S), in a log or on screen. */
+const ASK_KEY = 'kibi-ask-key', ASK_USE = 'kibi-ask-use', ASK_API = 'https://api.anthropic.com/v1/', ASK_MODEL = 'claude-opus-5-6';
+const askKey = v => { try{ if (v === '') localStorage.removeItem(ASK_KEY); else if (v) localStorage.setItem(ASK_KEY, v); return localStorage.getItem(ASK_KEY) || ''; }catch(e){ return ''; } };
+const askHead = key => ({'x-api-key':key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true'});
+const askLimit = v => { if (v !== undefined){ S.ask = Object.assign({}, S.ask, {limit:v}); save(); } const n = S.ask && S.ask.limit; return [10, 20, 30, 50].includes(n) ? n : 20; };
+/* today's questions and AI calls, this month's tokens */
+function askUse(change){
+  let u = null; try{ u = JSON.parse(localStorage.getItem(ASK_USE) || 'null'); }catch(e){}
+  if (!isObj(u)) u = {};
+  const d = today(), m = d.slice(0, 7);
+  if (u.d !== d) Object.assign(u, {d, q:0, c:0});
+  if (u.m !== m) Object.assign(u, {m, i:0, o:0});
+  if (change){ change(u); try{ localStorage.setItem(ASK_USE, JSON.stringify(u)); }catch(e){ throw {code:'nodb'}; } }   // not counted means not asked
+  return u;
+}
+/* one request to Claude, read as a stream: Safari gives up on a request that stays silent for a minute */
+async function askClaude(prompt, o = {}){
+  const key = askKey(); if (!key) throw {code:'setup'};
+  if (askUse().c >= askLimit() * 5) throw {code:'rate_limited'};   // drawing and checking take several calls for one question
+  askUse(u => u.c++);
+  const content = [{type:'text', text:prompt}];
+  if (o.images) content.unshift({type:'image', source:{type:'base64', media_type:'image/png', data:await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = no; f.readAsDataURL(o.images); })}});
+  const str = {type:'string'}, int = {type:'integer'}, yes = {type:'boolean'};
+  const format = {type:'json_schema', schema:{type:'object', additionalProperties:false, required:['kind', 'reply', 'ask', 'private', 'scene', 'draw'], properties:{kind:{type:'string', enum:['answer', 'hint', 'parent', 'care']}, reply:str, ask:str, private:yes, scene:str, a:int, b:int, draw:yes}}};
+  const body = {model:ASK_MODEL, max_tokens:o.json ? 4000 : 16000, stream:true, fallbacks:'default', output_config:o.json ? {effort:'low', format} : {effort:'medium'}, messages:[{role:'user', content}]};
+  const lost = () => ({code:o.signal && o.signal.aborted ? 'cancelled' : 'offline'});
+  let r; try{ r = await fetch(ASK_API + 'messages', {method:'POST', signal:o.signal, headers:Object.assign({'content-type':'application/json', 'anthropic-beta':'server-side-fallback-2026-07-01'}, askHead(key)), body:JSON.stringify(body)}); }catch(e){ throw lost(); }
+  if (!r.ok){
+    let m = ''; try{ m = String((await r.json()).error.message); }catch(e){}
+    throw {why:`${r.status} ${m}`.slice(0, 200), code:[401, 402, 403].includes(r.status) || /credit balance|usage limits?/i.test(m) ? 'setup' : [429, 503, 529].includes(r.status) ? 'busy' : 'x'};
+  }
+  const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', text = '', stop = '', i = 0, out = 0;
+  try{
+    for (;;){
+      let c; try{ c = await rd.read(); }catch(e){ throw lost(); }
+      buf += c.done ? '\n' : dec.decode(c.value, {stream:true});
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const l of lines){
+        if (!l.startsWith('data:')) continue;
+        let v; try{ v = JSON.parse(l.slice(5)); }catch(e){ continue; }
+        if (v.type === 'message_start'){ const n = v.message.usage || {}; i = (n.input_tokens || 0) + (n.cache_read_input_tokens || 0) + (n.cache_creation_input_tokens || 0); out = n.output_tokens || 0; }
+        else if (v.type === 'content_block_delta' && v.delta.type === 'text_delta') text += v.delta.text;
+        else if (v.type === 'message_delta'){ stop = v.delta.stop_reason || stop; if (v.usage && v.usage.output_tokens) out = v.usage.output_tokens; }
+        else if (v.type === 'error') throw {code:'busy'};
+      }
+      if (c.done) break;
+    }
+  }finally{ if (i || out) try{ askUse(u => { u.i += i; u.o += out; }); }catch(e){} }
+  if (stop === 'refusal') throw {code:'refused'};
+  if (!stop) throw lost();
+  if (o.json && stop !== 'end_turn') throw {code:'invalid_json'};
+  return {text, truncated:stop === 'max_tokens'};
+}
+/* the web copy's own sample and db, in the shape of Claude's, so the pet works the same in both places */
+let askStore = null;
+function askRows(mode, fn){
+  if (!askStore) askStore = new Promise((ok, no) => { const r = indexedDB.open('kibi-ask', 1); r.onupgradeneeded = () => r.result.createObjectStore('asks', {keyPath:'id'}).createIndex('at', 'at'); r.onsuccess = () => { r.result.onclose = () => { askStore = null; }; ok(r.result); }; r.onerror = () => { askStore = null; no({code:'nodb'}); }; });
+  return askStore.then(d => new Promise((ok, no) => { const t = d.transaction('asks', mode), out = {v:null}; t.oncomplete = () => ok(out.v); t.onerror = t.onabort = () => no({code:'nodb'}); fn(t.objectStore('asks'), out); }));
+}
+function askLocal(){
+  const docs = rows => ({docs:rows.map(x => ({id:x.id, data:() => x}))});
+  const newest = (n, q) => askRows('readonly', (s, out) => { out.v = []; s.index('at').openCursor(null, 'prev').onsuccess = e => { const c = e.target.result; if (!c || out.v.length >= n) return; if (!q || c.value.q === q) out.v.push(c.value); c.continue(); }; });
+  const db = {
+    doc(path){ const id = path.split('/')[1]; return {
+      async set(d){
+        if (d.status === 'asking'){ if (askUse().q >= askLimit()) throw {code:'rate_limited'}; askUse(u => u.q++); }
+        await askRows('readwrite', s => { s.put(Object.assign({}, d, {id})); });
+      },
+      update:d => askRows('readwrite', s => { s.get(id).onsuccess = e => { if (e.target.result) s.put(Object.assign(e.target.result, d)); else s.transaction.abort(); }; })}; },
+    collection(){ let q = '', n = 100; const c = {where:(k, o, v) => { q = v; return c; }, orderBy:() => c, limit:v => { n = v; return c; },
+      get:async () => docs(await newest(n, q)),
+      onSnapshot(ok, no){ let on = true; c.get().then(s => on && ok(s), e => on && no(e)); return () => { on = false; }; }}; return c; }
+  };
+  const sample = (prompt, o) => askClaude(prompt, o);
+  sample.limits = async () => ({images:{maxCount:1}});
+  sample.json = async (prompt, o) => { const r = await askClaude(prompt, Object.assign({}, o, {json:true})); try{ return JSON.parse(r.text); }catch(e){ throw {code:'invalid_json'}; } };
+  return {db, sample};
+}
 function askAllowed(){
+  if (askWeb()) return Promise.resolve(askOK = !!askKey());
   if (askOK) return Promise.resolve(true);
-  if (!inClaude()) return Promise.resolve(false);
   return askWait || (askWait = (async () => {
     try{
       const [user, sample, db] = await within(Promise.all(['user', 'sample', 'db'].map(n => window.claude.use(n))), 15000);
@@ -8533,7 +8614,32 @@ function askLink(){
 }
 let ASKV = null;
 const askOpen = () => (ASKV || (ASKV = askBuild())).open();
-const adminAsk = body => (ASKV || (ASKV = askBuild())).book(body);
+const adminAsk = body => { if (askWeb()) askSetup(body); (ASKV || (ASKV = askBuild())).book(body); };
+/* web copy: where a parent saves the key for this device */
+function askSetup(body){
+  const line = (t, cls = 'small') => { const p = el('p', cls); p.textContent = t; return p; };
+  const box = el('div', 'field'), h = el('h4', 'ah'); h.textContent = '让宠物在这台设备上回答问题'; box.append(h); body.append(box);
+  if (!askKey()){
+    const f = el('form'), i = el('input'), b = el('button', 'btn go', '保存密钥'), m = line(''); m.setAttribute('role', 'status');
+    i.type = 'password'; i.autocomplete = 'off'; i.maxLength = 300; i.placeholder = 'sk-ant-…'; i.setAttribute('aria-label', 'Claude API 密钥'); b.style.marginTop = '12px';
+    f.append(line('贴上你的 Claude API 密钥。它只存在这台设备上，不会进备份，也不会显示出来。孩子的问题会直接传给 Claude 回答，费用算在你的 API 账户。'), i, b, m); box.append(f);
+    f.onsubmit = async e => {
+      e.preventDefault(); if (b.disabled) return;
+      const key = i.value.replace(/\s+/g, '');
+      if (!/^sk-ant-[\w-]{20,}$/.test(key) || key.startsWith('sk-ant-admin')){ m.textContent = '这不像 Claude API 密钥。它应该以 sk-ant- 开头（不是 sk-ant-admin）。'; return; }
+      b.disabled = true; m.textContent = '正在检查……';
+      let r = null, d = {}; try{ r = await within(fetch(ASK_API + 'models/' + ASK_MODEL, {headers:askHead(key), cache:'no-store'}), 15000); d = await r.json(); }catch(x){ d = {}; }
+      if (d && d.id && askKey(key) === key){ i.value = ''; askOK = true; try{ navigator.storage.persist(); }catch(x){} if (body.isConnected) renderAdmin(); return; }
+      b.disabled = false;
+      m.textContent = d && d.id ? '这台设备存不了密钥，请关掉无痕模式再试。' : r && [401, 403].includes(r.status) ? (/CORS/i.test(d.error && d.error.message || '') ? '你的 API 账户不允许网页直接使用。' : '密钥不对，或已经停用。请检查有没有复制完整。') : r && r.status === 404 ? '这个密钥用不了宠物要用的模型。' : '连不上 Claude，请检查网络再试。';
+    };
+    return;
+  }
+  const u = askUse(), pick = el('label', 'toggle', '每天最多 <select></select>'), s = pick.querySelector('select'), off = el('button', 'btn ghost small', '移除密钥');
+  [10, 20, 30, 50].forEach(n => { const o = el('option', '', n + ' 个问题'); o.value = n; o.selected = n === askLimit(); s.append(o); }); s.onchange = () => askLimit(+s.value);
+  off.onclick = () => { if (!off.dataset.sure){ off.dataset.sure = 1; off.textContent = '再按一次就移除（问答记录会保留）'; return; } askKey(''); askOK = false; renderAdmin(); };
+  box.append(line(`密钥已保存在这台设备。今天问了 ${u.q} 个问题，这个月大约用了 US$${((u.i * 4 + u.o * 20) / 1e6).toFixed(2)}（估算，准确数字看 Claude Console）。`), pick, off, line('问答记录也只在这台设备上，不包括在备份里。'));
+}
 function askBuild(){
 const CSS=`:host{color-scheme:light;--display:'Pixelify Sans','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
 --body:'Andika','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;color:var(--ink);font:18px/1.55 var(--body)}
@@ -8604,7 +8710,7 @@ const $=i=>root.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(x,fn,c)=>{const b=el('button',c,x);b.type='button';b.onclick=fn;return b};
 const use=n=>inClaude()?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
-const caps={};for(const n of['sample','db','tts','dictation'])caps[n]=use(n);
+const web=askWeb()?askLocal():{},caps={};for(const n of['sample','db','tts','dictation'])caps[n]=web[n]?Promise.resolve(web[n]):use(n);
 
 const T={
 zh:{title:n=>'问问 '+n,lang:'English',again:'重新聊',send:'问！',stop:'停',mic:'说话',micOn:'听着呢',ph:'你想知道什么？',
@@ -8612,13 +8718,13 @@ zh:{title:n=>'问问 '+n,lang:'English',again:'重新聊',send:'问！',stop:'�
  tip:'可以按键盘上的麦克风，用说的。宠物有时会答错，请和爸爸妈妈一起看。不要告诉我名字、学校、地址或电话。',
  think:'让我想一想……',drawing:'我正在画动画，要等一会儿。可以先读答案……',checking:'画好了，我再检查一遍有没有画错……',nodraw:'这次画得不够好，所以没有放出来。',nodrawS:'动画没有画好',making:'动画准备中',watch:'看动画',noshow:'这个问题看文字就明白，不用动画。',solo:'为什么？动画小剧场',soloIdle:'选一个问题，动画会在这里播放。',close:'关闭',idle:'问一个“为什么”，动画会在这里播放。也可以先看下面做好的动画。',shelf:'做好的动画',redraw:'再画一次',read:'读给我听',hid:'（个人资料，已隐藏）',unsaved:'这条回答没有存进家长记录，请告诉爸爸妈妈。',
  ideas:['火车为什么不能马上停下来？','为什么会有白天和黑夜？','月亮为什么会变形状？','磁铁为什么能吸住东西？','鱼在水里怎么呼吸？','彩虹是怎么来的？','为什么 3 × 4 和 4 × 3 一样？','恐龙为什么不见了？','减法借位的时候，那个 10 去了哪里？','为什么上完厕所要用肥皂洗手？','猫头鹰为什么晚上不睡觉？','火箭是怎么飞上太空的？','为什么地球是圆的？','为什么新加坡那么热？','为什么我们看不见 DNA？','为什么血是红色的？'],
- err:{none:'要在 Claude 里打开这个 App 并且连上网，我才能回答。',nodb:'家长记录现在存不了，所以我先不回答。请检查网络，再试一次。',not_granted:'还没有允许我使用 Claude。请爸爸妈妈重新打开 App，再按“允许”。',rate_limited:'我今天说太多话了，要休息一下。晚一点再问我吧！',session_expired:'请爸爸妈妈重新登录 Claude。',refused:'这个问题我不能回答。去问问爸爸妈妈吧！',x:'哎呀，我没想出来。再试一次好吗？'}},
+ err:{setup:'我现在连不上 AI。请爸爸妈妈到家长区看看密钥和余额。',busy:'现在太多人在问，等一分钟再问我吧！',offline:'网络断了，连上网再问我吧！',none:'要在 Claude 里打开这个 App 并且连上网，我才能回答。',nodb:'家长记录现在存不了，所以我先不回答。请检查网络，再试一次。',not_granted:'还没有允许我使用 Claude。请爸爸妈妈重新打开 App，再按“允许”。',rate_limited:'我今天说太多话了，要休息一下。晚一点再问我吧！',session_expired:'请爸爸妈妈重新登录 Claude。',refused:'这个问题我不能回答。去问问爸爸妈妈吧！',x:'哎呀，我没想出来。再试一次好吗？'}},
 en:{title:n=>'Ask '+n,lang:'中文',again:'Start again',send:'Ask!',stop:'Stop',mic:'Speak',micOn:'Listening',ph:'What do you want to know?',
  hi:n=>`Hi, I'm ${n}!\nI'm an AI pet who lives in the computer. What are you curious about? Ask me a "why"!`,
  tip:'You can tap the microphone on the keyboard and say it. Pets make mistakes, so look at the answers with a grown-up. Do not tell me your name, school, address or phone number.',
  think:'Let me think...',drawing:'I’m drawing an animation. It takes a little while, so you can read the answer first...',checking:'Drawn! Now I’m checking it for mistakes...',nodraw:'This one was not good enough, so I did not show it.',nodrawS:'No animation',making:'Animation coming',watch:'Watch the animation',noshow:'Words are enough for this one. No animation needed.',solo:'Why? Pixel theatre',soloIdle:'Pick a question and the animation plays here.',close:'Close',idle:'Ask a “why” and the animation plays here. You can also watch one of these first.',shelf:'Ready to watch',redraw:'Draw it again',read:'Read it to me',hid:'(personal details, hidden)',unsaved:'This answer was not saved for your grown-ups. Please tell them.',
  ideas:['Why can’t a train stop right away?','Why do we have day and night?','Why does the moon change shape?','How does a magnet pull things?','How do fish breathe in water?','Where do rainbows come from?','Why is 3 × 4 the same as 4 × 3?','Why did the dinosaurs disappear?','Where does the 10 go when we borrow in subtraction?','Why do we wash our hands with soap?','Why are owls awake at night?','How do rockets fly to space?','Why is the Earth round?','Why is Singapore so hot?','Why can’t we see DNA?','Why is blood red?'],
- err:{none:'I can only answer when this page is open in Claude, with internet.',nodb:'I can’t save this for your grown-ups right now, so I won’t answer yet. Check the internet and try again.',not_granted:'I’m not allowed to use Claude yet. Ask a grown-up to reopen the page and allow it.',rate_limited:'I talked a lot today and need a rest. Ask me again later!',session_expired:'Please ask a grown-up to sign in to Claude again.',refused:'I can’t answer that one. Please ask Mum or Dad!',x:'Oops, I couldn’t work it out. Shall we try again?'}}};
+ err:{setup:'I can’t reach my AI. Please ask a grown-up to check the key and the balance.',busy:'Lots of people are asking right now. Try again in a minute!',offline:'The internet is off. Ask me again when it is back!',none:'I can only answer when this page is open in Claude, with internet.',nodb:'I can’t save this for your grown-ups right now, so I won’t answer yet. Check the internet and try again.',not_granted:'I’m not allowed to use Claude yet. Ask a grown-up to reopen the page and allow it.',rate_limited:'I talked a lot today and need a rest. Ask me again later!',session_expired:'Please ask a grown-up to sign in to Claude again.',refused:'I can’t answer that one. Please ask Mum or Dad!',x:'Oops, I couldn’t work it out. Shall we try again?'}}};
 
 /* ---- the pet's rules ---- */
 const rules=name=>`You are ${name}, a friendly AI pet in a learning game for one child in Primary 1 or 2 in Singapore (about 7 years old). Answer the child's newest message, following every rule.
@@ -9054,7 +9160,7 @@ async function ask(raw,want){
     if(!sample)throw{code:'none'};
     /* grown-ups must be able to see every question, so no record means no answer */
     if(!db)throw{code:'nodb'};
-    try{ref=db.doc('asks/'+id);await race(ref.set(rec),12000)}catch(e){ref=null;throw{code:'nodb'}}
+    try{ref=db.doc('asks/'+id);await race(ref.set(rec),12000)}catch(e){ref=null;throw{code:e&&e.code==='rate_limited'?e.code:'nodb'}}
     const talk=[...past,me].map(m=>({from:m.who==='me'?'child':'pet',text:m.text+(m.ask?' '+m.ask:'')}));
     const r=await sample.json(rules(pal().name)+'\n\nCONVERSATION, oldest first (the last item is the newest message):\n'+JSON.stringify(talk),{cache:false,signal:ctl.signal});
     if(ctl.signal.aborted)throw{code:'cancelled'};
@@ -9071,7 +9177,7 @@ async function ask(raw,want){
   }catch(e){
     const c=e&&e.code;
     if(c!=='cancelled')fail(c);
-    Object.assign(rec,{status:c==='cancelled'?'stopped':c==='refused'?'refused':'failed',q:me.text});
+    Object.assign(rec,{status:c==='cancelled'?'stopped':c==='refused'?'refused':'failed',q:me.text,...(e&&e.why?{why:e.why}:{})});
     if(c!=='refused'){turns.splice(turns.indexOf(me),1);if(!$('q').value)$('q').value=text}
   }
   busy=null;draw();
@@ -9122,7 +9228,7 @@ function items(){
     h.append(el('span',r.kind==='care'||r.status==='refused'?'flag':'',r.status==='done'?KN[r.kind]||'':SN[r.status]||''));
     if(r.private)h.append(' ',el('span','flag','说了个人资料'));
     d.append(h,el('p','q',r.q||'（没有记录到问题）'));
-    if(r.a)d.append(el('p','',r.a));
+    if(r.a)d.append(el('p','',r.a));if(r.why)d.append(el('p','meta','原因：'+r.why));
     if(r.show==='fail')d.append(el('p','meta','动画没有画出来'));else if(r.show&&r.show.includes('"steps"'))d.append(el('p','meta','旧版动画，已停用'));else if(r.show){const sb=btn('看动画',()=>{let o=null;try{o=checkShow(JSON.parse(r.show))}catch(e){}if(!o){sb.textContent='动画打不开';return}const c=film=(clear(),cinema(o,/[\u4e00-\u9fff]/.test(r.a)));sb.replaceWith(c.box);c.play()});sb.style.fontSize='15px';d.append(sb)}if(r.ask)d.append(el('p','','反问：'+r.ask));
     const w=el('div','row'),m=el('span','meta'),n=el('input');n.placeholder='写一句原因';n.maxLength=300;n.value=r.note||'';n.dataset.note=1;n.id='n-'+r.id;n.setAttribute('aria-label','原因');n.onchange=()=>patch(r,{note:n.value.trim()},m);
     if(r.a){const g=btn('答得好',()=>set('good')),b=btn('答得不好',()=>set('bad'));
