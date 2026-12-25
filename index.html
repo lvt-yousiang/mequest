@@ -1265,6 +1265,8 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
 .burst i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;animation:burst .6s steps(6) forwards}
 .burst i.st{width:auto;height:auto;left:-12px;top:-12px;background:none}
 .flycoin{position:absolute;margin:-16px 0 0 -16px;line-height:0}
+.askdone{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:89;display:flex;align-items:center;gap:14px;width:min(620px,calc(100vw - 32px));padding:12px 14px 14px 18px;background:#fff;box-shadow:var(--pf);font:700 18px/1.35 var(--body)}
+.askdone[hidden]{display:none}.askdone p{flex:1;min-width:0;margin:0}.askdone p span{display:block;font-weight:400;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.askdone .btn{flex:none;width:auto;min-width:48px;min-height:48px;margin:0}
 .fxbanner{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 28px 20px;background:#fff;box-shadow:var(--pf), var(--drop);font:700 calc(30px * var(--k))/1.05 var(--display);color:var(--ink);text-align:center;white-space:nowrap;animation:bannerin 1.5s steps(14) forwards}
 .fxbanner small{font:700 16px/1.2 var(--display);color:var(--muted);white-space:normal;max-width:70vw}
 .fxbanner.fire{background:#FF8A1F var(--noise) 0 0/24px 24px;color:#fff;text-shadow:3px 3px 0 var(--ink)}
@@ -6990,7 +6992,7 @@ function renderPractice(){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-25 A';
+const APPV = '2026-12-25 B';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8686,7 +8688,8 @@ header button{font-size:16px;padding:4px 12px 8px}
 .pips{flex:1;display:flex;justify-content:center;gap:8px}.pips i{width:10px;height:10px;background:#C9D0DC}.pips i.on{background:var(--ink)}
 .ear{display:inline-flex;align-items:center;gap:8px}
 .wait{display:grid;place-content:center;gap:14px;margin:4px;padding:20px;aspect-ratio:16/9;background:#171433;color:#fff;box-shadow:var(--pf);text-align:center;font-size:19px}
-.wait p,.line p{margin:0}
+.wait p,.line p{margin:0;white-space:pre-line;line-height:1.5}.wait button{justify-self:center;color:var(--ink)}
+#mine{margin:24px 0 0}#mine h2{margin:0 4px 10px;font:700 18px/1.3 var(--body)}#mine button{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:18px}#mine small{flex:none;font-size:15px;color:var(--muted)}#mine .new{background:var(--sun)}#mine .new small{color:var(--ink)}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 4px;font-size:16px;color:var(--muted)}
 .dots{display:flex;gap:8px;justify-content:center}.dots i{width:12px;height:12px;background:var(--sun);animation:hop 1s steps(2) infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 #txt .dots{justify-content:flex-start;margin:14px 4px}
@@ -8712,7 +8715,7 @@ textarea{resize:none;height:50px}
 @media(prefers-reduced-motion:reduce){.dots i{animation:none}}`;
 const host=document.createElement('div');host.className='cbov';host.style.cssText='padding-top:0;background:#E9F4FF';
 const root=host.attachShadow({mode:'open'});root.innerHTML=`<style>${CSS}</style><div id="wrap"><header><button type="button" id="back"></button><span id="who" aria-hidden="true"></span><h1 id="ttl"></h1><button type="button" id="lang"></button><button type="button" id="x">✕</button></header>
-<main id="page"><section id="home"><div id="hi"></div><div class="list" id="ideas"></div><button type="button" id="more"></button><div class="list" id="shelf"></div><p class="tip" id="tip"></p></section>
+<main id="page"><section id="home"><div id="hi"></div><div class="list" id="ideas"></div><div id="mine"></div><button type="button" id="more"></button><div class="list" id="shelf"></div><p class="tip" id="tip"></p></section>
 <section id="one"><h2 id="qq"></h2><div id="screen"></div><div id="txt" role="log" aria-live="polite"></div></section></main>
 <form id="f"><div class="row"><textarea id="q" maxlength="300"></textarea><button type="button" id="mic" hidden></button><button class="go" id="send"></button><button type="button" id="stop" hidden></button></div></form></div>`;
 let mode='show';
@@ -8726,13 +8729,13 @@ const T={
 zh:{title:n=>'问问 '+n,lang:'English',back:'返回',more:'看做好的动画',less:'收起动画',listen:'听',send:'问！',stop:'停',mic:'说话',micOn:'听着呢',ph:'你想知道什么？',
  hi:n=>`我是 AI 宠物 ${n}。\n你对什么好奇？`,
  tip:'不要告诉我名字、学校、地址或电话。我有时会答错，请和爸爸妈妈一起看。',
- think:'让我想一想……',drawing:'我正在画动画，要等一会儿。可以先读答案……',checking:'画好了，我再检查一遍有没有画错……',nodraw:'这次画得不够好，所以没有放出来。',solo:'为什么？动画小剧场',soloHi:'选一个问题，看看动画！',close:'关闭',redraw:'再画一次',hid:'（个人资料，已隐藏）',unsaved:'这条回答没有存进家长记录，请告诉爸爸妈妈。',
+ think:'让我想一想……',drawing:'动画生成中，请稍等。\n你可以先问别的问题，画好了我会告诉你！',other:'问别的问题',mine:'我的动画',doing:'生成中……',ready:'画好了，来看！',seen:'再看一次',bad:'没画好',done:'动画画好了！',watch:'看动画',later:'等一下再看',nodraw:'这次画得不够好，所以没有放出来。',solo:'为什么？动画小剧场',soloHi:'选一个问题，看看动画！',close:'关闭',redraw:'再画一次',hid:'（个人资料，已隐藏）',unsaved:'这条回答没有存进家长记录，请告诉爸爸妈妈。',
  ideas:['火车为什么不能马上停下来？','为什么会有白天和黑夜？','月亮为什么会变形状？','磁铁为什么能吸住东西？','鱼在水里怎么呼吸？','彩虹是怎么来的？','为什么 3 × 4 和 4 × 3 一样？','恐龙为什么不见了？','减法借位的时候，那个 10 去了哪里？','为什么上完厕所要用肥皂洗手？','猫头鹰为什么晚上不睡觉？','火箭是怎么飞上太空的？','为什么地球是圆的？','为什么新加坡那么热？','为什么我们看不见 DNA？','为什么血是红色的？'],
  err:{setup:'我现在连不上 AI。请爸爸妈妈到家长区看看密钥和余额。',busy:'现在太多人在问，等一分钟再问我吧！',offline:'网络断了，连上网再问我吧！',none:'要在 Claude 里打开这个 App 并且连上网，我才能回答。',nodb:'家长记录现在存不了，所以我先不回答。请检查网络，再试一次。',not_granted:'还没有允许我使用 Claude。请爸爸妈妈重新打开 App，再按“允许”。',rate_limited:'我今天说太多话了，要休息一下。晚一点再问我吧！',session_expired:'请爸爸妈妈重新登录 Claude。',refused:'这个问题我不能回答。去问问爸爸妈妈吧！',x:'哎呀，我没想出来。再试一次好吗？'}},
 en:{title:n=>'Ask '+n,lang:'中文',back:'Back',more:'Watch ready-made animations',less:'Hide animations',listen:'Listen',send:'Ask!',stop:'Stop',mic:'Speak',micOn:'Listening',ph:'What do you want to know?',
  hi:n=>`I'm ${n}, an AI pet.\nWhat are you curious about?`,
  tip:'Do not tell me your name, school, address or phone number. I make mistakes, so look at the answers with a grown-up.',
- think:'Let me think...',drawing:'I’m drawing an animation. It takes a little while, so you can read the answer first...',checking:'Drawn! Now I’m checking it for mistakes...',nodraw:'This one was not good enough, so I did not show it.',solo:'Why? Pixel theatre',soloHi:'Pick a question and watch!',close:'Close',redraw:'Draw it again',hid:'(personal details, hidden)',unsaved:'This answer was not saved for your grown-ups. Please tell them.',
+ think:'Let me think...',drawing:'Making your animation. Please wait a little.\nYou can ask something else. I will tell you when it is ready!',other:'Ask something else',mine:'My animations',doing:'Making it...',ready:'Ready to watch!',seen:'Watch again',bad:'Did not work',done:'Your animation is ready!',watch:'Watch',later:'Watch later',nodraw:'This one was not good enough, so I did not show it.',solo:'Why? Pixel theatre',soloHi:'Pick a question and watch!',close:'Close',redraw:'Draw it again',hid:'(personal details, hidden)',unsaved:'This answer was not saved for your grown-ups. Please tell them.',
  ideas:['Why can’t a train stop right away?','Why do we have day and night?','Why does the moon change shape?','How does a magnet pull things?','How do fish breathe in water?','Where do rainbows come from?','Why is 3 × 4 the same as 4 × 3?','Why did the dinosaurs disappear?','Where does the 10 go when we borrow in subtraction?','Why do we wash our hands with soap?','Why are owls awake at night?','How do rockets fly to space?','Why is the Earth round?','Why is Singapore so hot?','Why can’t we see DNA?','Why is blood red?'],
  err:{setup:'I can’t reach my AI. Please ask a grown-up to check the key and the balance.',busy:'Lots of people are asking right now. Try again in a minute!',offline:'The internet is off. Ask me again when it is back!',none:'I can only answer when this page is open in Claude, with internet.',nodb:'I can’t save this for your grown-ups right now, so I won’t answer yet. Check the internet and try again.',not_granted:'I’m not allowed to use Claude yet. Ask a grown-up to reopen the page and allow it.',rate_limited:'I talked a lot today and need a rest. Ask me again later!',session_expired:'Please ask a grown-up to sign in to Claude again.',refused:'I can’t answer that one. Please ask Mum or Dad!',x:'Oops, I couldn’t work it out. Shall we try again?'}}};
 
@@ -9011,20 +9014,19 @@ async function rehearse(o){
   return{bad,sheet:bad.some(b=>b.startsWith('the code'))?null:await new Promise(r=>sheet.toBlob(r,'image/png'))};
 }
 /* draft, look at the pictures, correct; a scene that still fails the last look is not shown */
-async function makeShow(m,signal,tell){
-  const sample=await caps.sample,see=!!(await sample.limits().catch(()=>({}))).images,opt={cache:false,signal};
+async function makeShow(m){
+  const sample=await caps.sample,see=!!(await sample.limits().catch(()=>({}))).images,opt={cache:false};
   const ask=async(p,more)=>{const r=await sample(p,{...opt,...more});return r.truncated?'':r.text};
-  tell('drawing');let o=parseShow(await ask(director(m.q,m.text,m.hint),{modelTier:'complex'})),r=o?await rehearse(o):{bad:['the reply did not follow the format'],sheet:null};
+  let o=parseShow(await ask(director(m.q,m.text,m.hint),{modelTier:'complex'})),r=o?await rehearse(o):{bad:['the reply did not follow the format'],sheet:null};
   for(let i=0;i<2;i++){
-    if(signal.aborted)throw{code:'cancelled'};
     if(!see&&!r.bad.length)return o;
-    tell('checking');const look=see&&r.sheet,ans=await ask(critic(m,o,r.bad,look),{modelTier:'complex',...(look?{images:r.sheet}:{})});
+    const look=see&&r.sheet,ans=await ask(critic(m,o,r.bad,look),{modelTier:'complex',...(look?{images:r.sheet}:{})});
     if(/^\s*GOOD\b/.test(ans)&&!r.bad.length)return o;
     const fix=parseShow(ans);if(!fix){if(i||!o)return null;continue}
     o=fix;r=await rehearse(o);
   }
   if(r.bad.length)return null;if(!see)return o;
-  tell('checking');return /^\s*GOOD\b/.test(await ask(judge(m,o),{images:r.sheet}))?o:null;
+  return /^\s*GOOD\b/.test(await ask(judge(m,o),{images:r.sheet}))?o:null;
 }
 
 /* ---- the prompts for a new scene ---- */
@@ -9092,7 +9094,7 @@ const scrub=s=>s.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'[…]').replace(/(^|[^\d
 
 let lang=askLang();
 const IDS=['train','daynight','moon','magnet','fish','rainbow','times','dino','borrow','soap','owl','rocket','round','hot','dna','blood'];
-let hearing=false,turns=[],drawing=new Set(),busy=null,ideaAt=Math.floor(Math.random()*16),shown=false;
+let hearing=false,turns=[],busy=null,ideaAt=Math.floor(Math.random()*16),shown=false;
 /* one thing at a time: 'home' (what to ask), 'one' (a question and its answer) or 'scene' (a ready-made animation) */
 let view='home',scene='',shelf=false,oops=null;
 const t=()=>T[lang],pal=askPal;
@@ -9111,7 +9113,7 @@ function draw(){
     $('ideas').hidden=!asking;$('ideas').replaceChildren(...[0,1,2].map(i=>{const k=(ideaAt+i)%IDS.length;return btn(L.ideas[k],()=>ask(L.ideas[k],IDS[k]))}));
     $('more').hidden=!asking;$('more').textContent=shelf?L.less:L.more;$('more').setAttribute('aria-expanded',shelf);
     $('shelf').hidden=asking&&!shelf;$('shelf').replaceChildren(...IDS.map((id,i)=>btn(L.ideas[i],()=>{view='scene';scene=id;cur=null;draw();put(checkShow({scene:id}),lang==='zh');top()})));
-    $('tip').hidden=!asking;$('tip').textContent=L.tip;return;
+    mine();$('tip').hidden=!asking;$('tip').textContent=L.tip;return;
   }
   const x=$('txt');x.replaceChildren();
   if(view==='scene'){$('qq').textContent=L.ideas[IDS.indexOf(scene)];return}
@@ -9126,21 +9128,58 @@ const top=()=>{$('page').scrollTop=0};
 /* the screen holds an animation, or a line about the one being made, or nothing */
 function clear(){if(film){film.end();film=null}$('screen').replaceChildren();$('screen').hidden=true;$('one').classList.remove('two')}
 function fill(e,wide){$('screen').replaceChildren(e);$('screen').hidden=false;$('one').classList.toggle('two',wide&&view==='one')}
-function put(o,zh){clear();quiet();film=cinema(o,zh);fill(film.box,true);film.play()}
-function stage(m){
+function put(o,zh,wait){clear();if(!wait)quiet();film=cinema(o,zh);fill(film.box,true);if(!wait)film.play()}
+function stage(m,wait){
   cur=m;clear();if(!m)return;const L=T[m.lang]||t();
-  if(m.show&&typeof m.show==='object')return put(m.show,m.lang==='zh');
-  if(m.show==='drawing'||m.show==='checking'){const d=el('div','wait');d.append(el('p','',L[m.show]),dots());return fill(d,true)}
+  if(m.show&&typeof m.show==='object'){seen(m);return put(m.show,m.lang==='zh',wait)}
+  if(m.show==='drawing'){const d=el('div','wait');d.append(el('p','',L.drawing),dots(),btn(L.other,()=>{goHome();if(!busy)$('q').focus()}));return fill(d,true)}
   if(m.show==='fail'){const d=el('div','line');d.append(el('p','',L.nodraw),btn(L.redraw,()=>paintFor(m)));fill(d,false)}
 }
-/* back to the first page; a drawing being made goes on, and is there when the same thing is asked again */
+/* back to the first page; a drawing being made goes on */
 function goHome(){if(busy)return;clear();quiet();turns=[];cur=null;oops=null;view='home';ideaAt+=3;draw();top()}
+
+/* ---- drawings are made in the background, also while this screen is closed ---- */
+let jobs=[],fresh=[],running=0,note=null,timer=0;/* jobs: answers with a drawing, newest first; fresh: ready and not watched yet */
+const queue=[],AGAIN=['offline','busy','unavailable','timeout'];
+function mine(){
+  const L=t(),x=$('mine');x.hidden=mode!=='ask'||!jobs.length;if(x.hidden)return;
+  const d=el('div','list');for(const m of jobs.slice(0,6)){const on=m.show==='drawing',bad=m.show==='fail',b=btn(m.q,()=>watchOne(m),fresh.includes(m)?'new':'');b.append(el('small','',on?L.doing:bad?L.bad:fresh.includes(m)?L.ready:L.seen));d.append(b)}
+  x.replaceChildren(el('h2','',L.mine),d);
+}
+function watchOne(m){
+  if(busy)return;if(!turns.includes(m))turns=[{who:'me',text:m.q},m];
+  cur=m;oops=null;view='one';if(!shown)open();else{quiet();draw();stage(m)}top();
+}
+/* put away: it stays marked in the list on the first page */
+function later(m){m.put=true;tellReady()}
+function seen(m){fresh=fresh.filter(x=>x!==m);tellReady()}
+/* never over an exercise, a pop-up or a book: the message waits until that is closed */
+const HOLD='.lesson:not([hidden]),.sheet:not([hidden]),.modal:not([hidden]),.storyov,.paperov,.palov,.playov,.skov';
+const held=()=>!!busy||!!document.querySelector(HOLD)||[...document.querySelectorAll('.cbov')].some(x=>x!==host);
+function tellReady(){
+  document.documentElement.toggleAttribute('data-drawing',!!(running||queue.length||fresh.length));
+  const m=fresh.find(x=>!x.put);if(note&&note.m!==m){note.box.remove();note=null}
+  if(!m){clearInterval(timer);timer=0;return}
+  if(!note){const L=t(),box=el('div','askdone'),p=el('p','',L.done),go=el('button','btn go',L.watch),x=el('button','btn','✕');box.setAttribute('role','status');p.append(el('span','',m.q));
+    go.type=x.type='button';x.setAttribute('aria-label',L.later);go.onclick=()=>watchOne(m);x.onclick=()=>{later(m)};box.append(p,go,x);note={m,box}}
+  note.box.hidden=held();if(!note.box.isConnected)document.body.append(note.box);
+  if(!timer)timer=setInterval(tellReady,600);
+}
 const saves=new WeakMap();/* answer -> its saved record */
-async function paintFor(m){
-  const ctl=new AbortController(),tell=x=>{if(ctl.signal.aborted)return;m.show=x;if(cur===m&&!busy&&!oops)stage(m)};drawing.add(ctl);
-  let r=null;try{r=await known(m);if(!r)r=await makeShow(m,ctl.signal,tell)}catch(e){}
-  drawing.delete(ctl);if(ctl.signal.aborted)return;
-  tell(r||'fail');
+function paintFor(m){
+  m.show='drawing';jobs=[m,...jobs.filter(x=>x!==m)];queue.push(m);if(cur===m&&shown&&!busy)stage(m);nextJob();
+}
+const calmDown=ms=>new Promise(r=>setTimeout(r,ms)),front=()=>new Promise(r=>{if(!document.hidden)return r();const f=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)});
+/* two at a time; an iPad that sleeps or loses the network cuts the work off, so it starts again when the app is back */
+async function nextJob(){
+  if(running>=2||!queue.length)return tellReady();
+  const m=queue.shift();running++;tellReady();let r=null;
+  for(let i=0;i<3;i++)try{r=await known(m);if(!r)r=await makeShow(m);break}catch(e){const c=e&&e.code;if(i===2||!AGAIN.includes(c))break;await front();await calmDown(c==='offline'?4000:15000)}
+  running--;m.show=r||'fail';
+  const here=shown&&cur===m&&view==='one'&&!busy&&!oops;
+  if(r&&!here){m.put=false;fresh.push(m)}
+  if(here)stage(m,talking);else if(shown&&view==='home')mine();
+  nextJob();
   const v=saves.get(m);if(v&&await v.ok)try{await race(v.ref.update({show:r?JSON.stringify(r):'fail'}),12000)}catch(e){}
 }
 /* the same question again: use the scene that was made for it, unless a grown-up marked it bad */
@@ -9153,7 +9192,9 @@ async function known(m){
 let ended=null;
 function quiet(){if(ended){ended();ended=null}caps.tts.then(v=>v&&v.stop&&v.stop()).catch(()=>{});try{speechSynthesis.cancel()}catch(e){}}
 /* resolves when the words are over, or could not be spoken after a pause long enough to read them */
-async function say(s){
+let talking=0;/* an animation that is ready does not cut off the reading */
+async function say(s){talking++;try{await speak(s)}finally{talking--}}
+async function speak(s){
   const v=await caps.tts,pause=()=>new Promise(r=>setTimeout(r,2000+s.length*120));
   if(v)try{await v.speak(s,{rate:.9});return}catch(e){if(!e||e.code!=='not_granted')return pause()}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=/[\u4e00-\u9fff]/.test(s)?'zh-CN':'en-GB';u.rate=.85;
@@ -9255,8 +9296,7 @@ function items(){
 /* ---- opening and closing ---- */
 $('x').onclick=close;
 function close(){
-  if(busy)busy.abort();for(const c of drawing)c.abort();drawing.clear();
-  for(const m of turns)if(m.show==='drawing'||m.show==='checking')m.show='fail';
+  if(busy)busy.abort();
   stopMic();clear();quiet();shown=false;if(!cur)view='home';host.remove();document.body.style.overflow='';
 }
 async function open(){
@@ -9283,7 +9323,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(win
      small "tap to update" button and reload the next time the app comes back to the front. */
   const sw = navigator.serviceWorker;
   let hadCtl = !!sw.controller, pending = false, going = false;
-  const busy = () => { const l = document.getElementById('lesson'), s = document.getElementById('sheet'); return !!((l && !l.hidden) || (s && !s.hidden) || document.querySelector('.cbov')); };
+  const busy = () => { const l = document.getElementById('lesson'), s = document.getElementById('sheet'); return !!((l && !l.hidden) || (s && !s.hidden) || document.querySelector('.cbov') || document.documentElement.hasAttribute('data-drawing')); };
   const go = () => { if (going) return; going = true; location.reload(); };
   const pill = () => {
     if (document.getElementById('updPill')) return;
