@@ -1,4 +1,4 @@
-const CACHE = 'kibi-b159ea4896';
+const CACHE = 'kibi-bbe3ff218a';
 const EXTRAS = ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'favicon-32.png'];
 // Fresh copies on install (skip the browser's HTTP cache, or an old index.html can sneak back in). The app page is over
 // 1 MB even when compressed, and an update is lost if the app is closed before the install ends: so download the page once

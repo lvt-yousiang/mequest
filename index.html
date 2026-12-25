@@ -6990,7 +6990,7 @@ function renderPractice(){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-24 D';
+const APPV = '2026-12-25 A';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8652,40 +8652,52 @@ button:disabled{opacity:.5;cursor:default}
 button[aria-pressed=true]{background:var(--sun)}
 :focus-visible{outline:4px solid #2F6FDE;outline-offset:5px}
 svg{display:block;shape-rendering:crispEdges}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 16px 16px;background:#5DAA3C var(--noise) 0 0/24px 24px;box-shadow:0 4px 0 0 var(--ink),inset 0 -8px 0 #8A5A34;z-index:2}
-h1{flex:1 1 160px;margin:0;color:#fff;font:700 26px/1.1 var(--display);text-shadow:3px 3px 0 var(--ink)}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)}
-#stage{overflow-y:auto;padding:16px 18px 22px;background:var(--clouds) 0 0/640px 360px}
-.cine{width:100%}.scr{position:relative;margin:4px;box-shadow:var(--pf);overflow:hidden;background:#171433}
+header{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 16px 14px;background:#5DAA3C var(--noise) 0 0/24px 24px;box-shadow:0 4px 0 0 var(--ink),inset 0 -8px 0 #8A5A34;z-index:2}
+h1{flex:1;margin:0;color:#fff;font:700 24px/1.1 var(--display);text-shadow:3px 3px 0 var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 0}
+header button{font-size:16px;padding:4px 12px 8px}
+#who svg{width:38px;height:auto}
+#wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+#page{flex:1;min-height:0;overflow-y:auto;padding:20px 20px 24px}
+#home{max-width:760px;margin:0 auto}
+#hi{display:flex;align-items:center;gap:18px;margin:8px 4px 22px}
+#hi svg{width:92px;height:auto;flex:none}
+#hi p{margin:0;font:700 24px/1.4 var(--body);white-space:pre-wrap}
+.list{display:grid;gap:14px}
+.list button{text-align:left;font:700 20px/1.35 var(--body);padding:12px 18px 18px;margin:0 4px}
+#more{margin:24px 4px 14px}
+#shelf button{font-size:17px;padding:10px 14px 15px}
+.tip{margin:24px 4px 0;font-size:15px;line-height:1.5;color:var(--muted)}
+#one{display:grid;gap:16px;max-width:1000px;margin:0 auto}
+#qq{margin:0 4px;font:700 25px/1.35 var(--body);overflow-wrap:anywhere}
+#screen{width:min(100%,max(300px,calc((100vh - 520px)*16/9)));margin:0 auto}
+#txt{padding:0 4px;font-size:21px;line-height:1.6}
+#txt p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#txt .ask{margin-top:14px;padding:10px 14px;background:#FFEFC2;box-shadow:var(--pf);font-weight:700;margin-inline:4px}
+#txt .oops{padding:12px 16px;background:#FFE1DA;box-shadow:var(--pf);margin:4px}
+#txt .ear{margin-top:16px}
+.cine{margin:4px;background:#fff;box-shadow:var(--pf)}
+.scr{position:relative;overflow:hidden;background:#171433;border-bottom:4px solid var(--ink)}
 .scr canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated}
 .tag{position:absolute;background:#fff;padding:1px 7px;font:700 clamp(13px,1.6vw,18px)/1.3 var(--display);white-space:nowrap;box-shadow:0 0 0 2px var(--ink)}
-.cap{margin:16px 4px 8px;padding:10px 14px;min-height:4.2em;background:#fff;box-shadow:var(--pf);font-weight:700;font-size:20px;line-height:1.45}
-.ctl,#shelf{display:flex;flex-wrap:wrap;gap:8px}
-#now{display:flex;align-items:center;gap:10px;margin:18px 4px 6px;font:700 19px/1.2 var(--display)}
-#shelf button{font:700 15px/1.25 var(--body);padding:4px 10px 9px}
-.msg{display:grid;place-content:center;gap:10px;margin:4px;padding:20px;aspect-ratio:16/9;background:#171433;color:#fff;box-shadow:var(--pf);text-align:center;font-size:19px}
-.msg p{margin:0;max-width:30em}.msg button{color:var(--ink);justify-self:center}
+.cap{margin:0;padding:10px 16px 2px;min-height:3.4em;font-weight:700;font-size:20px;line-height:1.45}
+.ctl{display:flex;align-items:center;gap:8px;padding:4px 10px 10px}
+.ctl button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:48px;padding:6px 10px 10px;font-size:17px}
+.ctl svg,.ear svg{width:20px;height:20px;flex:none}
+.pips{flex:1;display:flex;justify-content:center;gap:8px}.pips i{width:10px;height:10px;background:#C9D0DC}.pips i.on{background:var(--ink)}
+.ear{display:inline-flex;align-items:center;gap:8px}
+.wait{display:grid;place-content:center;gap:14px;margin:4px;padding:20px;aspect-ratio:16/9;background:#171433;color:#fff;box-shadow:var(--pf);text-align:center;font-size:19px}
+.wait p,.line p{margin:0}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 4px;font-size:16px;color:var(--muted)}
 .dots{display:flex;gap:8px;justify-content:center}.dots i{width:12px;height:12px;background:var(--sun);animation:hop 1s steps(2) infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+#txt .dots{justify-content:flex-start;margin:14px 4px}
 @keyframes hop{50%{transform:translateY(-8px)}}
-#who svg{width:44px;height:auto}
-#x{min-width:52px;padding:6px 10px}
-#wrap{flex:1;min-height:0;display:flex;flex-direction:column}
-.solo main{grid-template-columns:minmax(0,1fr)}.solo #stage{display:block}.solo #stage>*{max-width:min(940px,118vh);margin-inline:auto}
-#talk{display:flex;flex-direction:column;min-height:0;background:#D9F1FF;box-shadow:-4px 0 0 0 var(--ink)}
-#log{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:20px}
-.b{max-width:min(96%,620px);padding:12px 16px;background:#fff;box-shadow:var(--pf);white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
-.b.me{align-self:flex-end;background:#FFEFC2}
-.b.sys{background:#FFE1DA}
-.b p{margin:0}.b .ask{margin-top:10px;padding-top:10px;border-top:4px dotted #B9C6D8;font-weight:700}
-.b button{margin:12px 12px 4px 4px;font-size:15px}
-#ideas{display:flex;flex-wrap:wrap;gap:12px}
-#ideas button{text-align:left;font:700 17px/1.35 var(--body);padding:8px 14px 12px}
-form#f{padding:14px 18px max(12px,env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 0 0 var(--ink)}
+form#f{padding:10px 16px max(12px,env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 0 0 var(--ink);z-index:2}
 .row{display:flex;gap:10px;align-items:stretch}
+#f .row{max-width:1000px;margin:0 auto}
 textarea,input{width:100%;padding:10px 12px;background:#F4F8FC;box-shadow:var(--pf);margin:4px;font-size:18px}
-textarea{resize:none;height:58px}
-.go{background:var(--sun);min-width:84px;font-size:20px}
-.tip{margin:8px 4px 0;font-size:14px;line-height:1.4;color:var(--muted)}
+textarea{resize:none;height:50px}
+.go{background:var(--sun)}
+#send{min-width:84px;font-size:20px}
 #grown h2{font:700 28px/1.15 var(--display);margin:0 0 6px}
 #grown ul{margin:8px 0 18px;padding-left:22px;font-size:16px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -8694,17 +8706,15 @@ textarea{resize:none;height:58px}
 .it .meta{font-size:14px;color:var(--muted)}
 .it .q{font-weight:700}.it .flag{background:#FFD9A8;color:var(--ink);padding:1px 8px}
 .it .row{flex-wrap:wrap;align-items:center;margin-top:8px}.it .row button{font-size:15px}.it .row input{flex:1 1 200px;width:auto;font-size:16px;min-height:44px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}#stage{padding:12px 14px}.cine,.msg,#now,#shelf{max-width:640px;margin-inline:auto}.solo #stage>*,.solo .cine,.solo .msg{max-width:min(940px,118vh)}.msg{width:calc(100% - 8px)}.cap{font-size:18px;min-height:3.6em}#talk{box-shadow:0 -4px 0 0 var(--ink)}#log{padding:16px}textarea{height:50px}.tip{font-size:13px}}
-@media(max-width:560px){h1{font-size:20px;flex-basis:100%}header{gap:4px;padding:6px 10px 14px}header button{font-size:15px;padding:4px 9px 8px}.cap{font-size:16px;margin-block:12px 4px;padding:6px 10px}.ctl button{font-size:15px;padding:4px 9px 8px}form#f{padding:8px 10px}form#f .tip{display:none}main{grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}}
-@media(max-width:900px){.solo main{grid-template-rows:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
-
-@media(max-width:560px){#who{display:none}h1{flex:1 1 0}}`;
-const host=document.createElement('div');host.className='cbov';
-const root=host.attachShadow({mode:'open'});root.innerHTML=`<style>${CSS}</style><div id="wrap"><header><span id="who" aria-hidden="true"></span><h1 id="ttl"></h1><button type="button" id="lang"></button><button type="button" id="again"></button><button type="button" id="x">✕</button></header>
-<main><section id="stage"><div id="screen"></div><p id="now"></p><div id="shelf"></div></section>
-<section id="talk"><div id="log" role="log" aria-live="polite"></div>
-<form id="f"><div class="row"><textarea id="q" maxlength="300"></textarea><button type="button" id="mic" hidden></button><button class="go" id="send"></button><button type="button" id="stop" hidden></button></div><p class="tip" id="tip"></p></form></section></main></div>`;
+@media(min-width:700px){#shelf{grid-template-columns:1fr 1fr}}
+@media(min-width:900px) and (orientation:landscape){#one{max-width:1240px}#one.two{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);column-gap:26px;align-items:start}#one.two #qq{grid-column:1/-1}#screen{width:min(100%,max(300px,calc((100vh - 370px)*16/9)))}}
+@media(max-width:560px){h1{font-size:20px}#who{display:none}header{gap:6px;padding-inline:10px}#page{padding:14px 12px 18px}#hi svg{width:64px}#hi p{font-size:20px}.list button{font-size:18px}#qq{font-size:21px}#txt{font-size:18px}.cap{font-size:17px;padding-inline:12px}.ctl{gap:4px;padding-inline:6px}.ctl button{padding-inline:6px}form#f{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}}`;
+const host=document.createElement('div');host.className='cbov';host.style.cssText='padding-top:0;background:#E9F4FF';
+const root=host.attachShadow({mode:'open'});root.innerHTML=`<style>${CSS}</style><div id="wrap"><header><button type="button" id="back"></button><span id="who" aria-hidden="true"></span><h1 id="ttl"></h1><button type="button" id="lang"></button><button type="button" id="x">✕</button></header>
+<main id="page"><section id="home"><div id="hi"></div><div class="list" id="ideas"></div><button type="button" id="more"></button><div class="list" id="shelf"></div><p class="tip" id="tip"></p></section>
+<section id="one"><h2 id="qq"></h2><div id="screen"></div><div id="txt" role="log" aria-live="polite"></div></section></main>
+<form id="f"><div class="row"><textarea id="q" maxlength="300"></textarea><button type="button" id="mic" hidden></button><button class="go" id="send"></button><button type="button" id="stop" hidden></button></div></form></div>`;
 let mode='show';
 const $=i=>root.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -8713,16 +8723,16 @@ const use=n=>inClaude()?Promise.resolve(window.claude.use(n)).catch(()=>null):Pr
 const web=askWeb()?askLocal():{},caps={};for(const n of['sample','db','tts','dictation'])caps[n]=web[n]?Promise.resolve(web[n]):use(n);
 
 const T={
-zh:{title:n=>'问问 '+n,lang:'English',again:'重新聊',send:'问！',stop:'停',mic:'说话',micOn:'听着呢',ph:'你想知道什么？',
- hi:n=>`你好，我是 ${n}！\n我是电脑里的 AI 宠物。你对什么好奇？问我一个“为什么”吧！`,
- tip:'可以按键盘上的麦克风，用说的。宠物有时会答错，请和爸爸妈妈一起看。不要告诉我名字、学校、地址或电话。',
- think:'让我想一想……',drawing:'我正在画动画，要等一会儿。可以先读答案……',checking:'画好了，我再检查一遍有没有画错……',nodraw:'这次画得不够好，所以没有放出来。',nodrawS:'动画没有画好',making:'动画准备中',watch:'看动画',noshow:'这个问题看文字就明白，不用动画。',solo:'为什么？动画小剧场',soloIdle:'选一个问题，动画会在这里播放。',close:'关闭',idle:'问一个“为什么”，动画会在这里播放。也可以先看下面做好的动画。',shelf:'做好的动画',redraw:'再画一次',read:'读给我听',hid:'（个人资料，已隐藏）',unsaved:'这条回答没有存进家长记录，请告诉爸爸妈妈。',
+zh:{title:n=>'问问 '+n,lang:'English',back:'返回',more:'看做好的动画',less:'收起动画',listen:'听',send:'问！',stop:'停',mic:'说话',micOn:'听着呢',ph:'你想知道什么？',
+ hi:n=>`我是 AI 宠物 ${n}。\n你对什么好奇？`,
+ tip:'不要告诉我名字、学校、地址或电话。我有时会答错，请和爸爸妈妈一起看。',
+ think:'让我想一想……',drawing:'我正在画动画，要等一会儿。可以先读答案……',checking:'画好了，我再检查一遍有没有画错……',nodraw:'这次画得不够好，所以没有放出来。',solo:'为什么？动画小剧场',soloHi:'选一个问题，看看动画！',close:'关闭',redraw:'再画一次',hid:'（个人资料，已隐藏）',unsaved:'这条回答没有存进家长记录，请告诉爸爸妈妈。',
  ideas:['火车为什么不能马上停下来？','为什么会有白天和黑夜？','月亮为什么会变形状？','磁铁为什么能吸住东西？','鱼在水里怎么呼吸？','彩虹是怎么来的？','为什么 3 × 4 和 4 × 3 一样？','恐龙为什么不见了？','减法借位的时候，那个 10 去了哪里？','为什么上完厕所要用肥皂洗手？','猫头鹰为什么晚上不睡觉？','火箭是怎么飞上太空的？','为什么地球是圆的？','为什么新加坡那么热？','为什么我们看不见 DNA？','为什么血是红色的？'],
  err:{setup:'我现在连不上 AI。请爸爸妈妈到家长区看看密钥和余额。',busy:'现在太多人在问，等一分钟再问我吧！',offline:'网络断了，连上网再问我吧！',none:'要在 Claude 里打开这个 App 并且连上网，我才能回答。',nodb:'家长记录现在存不了，所以我先不回答。请检查网络，再试一次。',not_granted:'还没有允许我使用 Claude。请爸爸妈妈重新打开 App，再按“允许”。',rate_limited:'我今天说太多话了，要休息一下。晚一点再问我吧！',session_expired:'请爸爸妈妈重新登录 Claude。',refused:'这个问题我不能回答。去问问爸爸妈妈吧！',x:'哎呀，我没想出来。再试一次好吗？'}},
-en:{title:n=>'Ask '+n,lang:'中文',again:'Start again',send:'Ask!',stop:'Stop',mic:'Speak',micOn:'Listening',ph:'What do you want to know?',
- hi:n=>`Hi, I'm ${n}!\nI'm an AI pet who lives in the computer. What are you curious about? Ask me a "why"!`,
- tip:'You can tap the microphone on the keyboard and say it. Pets make mistakes, so look at the answers with a grown-up. Do not tell me your name, school, address or phone number.',
- think:'Let me think...',drawing:'I’m drawing an animation. It takes a little while, so you can read the answer first...',checking:'Drawn! Now I’m checking it for mistakes...',nodraw:'This one was not good enough, so I did not show it.',nodrawS:'No animation',making:'Animation coming',watch:'Watch the animation',noshow:'Words are enough for this one. No animation needed.',solo:'Why? Pixel theatre',soloIdle:'Pick a question and the animation plays here.',close:'Close',idle:'Ask a “why” and the animation plays here. You can also watch one of these first.',shelf:'Ready to watch',redraw:'Draw it again',read:'Read it to me',hid:'(personal details, hidden)',unsaved:'This answer was not saved for your grown-ups. Please tell them.',
+en:{title:n=>'Ask '+n,lang:'中文',back:'Back',more:'Watch ready-made animations',less:'Hide animations',listen:'Listen',send:'Ask!',stop:'Stop',mic:'Speak',micOn:'Listening',ph:'What do you want to know?',
+ hi:n=>`I'm ${n}, an AI pet.\nWhat are you curious about?`,
+ tip:'Do not tell me your name, school, address or phone number. I make mistakes, so look at the answers with a grown-up.',
+ think:'Let me think...',drawing:'I’m drawing an animation. It takes a little while, so you can read the answer first...',checking:'Drawn! Now I’m checking it for mistakes...',nodraw:'This one was not good enough, so I did not show it.',solo:'Why? Pixel theatre',soloHi:'Pick a question and watch!',close:'Close',redraw:'Draw it again',hid:'(personal details, hidden)',unsaved:'This answer was not saved for your grown-ups. Please tell them.',
  ideas:['Why can’t a train stop right away?','Why do we have day and night?','Why does the moon change shape?','How does a magnet pull things?','How do fish breathe in water?','Where do rainbows come from?','Why is 3 × 4 the same as 4 × 3?','Why did the dinosaurs disappear?','Where does the 10 go when we borrow in subtraction?','Why do we wash our hands with soap?','Why are owls awake at night?','How do rockets fly to space?','Why is the Earth round?','Why is Singapore so hot?','Why can’t we see DNA?','Why is blood red?'],
  err:{setup:'I can’t reach my AI. Please ask a grown-up to check the key and the balance.',busy:'Lots of people are asking right now. Try again in a minute!',offline:'The internet is off. Ask me again when it is back!',none:'I can only answer when this page is open in Claude, with internet.',nodb:'I can’t save this for your grown-ups right now, so I won’t answer yet. Check the internet and try again.',not_granted:'I’m not allowed to use Claude yet. Ask a grown-up to reopen the page and allow it.',rate_limited:'I talked a lot today and need a rest. Ask me again later!',session_expired:'Please ask a grown-up to sign in to Claude again.',refused:'I can’t answer that one. Please ask Mum or Dad!',x:'Oops, I couldn’t work it out. Shall we try again?'}}};
 
@@ -8920,7 +8930,7 @@ round:{s:[['很久很久以前，太空里的石头撞在一起，越聚越大�
   else{globe(q,X,Y,38,-t*.3);const f=ease(u,.25,.7);for(let i=0;i<8;i++){const n=i/8*TAU;q.line('Y',X,Y,X+Math.cos(n)*38*f,Y+Math.sin(n)*38*f,1)}q.disc('r',X,Y,3);if(f>.9)q.label(84,14,L('一样远','Same distance'))}}},
 hot:{s:[['新加坡在地球的“腰”附近。这条线叫赤道。','Singapore is near the Earth’s “waist”. This line is called the equator.'],['这里的阳光直直照下来，集中在一小块地方，所以很热。','Here the sunlight comes straight down onto a small patch, so it is very hot.'],['离赤道远的地方，阳光斜斜照，摊开了，就没有那么热。','Far from the equator, sunlight comes in at a slant and spreads out, so it is cooler.'],['新加坡四周还有海，空气里水气很多，汗不容易干，就又热又闷。','Singapore also has sea all round. The air is damp and sweat dries slowly, so it feels hot and sticky.']],
  d(q,s,u,t,a,L){if(s===0){q.bg('space',t);q.disc('o',-6,54,30);q.disc('y',-6,54,27);for(let i=0;i<5;i++)q.box('Y',28+((t*20+i*13)%50),24+i*15,8,2);globe(q,128,54,38,.4);for(let x=-38;x<=38;x++)if((x+60)%6<4)q.box('r',128+x,54,1,2);const f=Math.floor(t*3)%2;q.disc('w',116,52,f?4:3);q.disc('r',116,52,2);q.label(62,34,L('新加坡','Singapore'));q.label(91,50,L('赤道','Equator'))}
-  else if(s<3){q.box('#9BD8FF',0,0,W,H);q.box('e',0,86,W,5);q.box('n',0,91,W,17);const f=ease(u,.05,.45),d=s===2,x0=d?14:80,x1=d?46:112,sh=d?70:0,wide=d?2.3:1,ax=x0+sh,bx=x0+sh+(x1-x0)*wide,mxs=[];q.pic('sun',d?22:96,8,2);for(let i=0;i<5;i++){const k=i/4,a=mix(x0,x1,k),b=mix(ax,bx,k);q.line('y',a,22,mix(a,b,f),mix(22,85,f),2)}if(f>.95){q.box(d?'y':'r',ax-2,85,bx-ax+4,6);for(let i=0;i<(d?2:5);i++){const x=mix(ax+6,bx-6,(i+.5)/(d?2:5)),y=80-((t*12+i*5)%16);q.box(d?'o':'r',x+Math.sin(y*.5)*2,y,2,3)}q.label(d?80:76,68,d?L('摊开：没那么热','Spread out: cooler'):L('集中：很热','Small patch: hot'))}}
+  else if(s<3){q.box('#9BD8FF',0,0,W,H);q.box('e',0,86,W,5);q.box('n',0,91,W,17);const f=ease(u,.02,.16),d=s===2,x0=d?14:80,x1=d?46:112,sh=d?70:0,wide=d?2.3:1,ax=x0+sh,bx=x0+sh+(x1-x0)*wide,mxs=[];q.pic('sun',d?22:96,15,2);for(let i=0;i<5;i++){const k=i/4,a=mix(x0,x1,k),b=mix(ax,bx,k);q.line('y',a,29,mix(a,b,f),mix(29,85,f),2)}if(f>.95){q.box(d?'y':'r',ax-2,85,bx-ax+4,6);for(let i=0;i<(d?2:5);i++){const x=mix(ax+6,bx-6,(i+.5)/(d?2:5)),y=80-((t*12+i*5)%16);q.box(d?'o':'r',x+Math.sin(y*.5)*2,y,2,3)}q.label(d?80:76,68,d?L('摊开：没那么热','Spread out: cooler'):L('集中：很热','Small patch: hot'))}}
   else{q.box('#A8DCF5',0,0,W,H);q.pic('sun',166,18,2);q.box('#2F7CC4',0,72,W,36);for(let i=0;i<10;i++)q.box('#7CC0F2',(i*41+t*5)%W,78+(i*7)%28,9,1);q.outline(()=>{q.oval('#E5C98B',84,94,54,12);q.oval('e',84,91,46,9)});q.outline(()=>{q.box('g',42,48,13,42);q.box('w',57,36,14,54);q.box('c',117,54,13,36)});for(const[x,y]of[[45,53],[45,63],[61,42],[61,53],[61,64],[120,60],[120,70]])q.box('B',x,y,6,5);q.pic('kid',94,74,2);for(let i=0;i<4;i++){const f=(t*.7+i/4)%1;q.box('b',i%2?108:81,58+f*20+i,2,3)}for(let i=0;i<18;i++){const f=(t*.25+i/18)%1;q.box('w',(i*31)%W+Math.sin(f*9+i)*3,76-f*66,2,2)}q.label(16,40,L('水气','Damp air'))}}},
 dna:{s:[['这是我们的手。我们来一直放大、放大……','This is our hand. Let’s zoom in, and in...'],['放大很多倍，看到皮肤是一格一格的细胞。','Zoom in a lot, and we see that skin is made of tiny cells.'],['再放大一个细胞，中间有一个小房间，叫细胞核。','Zoom in on one cell. In the middle is a little room called the nucleus.'],['再放大，里面才有像扭扭梯子的 DNA。它实在太小了，所以眼睛看不见！','Zoom in again, and there is DNA, like a twisty ladder. It is far too small for our eyes to see!']],
  d(q,s,u,t,a,L){const z=ease(u,.55,1);if(s===0){q.bg('plain');hand(q,96,68);const r=12+z*12;q.outline(()=>{q.line('n',96+r*.7,66+r*.7,126+z*6,96+z*6,5)});q.disc('#D8F1FF',96,66,r);q.disc('s',96,66,r-2);q.ring('G',96,66,r+1,3);if(z>.2)for(let i=-2;i<3;i++){q.box('#E0A88C',96-r*.7,66+i*5,r*1.4,1);q.box('#E0A88C',96+i*6,66-r*.6,1,r*1.2)}}
@@ -8962,18 +8972,20 @@ function reel(o,zh){
   const w=studio(o.code);return{n:o.say.length,say:i=>o.say[i],end:w.end,frame:w.frame};
 }
 
-/* ---- the big screen on the left ---- */
+/* ---- the player: picture, one line of words, and its buttons in one card ---- */
+const ICON={play:'M5 3h3v2h3v2h3v2h2v2h-2v2h-3v2H8v2H5z',stop:'M4 3h4v14H4zM12 3h4v14h-4z',again:'M4 3h2v4h2V5h6v2h2v7h-2v2H6v-2H4v-3h2v3h8V7H8v2h2v2H4z',back:'M12 3h3v3h-3v3H9v2h3v3h3v3h-3v-2H9v-2H7v-2H5V9h2V7h2V5h3z',next:'M8 3H5v3h3v3h3v2H8v3H5v3h3v-2h3v-2h2v-2h2V9h-2V7h-2V5H8z',ear:'M2 7h4V5h2V3h2v14H8v-2H6v-2H2zM12 7h2v6h-2zM15 4h2v12h-2z'};
+const ink=(b,k,label,word)=>{b.innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="${ICON[k]}"/></svg>`;b.setAttribute('aria-label',label);if(word)b.append(word)};
 let playing=null;const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function cinema(o,zh){
   const f=reel(o,zh),n=f.n,box=el('div','cine'),scr=el('div','scr'),cv=el('canvas'),cap=el('p','cap'),row=el('div','ctl');
   cv.width=W;cv.height=H;cv.setAttribute('role','img');scr.append(cv);const ctx=cv.getContext('2d'),tags=[],len=i=>Math.max(6,f.say(i).length*(zh?.2:.075)+1.5);
   let s=0,t=0,on=false,voice=false,turn=0,wait=false,again=false,last=0;
-  const T2=(a,b)=>zh?a:b,main=btn('',()=>{if(on)stop();else{if(s===n-1&&t>=len(s))go(0);play()}},'go'),back=btn(T2('上一步','Back'),()=>{hush();go(s-1);play()}),next=btn(T2('下一步','Next'),()=>{hush();go(s+1);play()}),ear=btn(T2('边听边看','Watch and listen'),()=>{hush();go(0);voice=true;play();talk()});
-  row.append(main,back,next,ear);box.append(scr,cap,row);
+  const T2=(a,b)=>zh?a:b,pips=el('div','pips'),main=btn('',()=>{if(on)stop();else{if(s===n-1&&t>=len(s))go(0);play()}},'go'),back=btn('',()=>{hush();go(s-1);play()}),next=btn('',()=>{hush();go(s+1);play()}),ear=btn('',()=>{hush();go(0);voice=true;play();talk()});
+  ink(back,'back',T2('上一步','Back'));ink(next,'next',T2('下一步','Next'));ink(ear,'ear',T2('边听边看','Watch and listen'),T2('听','Listen'));for(let i=0;i<n;i++)pips.append(el('i'));row.append(back,main,next,pips,ear);box.append(scr,cap,row);
   function show({F,L}){ctx.putImageData(new ImageData(F,W,H),0,0);
     L.forEach(([x,y,w],i)=>{const e=tags[i]||(tags[i]=scr.appendChild(el('span','tag')));e.hidden=false;if(e.textContent!==w)e.textContent=w;e.style.left=x+'%';e.style.top=y+'%';e.style.transform=`translate(${x<12?0:x>88?-100:-50}%,-50%)`});for(let i=L.length;i<tags.length;i++)tags[i].hidden=true}
   function paint(){if(wait){again=true;return}const r=f.frame(s,cl(t/len(s)),t);if(r.then){wait=true;r.then(x=>{wait=false;show(x);if(again){again=false;paint()}},()=>{wait=false;stop()})}else show(r)}
-  function face(){main.textContent=on?T2('暂停','Pause'):s===n-1&&t>=len(s)?T2('再看一次','Watch again'):T2('播放','Play');back.disabled=s===0;next.disabled=s===n-1;cap.textContent=`${s+1}/${n}  ${f.say(s)}`;cv.setAttribute('aria-label',f.say(s))}
+  function face(){on?ink(main,'stop',T2('暂停','Pause')):s===n-1&&t>=len(s)?ink(main,'again',T2('再看一次','Watch again')):ink(main,'play',T2('播放','Play'));back.disabled=s===0;next.disabled=s===n-1;cap.textContent=f.say(s);[...pips.children].forEach((e,i)=>e.classList.toggle('on',i<=s));cv.setAttribute('aria-label',f.say(s))}
   function go(i){s=cl(i,0,n-1);t=calm?len(s)*.75:0;paint();face()}
   function hush(){if(voice){voice=false;turn++;quiet()}}
   async function talk(){const me=++turn;await say(f.say(s));if(me!==turn||!voice)return;if(s<n-1){go(s+1);talk()}else{voice=false;t=len(s);on=false;paint();face()}}
@@ -9080,39 +9092,55 @@ const scrub=s=>s.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'[…]').replace(/(^|[^\d
 
 let lang=askLang();
 const IDS=['train','daynight','moon','magnet','fish','rainbow','times','dino','borrow','soap','owl','rocket','round','hot','dna','blood'];
-const SHELF=[['train','火车','Train'],['daynight','白天黑夜','Day and night'],['moon','月亮','Moon'],['magnet','磁铁','Magnet'],['fish','鱼的呼吸','Fish'],['rainbow','彩虹','Rainbow'],['rocket','火箭','Rocket'],['round','圆圆的地球','Round Earth'],['hot','新加坡很热','Hot Singapore'],['soap','肥皂洗手','Soap'],['owl','猫头鹰','Owl'],['dna','DNA','DNA'],['blood','红色的血','Red blood'],['dino','恐龙','Dinosaurs'],['times','3 × 4 和 4 × 3','3 × 4 and 4 × 3'],['borrow','减法借位','Borrowing']];
 let hearing=false,turns=[],drawing=new Set(),busy=null,ideaAt=Math.floor(Math.random()*16),shown=false;
+/* one thing at a time: 'home' (what to ask), 'one' (a question and its answer) or 'scene' (a ready-made animation) */
+let view='home',scene='',shelf=false,oops=null;
 const t=()=>T[lang],pal=askPal;
 
-function chrome(){
-  const L=t();host.lang=lang;$('wrap').className=mode==='ask'?'':'solo';$('talk').hidden=mode!=='ask';
-  $('ttl').textContent=mode==='ask'?L.title(pal().name):L.solo;$('who').innerHTML=pal().svg;
-  $('lang').textContent=L.lang;$('again').textContent=L.again;$('again').hidden=mode!=='ask';$('x').setAttribute('aria-label',L.close);
-  $('send').textContent=L.send;$('stop').textContent=L.stop;$('mic').textContent=hearing?L.micOn:L.mic;
-  $('q').placeholder=L.ph;$('q').setAttribute('aria-label',L.ph);$('tip').textContent=L.tip;$('now').textContent=L.shelf;
-  $('shelf').replaceChildren(...SHELF.map(([id,a,b])=>btn(mode==='ask'?(lang==='zh'?a:b):L.ideas[IDS.indexOf(id)],()=>{cur=null;put({scene:id},lang==='zh')})));
-  $('send').hidden=!!busy;$('stop').hidden=!busy;for(const i of['again','lang'])$(i).disabled=!!busy;
+let cur=null,film=null;/* cur: the answer on the page */
+const dots=()=>{const d=el('div','dots');d.append(el('i'),el('i'),el('i'));return d};
+function draw(){
+  const L=t(),asking=mode==='ask',home=view==='home';host.lang=lang;
+  $('back').hidden=home;$('back').disabled=!!busy;$('back').textContent='‹ '+L.back;$('who').hidden=!home&&innerWidth<700;$('who').innerHTML=pal().svg;
+  $('ttl').textContent=asking?L.title(pal().name):L.solo;$('lang').hidden=!home;$('lang').textContent=L.lang;$('x').setAttribute('aria-label',L.close);
+  $('f').hidden=!asking;$('send').textContent=L.send;$('stop').textContent=L.stop;$('mic').textContent=hearing?L.micOn:L.mic;$('send').hidden=!!busy;$('stop').hidden=!busy;
+  $('q').placeholder=L.ph;$('q').setAttribute('aria-label',L.ph);
+  $('home').hidden=!home;$('one').hidden=home;
+  if(home){
+    const p=el('p','',asking?L.hi(pal().name):L.soloHi);$('hi').innerHTML=pal().svg;$('hi').append(p);
+    $('ideas').hidden=!asking;$('ideas').replaceChildren(...[0,1,2].map(i=>{const k=(ideaAt+i)%IDS.length;return btn(L.ideas[k],()=>ask(L.ideas[k],IDS[k]))}));
+    $('more').hidden=!asking;$('more').textContent=shelf?L.less:L.more;$('more').setAttribute('aria-expanded',shelf);
+    $('shelf').hidden=asking&&!shelf;$('shelf').replaceChildren(...IDS.map((id,i)=>btn(L.ideas[i],()=>{view='scene';scene=id;cur=null;draw();put(checkShow({scene:id}),lang==='zh');top()})));
+    $('tip').hidden=!asking;$('tip').textContent=L.tip;return;
+  }
+  const x=$('txt');x.replaceChildren();
+  if(view==='scene'){$('qq').textContent=L.ideas[IDS.indexOf(scene)];return}
+  if(busy){$('qq').textContent=busy.text;x.append(el('p','',L.think),dots());return}
+  if(oops){$('qq').textContent=oops.q;x.append(el('p','oops',oops.text));return}
+  const m=cur;if(!m)return;
+  $('qq').textContent=m.q;x.append(el('p','',m.text));if(m.ask)x.append(el('p','ask',m.ask));
+  if(m.unsaved)x.append(el('p','oops',L.unsaved));
+  const ear=btn('',()=>{if(playing)playing.stop();quiet();say(m.text+'\n'+(m.ask||''))},'ear');ink(ear,'ear',L.listen,L.listen);x.append(ear);
 }
-/* the screen shows one thing: an animation, or a line about the one being made */
-let cur=null,film=null;
-function clear(){if(film){film.end();film=null}}
-function put(o,zh){clear();quiet();film=cinema(o,zh);$('screen').replaceChildren(film.box);film.play();$('stage').scrollTop=0}
-function note(text,more){clear();const d=el('div','msg');d.append(el('p','',text));if(more)d.append(more);$('screen').replaceChildren(d)}
+const top=()=>{$('page').scrollTop=0};
+/* the screen holds an animation, or a line about the one being made, or nothing */
+function clear(){if(film){film.end();film=null}$('screen').replaceChildren();$('screen').hidden=true;$('one').classList.remove('two')}
+function fill(e,wide){$('screen').replaceChildren(e);$('screen').hidden=false;$('one').classList.toggle('two',wide&&view==='one')}
+function put(o,zh){clear();quiet();film=cinema(o,zh);fill(film.box,true);film.play()}
 function stage(m){
-  cur=m;const L=m?T[m.lang]||t():t();
-  if(!m)return note(mode==='ask'?L.idle:L.soloIdle);
+  cur=m;clear();if(!m)return;const L=T[m.lang]||t();
   if(m.show&&typeof m.show==='object')return put(m.show,m.lang==='zh');
-  if(m.show==='drawing'||m.show==='checking'){const d=el('div','dots');d.append(el('i'),el('i'),el('i'));return note(L[m.show],d)}
-  if(m.show==='fail')return note(L.nodraw,btn(L.redraw,()=>paintFor(m)));
-  note(m.kind==='parent'||m.kind==='care'?L.idle:L.noshow);
+  if(m.show==='drawing'||m.show==='checking'){const d=el('div','wait');d.append(el('p','',L[m.show]),dots());return fill(d,true)}
+  if(m.show==='fail'){const d=el('div','line');d.append(el('p','',L.nodraw),btn(L.redraw,()=>paintFor(m)));fill(d,false)}
 }
-function fresh(){for(const c of drawing)c.abort();drawing.clear();quiet();turns=[];stage(null)}
+/* back to the first page; a drawing being made goes on, and is there when the same thing is asked again */
+function goHome(){if(busy)return;clear();quiet();turns=[];cur=null;oops=null;view='home';ideaAt+=3;draw();top()}
 const saves=new WeakMap();/* answer -> its saved record */
 async function paintFor(m){
-  const ctl=new AbortController(),tell=x=>{if(ctl.signal.aborted)return;m.show=x;if(cur===m)stage(m);mark(m)};drawing.add(ctl);
+  const ctl=new AbortController(),tell=x=>{if(ctl.signal.aborted)return;m.show=x;if(cur===m&&!busy&&!oops)stage(m)};drawing.add(ctl);
   let r=null;try{r=await known(m);if(!r)r=await makeShow(m,ctl.signal,tell)}catch(e){}
   drawing.delete(ctl);if(ctl.signal.aborted)return;
-  m.show=r||'fail';mark(m);if(cur===m)stage(m);
+  tell(r||'fail');
   const v=saves.get(m);if(v&&await v.ok)try{await race(v.ref.update({show:r?JSON.stringify(r):'fail'}),12000)}catch(e){}
 }
 /* the same question again: use the scene that was made for it, unless a grown-up marked it bad */
@@ -9121,22 +9149,6 @@ async function known(m){
     const list=s.docs.map(d=>d.data()).filter(d=>d.q===m.q);if(list.some(d=>d.mark==='bad'))return null;
     for(const d of list){let o=null;try{o=checkShow(JSON.parse(d.show))}catch(e){}if(o&&o.code)return o}}catch(e){}
   return null;
-}
-const marks=new WeakMap();/* answer -> its button in the chat */
-function mark(m){const b=marks.get(m);if(!b)return;const L=T[m.lang]||t();b.textContent=typeof m.show==='object'?L.watch:m.show==='fail'?L.nodrawS:L.making;b.disabled=m===cur&&typeof m.show!=='object'}
-function draw(){
-  chrome();if(mode!=='ask')return;const L=t(),log=$('log');
-  log.replaceChildren(el('div','b',L.hi(pal().name)));
-  if(!turns.length){const d=el('div');d.id='ideas';for(let i=0;i<3;i++){const k=(ideaAt+i)%IDS.length;d.append(btn(L.ideas[k],()=>ask(L.ideas[k],IDS[k])))}log.append(d)}
-  for(const m of turns){
-    if(m.who==='me'){log.append(el('div','b me',m.text));continue}
-    if(m.who==='sys'){log.append(el('div','b sys',m.text));continue}
-    const b=el('div','b');b.append(el('p','',m.text));if(m.ask)b.append(el('p','ask',m.ask));
-    b.append(btn(L.read,()=>{if(playing)playing.stop();say(m.text+'\n'+(m.ask||''))}));if(m.show){const k=btn('',()=>stage(m));marks.set(m,k);mark(m);b.append(k)}log.append(b);
-  }
-  if(busy)log.append(el('div','b',L.think));
-  /* a new answer starts at its first line; otherwise stay at the end */
-  const last=log.lastElementChild;if(turns.length)log.scrollTop=busy?log.scrollHeight:Math.max(0,last.offsetTop-log.offsetTop-90);
 }
 let ended=null;
 function quiet(){if(ended){ended();ended=null}caps.tts.then(v=>v&&v.stop&&v.stop()).catch(()=>{});try{speechSynthesis.cancel()}catch(e){}}
@@ -9151,10 +9163,10 @@ async function say(s){
 const race=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),ms))]);
 async function ask(raw,want){
   const text=scrub(String(raw).trim());if(!text||busy)return;
-  if(!await askAllowed())return;if(busy)return;stopMic();const L=t(),ctl=busy=new AbortController(),me={who:'me',text},past=turns.filter(m=>m.who!=='sys').slice(-8);
-  turns.push(me);$('q').value='';draw();
+  if(!await askAllowed())return;if(busy)return;stopMic();const L=t(),ctl=busy=new AbortController(),me={who:'me',text},past=turns.slice(-8);
+  busy.text=text;oops=null;view='one';turns.push(me);$('q').value='';$('q').blur();clear();quiet();draw();top();
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),rec={at:Date.now(),pet:pal().name,status:'asking'};
-  let ref=null,pet=null,fail=code=>turns.push({who:'sys',text:L.err[code]||L.err.x});
+  let ref=null,pet=null,fail=code=>{oops={q:text,text:L.err[code]||L.err.x}};
   try{
     const [sample,db]=await Promise.all([caps.sample,caps.db]);
     if(!sample)throw{code:'none'};
@@ -9180,17 +9192,17 @@ async function ask(raw,want){
     Object.assign(rec,{status:c==='cancelled'?'stopped':c==='refused'?'refused':'failed',q:me.text,...(e&&e.why?{why:e.why}:{})});
     if(c!=='refused'){turns.splice(turns.indexOf(me),1);if(!$('q').value)$('q').value=text}
   }
-  busy=null;draw();
-  let saved;if(pet){saves.set(pet,{ref,ok:new Promise(r=>saved=r)});stage(pet);if(pet.show==='drawing')paintFor(pet)}
+  busy=null;if(!pet&&!oops&&!cur)view='home';draw();
+  let saved;if(pet){saves.set(pet,{ref,ok:new Promise(r=>saved=r)});stage(pet);top();if(pet.show==='drawing')paintFor(pet)}else if(!oops&&cur)stage(cur);
   if(ref){let ok=false;for(let i=0;i<2&&!ok;i++)try{await race(ref.set(rec),12000);ok=true}catch(e){}
     if(saved)saved(ok);
-    if(!ok){turns.push({who:'sys',text:L.unsaved});if(!busy)draw()}}
+    if(!ok&&pet){pet.unsaved=true;if(!busy)draw()}}
 }
 $('f').onsubmit=e=>{e.preventDefault();ask($('q').value)};
 $('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();ask($('q').value)}};
 $('stop').onclick=()=>busy&&busy.abort();
-$('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';askLang(lang);draw();if(!cur)stage(null)};
-$('again').onclick=()=>{fresh();ideaAt+=3;draw()};
+$('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';askLang(lang);draw()};
+$('back').onclick=goHome;$('more').onclick=()=>{shelf=!shelf;draw()};
 
 /* ---- microphone, only where Claude offers it ---- */
 let D=null;
@@ -9245,12 +9257,12 @@ $('x').onclick=close;
 function close(){
   if(busy)busy.abort();for(const c of drawing)c.abort();drawing.clear();
   for(const m of turns)if(m.show==='drawing'||m.show==='checking')m.show='fail';
-  stopMic();clear();quiet();shown=false;host.remove();document.body.style.overflow='';
+  stopMic();clear();quiet();shown=false;if(!cur)view='home';host.remove();document.body.style.overflow='';
 }
 async function open(){
   if(shown)return;shown=true;lang=askLang();mode=askOK?'ask':'show';
-  document.body.append(host);document.body.style.overflow='hidden';draw();stage(cur);$('x').focus({preventScroll:true});
-  if(!askOK&&await askAllowed()&&shown&&mode!=='ask'){mode='ask';draw();if(!film)stage(cur)}
+  document.body.append(host);document.body.style.overflow='hidden';draw();if(!busy)stage(cur);$('x').focus({preventScroll:true});
+  if(!askOK&&await askAllowed()&&shown&&mode!=='ask'){mode='ask';draw()}
 }
 return{open,close,book};
 }
