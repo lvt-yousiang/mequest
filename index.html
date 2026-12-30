@@ -284,6 +284,7 @@ svg.px{display:inline-block;vertical-align:middle;shape-rendering:crispEdges;ima
 .col .op{font-size:calc(34px * var(--k));padding-right:8px}
 .col .rule{grid-column:1/-1;height:4px;background:var(--ink);width:100%}
 .col .bx{width:calc(46px * var(--k));height:calc(50px * var(--k));box-shadow:inset 0 0 0 3px #9AA9C4;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(154,169,196,.18) 6px 9px)}
+.col .ansrow{grid-column:2 / -1;display:grid;grid-template-columns:repeat(var(--c),calc(52px * var(--k)));gap:6px 4px;align-items:center;justify-items:center}
 .col .t{color:#2F6FDE}.col .o{color:#C9701B}
 .plates{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:620px}
 .plate{width:calc(78px * var(--k));min-height:calc(78px * var(--k));border-radius:46%;border:4px solid var(--grp);background:#fff;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0;padding:8px}
@@ -509,15 +510,6 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 .pw.no{background:#FFE1DA;text-decoration:line-through;color:#B33}
 
 /* Pixel Pals */
-.palcard{background:#F3EEFF}
-.palrow{display:flex;align-items:center;gap:14px;flex:1}
-.palcard .palrow .palme{flex:0 0 auto;animation:hop 1.3s steps(2) infinite;line-height:0}
-.palcard .palrow{text-align:left}
-.palrow > div:not(.palme):not(.palegg){flex:1}
-.palrow small{display:block;font:400 12px/1.2 var(--label);color:#6A3FB5;letter-spacing:.05em}
-.palrow .meter{max-width:200px}
-.palcard .palrow .palegg{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}
-.palegg small{color:var(--muted)}
 .palgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:10px}
 .palslot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;background:#fff;box-shadow:var(--pf), var(--bevel);margin:4px;min-height:140px;justify-content:flex-end}
 .palslot.on{background:#FFF4CF}
@@ -539,7 +531,6 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 .eggbtn{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;padding:8px 10px;box-shadow:var(--pf), var(--bevel);margin:4px}
 .eggbtn small{font:400 11px/1 var(--label)}
 .palslot .stages{display:flex;gap:4px}.palslot .stages i{width:10px;height:10px;background:#D5DCE6;box-shadow:inset 0 0 0 2px var(--line)}.palslot .stages i.on{background:#F6C23E}
-@media (max-width:560px){ .palcard{flex-wrap:wrap} .eggpick{width:100%;justify-content:center} }
 
 .subjwrap{display:flex;flex-direction:column;gap:8px}
 .gradetabs{display:flex;gap:8px;margin:0 4px}
@@ -550,6 +541,7 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 .choice .frac{font-size:calc(28px * var(--k))}
 
 /* stop iPad/iPhone double-tap zoom and text selection while playing */
+body{font-variant-ligatures:none}   /* the display font draws "fi" like an A */
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 *:not(input):not(textarea):not(select){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .hzwrap,.hztgt,.freepad,.freepad canvas{touch-action:none}
@@ -563,8 +555,6 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 @keyframes zz{0%{opacity:.2;transform:translateY(4px)}50%{opacity:1}100%{opacity:.2;transform:translateY(-6px)}}
 .petbub{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:#fff;padding:4px 8px;font:700 13px/1 var(--display);box-shadow:var(--pf);white-space:nowrap;animation:popin .25s steps(3) both;z-index:5;pointer-events:none}
 .petbub.help{top:auto;bottom:-34px;left:auto;right:0;transform:none}
-.palbtns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto !important}
-.palbtns .btn{min-width:96px}
 .palname{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .palname input{width:100%;font:700 24px/1 var(--display);padding:12px;border:0;box-shadow:inset 0 0 0 3px var(--line);text-align:center}
 .buddyb{position:relative;flex:0 0 auto;background:none;padding:0 4px;line-height:0;min-width:44px;min-height:44px;display:grid;place-items:center}
@@ -600,8 +590,6 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .storybox .story.zh{font:400 24px/2.2 var(--zhfont)}
 .cardimg{display:flex;justify-content:center}
 @media (max-width:560px){ .arena{grid-template-columns:auto 1fr auto;padding:6px} .arena svg{max-width:64px;height:auto}
-  .palcard{flex-wrap:wrap} .palbtns{flex-direction:row !important;flex:1 1 100% !important;flex-wrap:wrap} .palbtns .btn{flex:1;min-width:0;padding-left:6px;padding-right:6px}
-  .bosscard{flex-wrap:wrap} .bosscard > div:nth-child(2){flex:1;min-width:160px} .bosscard > .btn{flex:1 1 100%}
   .buddyb svg{max-height:44px;width:auto} }
 
 .playov{position:fixed;inset:0;z-index:88;background:#BDE7FF var(--clouds) 0 0/640px 360px repeat;display:grid;place-items:center;padding:12px}
@@ -726,44 +714,15 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 .logx.sure{background:#FFE1DC;color:#B33A2A;font-size:12px}
 
 /* ===================== layout pass: tablets & phones, less scrolling ===================== */
-.hub{display:contents}
-.wideonly{display:none !important}
 .reviewcard{margin-bottom:18px}
 /* home hub as a tidy grid on tablets in portrait */
 @media (min-width:700px) and (orientation:portrait){
-  .hub .wideonly{display:flex !important}
   .narrowonly{display:none !important}
-  .hub{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;container-type:inline-size}
-  .hub > *{margin:0 !important;min-width:0}
-  .hub > .palcard{grid-column:1 / -1}
-  .hub .reviewcard{padding:12px 14px;gap:10px}
-  .hub .reviewcard h3{font-size:20px}
-  .hub .reviewcard p{font-size:14px}
-  .hub .reviewcard .btn{min-height:52px;font-size:18px;padding-left:14px;padding-right:14px}
-  .hub .bosscard .bossme svg{width:72px;height:auto}
-  .hub > :last-child:nth-child(odd):not(.palcard){grid-column:1 / -1}
 }
 /* home: sidebar + path on landscape tablets */
 @media (orientation:landscape) and (min-width:880px){
   .page{max-width:1100px}
-  .hub{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;container-type:inline-size}
-  .hub > *{margin:0 !important;min-width:0}
-  .hub .wideonly{display:flex !important}
   .narrowonly{display:none !important}
-  .hub .reviewcard{padding:12px 14px;gap:10px}
-  .hub .reviewcard h3{font-size:19px}
-  .hub .reviewcard p{font-size:13.5px}
-  .hub .reviewcard .btn{min-height:48px;font-size:17px;padding-left:12px;padding-right:12px}
-}
-/* cards inside a narrow hub: stack the pal buttons in a row under the pal */
-@container (max-width:460px){
-  .palcard{flex-wrap:wrap}
-  .palbtns{flex-direction:row !important;flex:1 1 100% !important;flex-wrap:wrap}
-  .palbtns .btn{flex:1;min-width:0;min-height:48px !important;font-size:16px !important;padding-left:6px;padding-right:6px}
-  .bosscard{flex-wrap:wrap}
-  .bosscard > div:nth-child(2){flex:1;min-width:150px}
-  .bosscard > .btn{flex:1 1 100%}
-  .bosscard .bossme svg{width:60px;height:auto}
 }
 
 /* lesson: landscape tablets/phones with limited height -> number pad in 2 rows of 6 */
@@ -855,14 +814,6 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
   .reviewcard h3{font-size:19px}
   .reviewcard p{font-size:13.5px}
   .reviewcard .btn{min-height:48px;font-size:17px;padding-left:12px;padding-right:12px}
-  .palcard .palme svg{width:64px;height:auto}
-  .palbtns .btn{min-height:46px !important;font-size:15px !important;white-space:nowrap}
-  .bosscard{flex-wrap:nowrap !important}
-  .bosscard .bossme svg{width:56px;height:auto}
-  .bosscard .bdesc{display:none}
-  .bosscard > div:nth-child(2){min-width:0 !important}
-  .bosscard > .btn{flex:0 0 auto !important}
-  .bosscard h3{font-size:19px}
   .gtabs{margin-bottom:10px}
 }
 
@@ -1450,19 +1401,10 @@ button,.node,.choice,.tile,.slot,.stab{touch-action:manipulation;-webkit-tap-hig
 .tabbtn.on svg{opacity:1}
 .tabbtn.dot::after{content:"";position:absolute;right:22%;top:4px;width:12px;height:12px;background:#E0503A;box-shadow:0 0 0 3px #fff}
 body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-.hub > .full{grid-column:1 / -1}
 .sech{margin:6px 4px 10px;font:400 13px/1.2 var(--label);letter-spacing:.08em;color:var(--ink);display:flex;align-items:center;gap:8px}
-.hub > .sech{margin:6px 4px 0 !important}
 .modesw{display:flex;gap:8px;margin:10px 4px 16px;justify-content:flex-end}
 .modesw .gtab{min-height:44px;padding:8px 16px;margin:4px 0 4px 4px}
-.starrows{flex-direction:column;align-items:stretch !important}
-.starrows .srow{display:flex;align-items:center;gap:10px;font:700 16px/1.2 var(--display)}
-.starrows .srow > span:first-child{flex:0 0 76px}
-.starrows .srow > span:last-child{flex:0 0 64px;text-align:right}
-.starrows .sbar{flex:1;height:14px;background:#fff;box-shadow:var(--pf);margin:4px}
-.starrows .sbar i{display:block;height:100%;background:var(--good)}
-.verbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:18px 0 6px;font-size:15px}.verbox + .small{text-align:center;min-height:1.4em}
-.grownbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;background:none;border:0;font:700 16px/1 var(--display);color:var(--ink);text-decoration:underline;min-height:48px;padding:0 16px;cursor:pointer}
+
 .grownbtn.dot::after{content:"";width:12px;height:12px;background:#E0503A;box-shadow:0 0 0 3px #fff}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 4px 18px}
 .subtabs .gtab{min-height:44px;padding:8px 16px;margin:4px 0}
@@ -1592,6 +1534,14 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .choice.no::after,.numbox.no::after,.slots.no::after{content:"✕";background:#5B5670}
 .numbox,.slots{position:relative}
 .lesson .numbox{height:64px;min-width:200px;font-size:var(--t-answer)}
+.lesson .col .numbox.ansrow{height:auto;min-width:0;margin:0;padding:0;background:none;box-shadow:none;font-size:inherit}
+.lesson .ansrow .bx{display:grid;place-items:center;height:calc(54px * var(--k));cursor:pointer;color:var(--ink)}
+.lesson .ansrow .bx.full{background:#fff;box-shadow:inset 0 0 0 3px #5B5670}
+.lesson .ansrow .bx.on{background:#FFF1C4;box-shadow:inset 0 0 0 4px #C98A06}
+.lesson .ansrow.yes .bx.full{background:var(--goodbg);box-shadow:inset 0 0 0 4px #2E7F34}
+.lesson .ansrow.no .bx.full{background:#D9DCE3;color:#5B5670;text-decoration:line-through}
+.ansrow.yes::after,.ansrow.no::after{right:auto;left:-32px;top:calc(50% - 14px)}
+.lesson .ansrow.yes .bx.on,.lesson .ansrow.no .bx.on{background:none;box-shadow:inset 0 0 0 3px #9AA9C4}
 .lesson .numbox .ph{color:#6A6380}
 .lesson .numbox .u{font-size:var(--tc)}
 .lesson .numbox.no{background:#D9DCE3;color:#5B5670;text-decoration:line-through}
@@ -1812,6 +1762,81 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   #learn .stab{flex-direction:row;min-height:44px;gap:8px;padding:4px 4px 8px}
   .lrn .pbest{align-items:center} .lcard .acts .btn.go{flex:1 1 0}
 }
+/* ---------- Me: the pal on top, then what to do with it, stars, grown-ups ---------- */
+#me{padding-top:16px}
+.mine{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;--tt:var(--t-question)}
+.mine > *{min-width:0}
+.mside{display:contents} .mine .tpicks{order:1} .mstars{order:2} .mfoot{order:3}   /* one column: stars before the grown-ups' buttons */
+.mine small{display:flex;align-items:center;gap:4px;font:400 var(--t-label)/1.2 var(--label);letter-spacing:.04em;color:#7A4B00}
+.mepal{margin:4px;padding:16px;display:grid;gap:16px;align-content:start;background:#F3EEFF;box-shadow:var(--pf), var(--drop)}
+.mtop{position:relative;display:flex;align-items:center;gap:16px}
+.mtop .palme{flex:none;padding:0;background:none;line-height:0;animation:hop 1.3s steps(2) infinite}
+.mtop .palme svg{width:96px;height:auto}
+.mtop .petbub{left:56px;top:-16px;font-size:var(--t-body)}
+.mtxt{flex:1;min-width:0;display:grid;gap:4px}
+.mine .mepal small{color:#5B3A9E}
+.mepal h3{margin:0;font:700 var(--tt)/1.1 var(--display)}
+.mepal h3 button{min-height:44px;padding:0;background:none;text-align:left;font:inherit;color:inherit}
+.mepal h3 button::after{content:" ▶";font-size:var(--t-body)}
+.mepal p{margin:0;font:700 var(--t-body)/1.3 var(--body);color:var(--muted)}
+.mepal .meter,.mstars .meter{flex:1;max-width:none;height:12px;margin:4px;background:#fff;box-shadow:var(--pf)}
+.mepal .meter i{background:var(--sun)}
+.mhearts{font:700 var(--t-button)/1 var(--body);letter-spacing:4px;color:#D5CDE6} .mhearts b{color:#D6336C}
+.megg{display:flex;align-items:center;gap:12px;padding-top:12px;border-top:4px solid #DCD0F5}
+.megg svg{flex:none;width:48px;height:auto}
+.megg > div:last-child{flex:1;min-width:0;display:grid;gap:4px}
+.mbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mbtns .btn{margin:4px;min-height:56px;padding:8px 8px 12px;font-size:var(--t-button);background-color:#fff;color:var(--ink);text-shadow:none}
+.mbtns .btn.go{grid-column:1 / -1;min-height:64px;background-color:#2E7F34;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.mbtns .btn:nth-child(2):last-child{grid-column:1 / -1}
+.mepal .eggpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mepal .eggbtn{padding:12px 8px;gap:8px} .mepal .eggbtn small{font:700 var(--t-body)/1.2 var(--display);letter-spacing:0;color:var(--ink)}
+.mine .bossme{width:56px} .mine .tpick .bosswon{cursor:default}
+.mstars{margin:4px;padding:16px;display:grid;gap:12px;background:#fff;box-shadow:var(--pf), var(--drop)}
+.mstars h3{margin:0;display:flex;align-items:center;gap:8px;font:700 var(--t-button)/1.2 var(--display)}
+.mstars .srow{display:flex;align-items:center;gap:12px;font:700 var(--t-body)/1.2 var(--display)}
+.mstars .srow > span:first-child{flex:0 0 72px} .mstars .srow > span:last-child{flex:0 0 56px;text-align:right}
+.mstars .meter i{background:#2E7F34}
+.mfoot{display:grid;gap:12px}
+.mfoot .btn{position:relative;word-break:keep-all;margin:4px;min-height:56px;padding:8px 16px 12px;font-size:var(--t-body);text-transform:none;letter-spacing:0;background-color:#fff;color:var(--ink);text-shadow:none}
+.mfoot p{margin:0 4px;padding:8px 12px;background:#fff;box-shadow:var(--pf);font:700 var(--t-note)/1.4 var(--body);color:var(--muted);text-align:center} .mfoot p:empty{display:none}
+/* the pop-ups opened from Me */
+.lcard .palgrid{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.lcard .palslot{padding:12px 4px}
+.lcard .palslot b{font-size:var(--t-body)} .lcard .palslot small{font:700 var(--t-label)/1.2 var(--body)} .lcard .palslot .qm{color:#5B5670}
+.lcard.paldet .lx{z-index:2}
+.lcard .cdmini small{font:700 var(--t-label)/1.2 var(--body)}
+.lcard .ah{font-size:var(--t-button)}
+.lcard .frrow{font:700 var(--t-body)/1.2 var(--body);flex-wrap:wrap} .lcard .frrow i{color:#C9BEDD} .lcard .frrow i.on{color:#D6336C} .lcard .frrow span{margin-left:4px}
+.lcard .stlist .btn{font-size:var(--t-body);margin:4px}
+.lcard .megareq li{font:700 var(--t-body)/1.3 var(--body)} .lcard .megareq li b{font-size:var(--t-note)}
+.lcard .pdl,.lcard .pdr{display:grid;gap:12px;align-content:start;min-width:0} .lcard .pdl > *,.lcard .pdr > *{margin-top:0;margin-bottom:0}
+.lcard .pdl h3{padding-right:0} .lcard .pdtop{margin:4px 64px 0 4px}
+.lcard .qrow{gap:12px;padding:12px 4px}
+.lcard .qrow .an small{font-size:var(--t-note)}
+.lcard .qrow .btn{margin:4px;font-size:var(--t-body)} .lcard .qrow .btn.go{background-color:#2E7F34} .lcard .qrow .btn.warm{color:var(--ink);text-shadow:none}
+.lcard .qwk i{font:700 var(--t-label)/1 var(--body)}
+.lcard .acts .btn.dark{background-color:#fff;color:var(--ink);text-shadow:none}
+@media (min-width:600px){
+  .mine{--tt:var(--t-title);gap:24px 16px}
+  .mepal{padding:24px} .mtop{gap:24px} .mtop .palme svg{width:128px} .mtop .petbub{left:72px}
+  .mbtns{grid-template-columns:1.4fr 1fr 1fr} .mbtns .btn,.mbtns .btn.go,.mbtns .btn:nth-child(2):last-child{grid-column:auto;min-height:64px}
+  .mbtns:has(> :nth-child(2):last-child){grid-template-columns:1.4fr 1fr}
+  .mine .tpicks,.mfoot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mine .tpicks > .tpick:last-child:nth-child(odd){grid-column:1 / -1}
+  .mfoot p{grid-column:1 / -1}
+}
+@media (min-width:900px){
+  .mine{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px}
+  .mine > .mepal{grid-column:1;grid-row:1} .mine > .mstars{grid-column:1;grid-row:2;align-self:start}
+  .mine > .mside{display:grid;gap:16px;align-content:start;grid-column:2;grid-row:1 / span 2}
+  .mine .tpicks{grid-template-columns:minmax(0,1fr)} .mfoot{grid-template-columns:auto 1fr}
+}
+@media (max-height:699px){
+  #me{padding-top:12px} .mine{--tt:var(--t-question);gap:12px 16px}
+  .mepal{padding:12px 16px;gap:12px} .mtop .palme svg{width:80px}
+}
+@media (max-height:699px) and (min-width:600px) and (max-width:899px){ .mepal .megg{display:none} }
 </style>
 
 </head>
@@ -2063,7 +2088,7 @@ function bondSVG(w, a, b, miss){
 function column(a, b, op){
   const d = n => [Math.floor(n / 10) || '', n % 10];
   const [at, ao] = d(a), [bt, bo] = d(b);
-  return `<div class="col"><span></span><span class="h">Tens</span><span class="h">Ones</span><span></span><span class="t">${at}</span><span class="o">${ao}</span><span class="op">${op}</span><span class="t">${bt}</span><span class="o">${bo}</span><span class="rule"></span><span></span><span class="bx"></span><span class="bx"></span></div>`;
+  return `<div class="col"><span></span><span class="h">Tens</span><span class="h">Ones</span><span></span><span class="t">${at}</span><span class="o">${ao}</span><span class="op">${op}</span><span class="t">${bt}</span><span class="o">${bo}</span><span class="rule"></span><span></span><span class="ansrow" style="--c:2"><span class="bx"></span><span class="bx"></span></span></div>`;
 }
 function clockSVG(h, m, size = 220){
   let ticks = '';
@@ -3310,7 +3335,7 @@ const words3d = n => { const h = Math.floor(n / 100), r = n % 100; return (h ? O
 function column3(a, b, op){
   const d = n => [Math.floor(n / 100) || '', Math.floor(n / 10) % 10, n % 10];
   const A = d(a), B = d(b); if (b < 100) B[0] = ''; if (b < 10) B[1] = '';
-  return `<div class="col" style="grid-template-columns:auto repeat(3,calc(52px * var(--k)))"><span></span><span class="h">H</span><span class="h">T</span><span class="h">O</span><span></span><span>${A[0]}</span><span class="t">${A[1]}</span><span class="o">${A[2]}</span><span class="op">${op}</span><span>${B[0]}</span><span class="t">${B[1]}</span><span class="o">${B[2]}</span><span class="rule"></span><span></span><span class="bx"></span><span class="bx"></span><span class="bx"></span></div>`;
+  return `<div class="col" style="grid-template-columns:auto repeat(3,calc(52px * var(--k)))"><span></span><span class="h">H</span><span class="h">T</span><span class="h">O</span><span></span><span>${A[0]}</span><span class="t">${A[1]}</span><span class="o">${A[2]}</span><span class="op">${op}</span><span>${B[0]}</span><span class="t">${B[1]}</span><span class="o">${B[2]}</span><span class="rule"></span><span></span><span class="ansrow" style="--c:3"><span class="bx"></span><span class="bx"></span><span class="bx"></span></span></div>`;
 }
 const flats = (h, t, o) => `<div class="tens">${'<div class="flat"></div>'.repeat(h)}${tensOnes(t, o).replace('<div class="tens">', '').replace(/<\/div>$/, '')}</div>`;
 const nq = (prompt, answer, hints, explain, extra) => Object.assign({prompt, visual:'', kind:'number', answer, hints, explain}, extra);
@@ -4445,31 +4470,37 @@ function palLine(ev){
   return '';
 }
 function palCard(){
-  const P = palState(); const c = el('div', 'reviewcard palcard');
-  if (!P.egg && !Object.keys(P.own).length){
-    c.innerHTML = `<div class="palrow"><div><small>CHOOSE YOUR FIRST EGG</small><h3>Grass, Fire or Water?</h3><p>Learn to hatch it!</p></div></div>`;
-    const pickRow = el('div', 'eggpick');
-    PALS.forEach(p => { const b = el('button', 'eggbtn', `${eggSprite(p.id, 4)}<small>${ELNAME[p.el]}</small>`); b.onclick = () => { P.egg = {id:p.id, xp:0}; save(); sfx.star(); fxAnim(b, 'popok', 400); setTimeout(render, 300); }; pickRow.append(b); });
-    c.append(pickRow); return c;
+  const P = palState(), c = el('div', 'mepal'), n = Object.keys(P.own).length;
+  const bar = k => `<div class="meter"><i style="width:${Math.max(0, Math.min(100, k * 100))}%"></i></div>`;
+  if (!P.egg && !n){
+    c.innerHTML = '<div class="mtxt"><small>CHOOSE YOUR FIRST EGG</small><h3>Grass, Fire or Water?</h3><p>Pick one, then learn to hatch it!</p></div>';
+    const row = el('div', 'eggpick');
+    PALS.forEach(p => { const b = el('button', 'eggbtn', `${eggSprite(p.id, 4)}<small>${ELNAME[p.el]}</small>`); b.onclick = () => { P.egg = {id:p.id, xp:0}; save(); sfx.star(); fxAnim(b, 'popok', 400); setTimeout(render, 300); }; row.append(b); });
+    c.append(row); return c;
   }
-  let left = '';
-  if (P.buddy){ const b = P.own[P.buddy], p = palById(P.buddy), md = palMood(); left = `<div class="palme mood-${md}" title="Tap to pet">${palSprite(P.buddy, b.form, b.form ? 3 : 4)}${moodFx(md)}</div><div><small>MY BUDDY · ${ELNAME[p.el].toUpperCase()} · ${'♥'.repeat(palFrLvl(P.buddy))}</small><h3>${palName(P.buddy, b.form)}${md === 'sleepy' ? ' <span class="hsub">is sleepy</span>' : md === 'happy' ? ' <span class="hsub">is happy!</span>' : ''}</h3>${b.form < 2 ? `<div class="meter"><i style="width:${Math.min(100, (b.xp - (b.form ? EVO_AT[0] : 0)) / (EVO_AT[b.form] - (b.form ? EVO_AT[0] : 0)) * 100)}%"></i></div><p>${(m => m.length ? 'To evolve: ' + m.join(' · ') : 'Ready to evolve!')(evoMissing(b, P.buddy))}</p>` : `<p>${b.mega && !b.megaOff ? '⚡ MEGA power unlocked!' : megaReqs(P.buddy).every(r => r.ok) ? '⚡ Ready for the Mega Trial! Tap my name.' : 'Fully grown! Next goal: MEGA (tap my name)'}</p>`}</div>`; }
-  if (P.egg){
-    if (P.buddy) left += `<div class="palegg">${eggSprite(P.egg.id, 3)}<div class="meter"><i style="width:${P.egg.xp / EGG_NEED * 100}%"></i></div><small>${EGG_NEED - P.egg.xp} XP to hatch</small></div>`;
-    else left = `<div class="palme">${eggSprite(P.egg.id, 4)}</div><div><small>MY EGG · ${ELNAME[palById(P.egg.id).el].toUpperCase()}</small><h3>Hatch your first pal!</h3><div class="meter"><i style="width:${P.egg.xp / EGG_NEED * 100}%"></i></div><p>Play lessons to hatch it: ${EGG_NEED - P.egg.xp} XP to go</p></div>`;
+  const btns = el('div', 'mbtns'), add = (cls, html, f) => { const b = el('button', 'btn' + cls, html); b.onclick = f; btns.append(b); return b; };
+  const learn = () => { sfx.tap(); show('learn'); };
+  if (P.buddy){
+    const id = P.buddy, b = P.own[id], p = palById(id), md = palMood(), fl = palFrLvl(id), from = b.form ? EVO_AT[0] : 0;
+    const need = b.form < 2 ? evoMissing(b, id) : null;
+    const next = need ? (need.length ? 'To evolve: ' + need.join(' · ') : 'Ready to evolve!') : b.mega && !b.megaOff ? '⚡ MEGA power unlocked!' : megaReqs(id).every(r => r.ok) ? '⚡ Ready for the Mega Trial! Tap my name.' : 'Fully grown! Next goal: MEGA. Tap my name.';
+    c.innerHTML = `<div class="mtop"><button class="palme mood-${md}" aria-label="Pet ${esc(palName(id, b.form))}">${palSprite(id, b.form, b.form ? 3 : 4)}${moodFx(md)}</button><div class="mtxt"><small>MY BUDDY · ${ELNAME[p.el].toUpperCase()}</small><h3><button>${esc(palName(id, b.form))}</button></h3><div class="mhearts" role="img" aria-label="Friendship ${fl} of ${FR_AT.length}"><b>${'♥'.repeat(fl)}</b>${'♥'.repeat(FR_AT.length - fl)}</div>${need ? bar((b.xp - from) / (EVO_AT[b.form] - from)) : ''}<p>${next}</p></div></div>`;
+    const sp = c.querySelector('.palme'); sp.onclick = () => petPal(sp);
+    c.querySelector('h3 button').onclick = () => { sfx.tap(); palDetail(id); };
+    if (P.egg) c.append(el('div', 'megg', `${eggSprite(P.egg.id, 3)}<div>${bar(P.egg.xp / EGG_NEED)}<p>New egg: ${EGG_NEED - P.egg.xp} XP to hatch</p></div>`));
+    if (P.berries > 0) add(' go', `FEED 🍓 ${P.berries}`, e => feedPal(e.currentTarget)); else add(' go', 'GET BERRIES 🍓', learn);
+    add('', '⚽ PLAY', playPal).title = 'Costs 1 berry';
+  } else {
+    c.innerHTML = `<div class="mtop"><div class="palme">${eggSprite(P.egg.id, 4)}</div><div class="mtxt"><small>MY EGG · ${ELNAME[palById(P.egg.id).el].toUpperCase()}</small><h3>Hatch your first pal!</h3>${bar(P.egg.xp / EGG_NEED)}<p>Play lessons: ${EGG_NEED - P.egg.xp} XP to go</p></div></div>`;
+    add(' go', 'LEARN', learn);
   }
-  c.innerHTML = `<div class="palrow">${left}</div>`;
-  const sp = c.querySelector('.palme'); if (sp && P.buddy){ sp.onclick = () => petPal(sp); }
-  const nm = c.querySelector('h3'); if (nm && P.buddy){ nm.style.cursor = 'pointer'; nm.onclick = () => palDetail(P.buddy); }
-  const btns = el('div', 'palbtns');
-  if (P.buddy){ const f = el('button', 'btn' + (P.berries > 0 ? ' go' : ''), `🍓 ${P.berries || 0}`); f.title = 'Feed a berry'; f.onclick = () => feedPal(f); btns.append(f); const pl = el('button', 'btn warm', '⚽ PLAY'); pl.title = 'Costs 1 berry'; pl.onclick = playPal; btns.append(pl); }
-  const b = el('button', 'btn dark', `PALS ${Object.keys(P.own).length}/${PALS.length}`); b.onclick = palBook; btns.append(b);
+  add('', `PALS ${n}/${PALS.length}`, () => { sfx.tap(); palBook(); });
   c.append(btns);
   return c;
 }
 function palBook(){
   const P = palState();
-  openModal(`<h3>My Pixel Pals</h3><div class="sub">Learn to hatch eggs. Your buddy grows with every lesson and evolves twice. Reach today’s goal or master a unit to get a new egg.</div><div class="palgrid">${PALS.map(p => { const o = P.own[p.id]; return o ? `<button class="palslot${P.buddy === p.id ? ' on' : ''}" data-id="${p.id}">${palSprite(p.id, o.form, 3)}<b>${palName(p.id, o.form)}</b><small>${ELNAME[p.el]}${P.buddy === p.id ? ' · buddy' : ''}</small><span class="stages">${[0, 1, 2].map(f => `<i class="${f <= o.form ? 'on' : ''}"></i>`).join('')}</span></button>` : `<div class="palslot locked">${P.egg && P.egg.id === p.id ? eggSprite(p.id, 3) : '<span class="qm">?</span>'}<b>???</b><small>${P.egg && P.egg.id === p.id ? 'in your egg' : ELNAME[p.el] + ' pal'}</small></div>`; }).join('')}</div><div class="acts"><button class="btn go" data-close>DONE</button></div>`, c => {
+  openModal(`<div class="lcard"><h3>My Pixel Pals</h3><button class="iconbtn lx" data-close aria-label="Close">${icon('cross', 3)}</button><div class="sub">Learn to hatch eggs. Your buddy grows with every lesson and evolves twice. Reach today’s goal or master a unit to get a new egg.</div><div class="palgrid">${PALS.map(p => { const o = P.own[p.id]; return o ? `<button class="palslot${P.buddy === p.id ? ' on' : ''}" data-id="${p.id}">${palSprite(p.id, o.form, 3)}<b>${palName(p.id, o.form)}</b><small>${ELNAME[p.el]}${P.buddy === p.id ? ' · buddy' : ''}</small><span class="stages">${[0, 1, 2].map(f => `<i class="${f <= o.form ? 'on' : ''}"></i>`).join('')}</span></button>` : `<div class="palslot locked">${P.egg && P.egg.id === p.id ? eggSprite(p.id, 3) : '<span class="qm">?</span>'}<b>???</b><small>${P.egg && P.egg.id === p.id ? 'in your egg' : ELNAME[p.el] + ' pal'}</small></div>`; }).join('')}</div><div class="acts"><button class="btn go" data-close>DONE</button></div></div>`, c => {
     c.querySelectorAll('button.palslot').forEach(b => b.onclick = () => { sfx.tap(); palDetail(b.dataset.id); });
   });
 }
@@ -6102,7 +6133,7 @@ function petPal(sp){
 function feedPal(btn){
   const P = palState(), id = P.buddy; if (!id || !(P.berries > 0)) { fxAnim(btn, 'shake', 400); return; }
   P.berries--; addFr(id, 3);
-  const sp = document.querySelector('.palcard .palme');
+  const sp = document.querySelector('.mepal .palme');
   if (sp && !REDUCE){ const [x0, y0] = centerOf(btn), [x1, y1] = centerOf(sp); const f = el('div', 'flycoin', '<span style="font-size:26px">🍓</span>'); f.style.left = x0 + 'px'; f.style.top = y0 + 'px'; fxLayer().append(f); f.animate([{transform:'translate(0,0)'}, {transform:`translate(${(x1 - x0) / 2}px,${(y1 - y0) / 2 - 60}px)`, offset:.5}, {transform:`translate(${x1 - x0}px,${y1 - y0}px) scale(.4)`}], {duration:600, easing:'ease-in', fill:'forwards'}).onfinish = () => { f.remove(); rigAct(sp.querySelector('svg.rig'), 'eat', 1300); burstAt(sp, {n:10, cols:['#FF5A6E', '#FFD23F', '#7BD15A'], r:50}); sfx.coin(); }; }
   const o = P.own[id]; o.xp += 5; let ev = null;
   if (canEvolve(o, id)){ o.form++; ev = {type:'evolve', id, form:o.form}; }
@@ -6255,7 +6286,7 @@ function cardModal(id, form){
 /* ---------- pal detail page ---------- */
 function palDetail(id){
   const P = palState(), o = P.own[id], p = palById(id), lvl = palFrLvl(id), fr = palFr(id), nextAt = FR_AT[lvl] || null;
-  openModal(`<div class="paldet"><div class="pdl"><div class="pdtop" style="background:${ELCOL[p.el][0]}">${palSprite(id, o.form, o.form ? 4 : 5)}</div><h3>${palName(id, o.form)} <small class="hsub">${nickOf(id) ? p.names[o.form] + ' · ' : ''}${ELNAME[p.el]}</small></h3>
+  openModal(`<div class="lcard paldet"><button class="iconbtn lx" data-close aria-label="Close">${icon('cross', 3)}</button><div class="pdl"><div class="pdtop" style="background:${ELCOL[p.el][0]}">${palSprite(id, o.form, o.form ? 4 : 5)}</div><h3>${palName(id, o.form)} <small class="hsub">${nickOf(id) ? p.names[o.form] + ' · ' : ''}${ELNAME[p.el]}</small></h3>
     <div class="frrow">${[0, 1, 2, 3].map(i => `<i class="${i < lvl ? 'on' : ''}">♥</i>`).join('')}<span>Friendship ${fr}${nextAt != null ? ` · next story at ${nextAt}` : ' · all stories unlocked!'}</span></div>
     <p class="small">Pet ${palName(id, o.form)} (up to 5 times a day), feed berries 🍓 and finish lessons to grow your friendship.</p></div><div class="pdr">
     <h4 class="ah">Stories</h4><div class="stlist">${[0, 1, 2, 3].map(k => k < lvl ? `<button class="btn small" data-st="${k}">📖 Story ${k + 1}</button>` : `<button class="btn small" disabled>🔒 ${FR_AT[k]} ♥</button>`).join('')}</div>
@@ -7925,7 +7956,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 G';
+const APPV = '2026-12-30 I';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -7941,20 +7972,18 @@ async function checkUpdate(btn, note){
 }
 function renderMe(){
   const m = $('#me'); m.innerHTML = '';
-  const hub = el('div', 'hub'); m.append(hub);
-  const pc = palCard(); pc.classList.add('full'); hub.append(pc);
-  { const bc = bossCard(); if (bc) hub.append(bc); }
-  const sc = el('div', 'reviewcard', `<div><small>${icon('chest', 2)} REWARD SHOP</small><h3>Spend your K Coins</h3><p>You have ${S.coins || 0} K Coins</p></div>`);
-  { const b = el('button', 'btn go', 'OPEN'); b.onclick = () => { sfx.tap(); show('shop'); }; sc.append(b); }
-  hub.append(sc);
-  { const qc = questCard(); if (qc) hub.append(qc); }
-  const st = el('div', 'reviewcard starrows full', `<small class="sech" style="margin:0">${icon('star', 2)} MY STARS</small>` + SUBJECTS.filter(x => x.grade === curGrade()).map(x => { const ids = x.units.flatMap(u => u.skills), n = totalStars(ids), mx = ids.length * 3; return `<div class="srow"><span>${x.label}</span><div class="sbar"><i style="width:${Math.round(n / mx * 100)}%"></i></div><span>${n}/${mx}</span></div>`; }).join(''));
-  hub.append(st);
-  const g = el('button', 'grownbtn', `${icon('lock', 2)} For grown-ups`); g.id = 'grownBtn'; g.onclick = () => { sfx.tap(); openAdmin(); };
-  m.append(g);
-  const vb = el('div', 'verbox', `<span>Version 版本 ${APPV}</span>`), ub = el('button', 'btn ghost small', 'Check for update 检查更新'), un = el('p', 'small'); un.setAttribute('role', 'status');
-  ub.onclick = () => { sfx.tap(); checkUpdate(ub, un); }; vb.append(ub); m.append(vb, un);
+  const box = el('div', 'mine'), side = el('div', 'mside'), pk = el('div', 'tpicks'); m.append(box);
+  { const c = bossCard(); if (c) pk.append(c.querySelector('.btn') ? pickRow(c) : stillRow(c)); }
+  { const c = questCard(); if (c) pk.append(pickRow(c)); }
+  { const c = el('div', 'reviewcard', `<div><small>${icon('chest', 2)} REWARD SHOP</small><h3>Spend your K Coins</h3><p>You have ${S.coins || 0} K Coins</p></div>`), b = el('button', 'btn', 'OPEN'); b.onclick = () => { sfx.tap(); show('shop'); }; c.append(b); pk.append(pickRow(c)); }
+  const st = el('div', 'mstars', `<h3>${icon('star', 3)} My stars</h3>` + SUBJECTS.filter(x => x.grade === curGrade()).map(x => { const ids = x.units.flatMap(u => u.skills), n = totalStars(ids), mx = ids.length * 3; return `<div class="srow"><span>${x.label}</span><div class="meter"><i style="width:${Math.round(n / mx * 100)}%"></i></div><span>${n}/${mx}</span></div>`; }).join(''));
+  const ft = el('div', 'mfoot'), g = el('button', 'btn grownbtn', `${icon('lock', 2)} For grown-ups`), ub = el('button', 'btn', 'Check for update 检查更新'), un = el('p', '', `Version 版本 ${APPV}`);
+  g.id = 'grownBtn'; g.onclick = () => { sfx.tap(); openAdmin(); }; un.setAttribute('role', 'status');
+  ub.onclick = () => { sfx.tap(); checkUpdate(ub, un); }; ft.append(g, ub, un);
+  side.append(pk, ft); box.append(palCard(), side, st);
 }
+/* a card with nothing to press (the boss is beaten): same look, no arrow */
+function stillRow(card){ const w = el('div', 'tpick' + (card.classList.contains('won') ? ' won' : '')), g = el('div', 'tgo'); g.append(...card.children); w.append(g); return w; }
 const starHTML = n => [0, 1, 2].map(i => i < n ? icon('star', 3) : icon('star', 3, {Y:'#C9D0DC', h:'#E6EBF2'})).join('');
 function subjTabs(){
   const wrap = el('div', 'subjwrap'); 
@@ -7973,7 +8002,7 @@ const nodeIcon = id => SK[id].icon[0] === '#' ? icon(SK[id].icon.slice(1), 4, {o
 /* ================= modals ================= */
 function openModal(html, build){
   const m = $('#modal'), c = $('#mcard'); c.innerHTML = html; if (build) build(c); m.hidden = false;
-  const close = c.querySelector('[data-close]'); if (close) close.onclick = closeModal;
+  c.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
 }
 function closeModal(){ $('#modal').hidden = true; }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
@@ -8651,7 +8680,7 @@ function questCard(){
 }
 function questModal(){
   const list = ensureTasks(), D = tkDay(), P = palState(), buddy = P.buddy ? palName(P.buddy, P.own[P.buddy].form) : '';
-  openModal(`<h3>🌟 Real-world quests</h3><div class="sub">Do these away from the screen. A grown-up checks, then you get K Coins${buddy ? ` and berries for ${esc(buddy)}` : ' and berries'}. Do one on 5 days in a week for a bonus!</div><div class="qlist" id="qList"></div><div class="acts"><button class="btn dark" data-close>Close</button></div>`, c => {
+  openModal(`<div class="lcard"><h3>🌟 Real-world quests</h3><button class="iconbtn lx" data-close aria-label="Close">${icon('cross', 3)}</button><div class="sub">Do these away from the screen. A grown-up checks, then you get K Coins${buddy ? ` and berries for ${esc(buddy)}` : ' and berries'}. Do one on 5 days in a week for a bonus!</div><div class="qlist" id="qList"></div><div class="acts"><button class="btn dark" data-close>Close</button></div></div>`, c => {
     const box = c.querySelector('#qList');
     list.forEach(t => {
       const n = D.done[t.id] || 0, full = n >= tkMax(t), wait = !!D.wait[t.id] && !full;
@@ -9275,7 +9304,9 @@ function buildAnswer(q, box){
     else ch.style.setProperty('--n', len > 14 ? 1 : n === 3 ? (len <= 7 ? 3 : 1) : n >= 4 && len <= 3 ? Math.min(n, 5) : 2);
     box.append(ch);
   } else if (q.kind === 'number'){
-    const nb = el('div', 'numbox'); nb.id = 'numbox';
+    /* a sum set out in columns: the digits go straight into the boxes under it */
+    const row = !q.steps && document.querySelector('#lbody .qvis .col .ansrow'), nb = row || el('div', 'numbox'); nb.id = 'numbox';
+    if (row){ row.classList.add('numbox'); LS.cell = undefined; [...row.children].forEach((c, i) => c.onclick = () => { if (LS.demo || !$('#sheet').hidden) return; sfx.tap(); LS.cell = i; nb.right = i < row.children.length - 1; drawNum(); }); }
     const kp = el('div', 'keypad');
     [1,2,3,4,5,6,7,8,9,'del',0,'ok'].forEach(k => {
       if (k === 'ok'){ kp.append(el('span')); return; }
@@ -9284,7 +9315,7 @@ function buildAnswer(q, box){
       b.onclick = () => key(k);
       kp.append(b);
     });
-    box.append(nb, kp); drawNum();
+    if (!row) box.append(nb); box.append(kp); drawNum();
   } else {
     const slots = el('div', 'slots'); slots.id = 'slots';
     const tiles = el('div', 'tiles'); tiles.id = 'tiles';
@@ -9294,13 +9325,33 @@ function buildAnswer(q, box){
 }
 function key(k){
   const q = LS && LS.queue[LS.i]; if (!q || LS.demo || q.kind !== 'number' || !$('#sheet').hidden) return;
+  if ($('#numbox').classList.contains('ansrow')){ colKey(k); return; }
   if (k === 'del') LS.num = LS.num.slice(0, -1);
   else if (LS.num.length < 4) LS.num = (LS.num === '0' ? '' : LS.num) + k;
   sfx.tap(); drawNum(); updateCheck(); fxAnim($('#numbox'), 'sel', 200);
 }
+/* column sums: ones first, then to the left, as the tips teach. Tap another box to start there: then it goes on to the right */
+function colKey(k){
+  const nb = $('#numbox'), C = nb.cells, n = C.length, H = nb.typed; let at = LS.cell;
+  if (k === 'del'){ if (at == null || !C[at]) at = H.pop(); if (at == null) return; C[at] = ''; nb.typed = H.filter(i => i !== at); LS.cell = at; }
+  else {
+    if (at == null) return;   /* every box is full */
+    C[at] = String(k); nb.typed = H.filter(i => i !== at).concat(at);
+    const empty = d => { let i = at + d; while (i >= 0 && i < n && C[i]) i += d; return i >= 0 && i < n ? i : null; }, d = nb.right ? 1 : -1;
+    LS.cell = empty(d) ?? empty(-d);
+  }
+  const from = C.findIndex(Boolean); LS.num = from >= 0 && C.slice(from).every(Boolean) ? C.slice(from).join('') : '';   /* a gap in the middle is not an answer yet */
+  nb.num = LS.num; sfx.tap(); drawNum(); updateCheck(); if (k !== 'del') fxAnim(nb.children[at], 'sel', 200);
+}
 function drawNum(){
   const q = LS.queue[LS.i], nb = $('#numbox'); if (!nb) return;
   nb.classList.remove('no');
+  if (nb.classList.contains('ansrow')){
+    const n = nb.children.length;
+    if (!nb.cells || nb.num !== LS.num){ nb.cells = LS.num.padStart(n, ' ').slice(-n).split('').map(x => x.trim()); nb.typed = []; nb.right = false; nb.num = LS.num; LS.cell = LS.num ? null : n - 1; }
+    [...nb.children].forEach((c, i) => { c.textContent = nb.cells[i]; c.classList.toggle('full', !!nb.cells[i]); c.classList.toggle('on', i === LS.cell); });
+    return;
+  }
   nb.innerHTML = `${q.pre ? `<span class="u">${q.pre}</span>` : ''}${LS.num ? `<span>${LS.num}</span>` : '<span class="ph">?</span>'}${q.unit ? `<span class="u">${q.unit}</span>` : ''}`;
 }
 function drawOrder(){
