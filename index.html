@@ -424,15 +424,7 @@ rt{font:700 .48em/1 var(--body);color:#6A6380;letter-spacing:0}
 .shophead h2{margin:0;font:700 30px/1.05 var(--display)}
 .shophead p{margin:6px 0 0;font:700 20px/1.3 var(--display);display:flex;align-items:center;gap:8px}
 .tierh{font:400 14px/1 var(--label);color:#fff;background:var(--ink);display:inline-block;padding:6px 10px;margin:8px 4px 14px}
-.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(190px * var(--k)),1fr));gap:20px;margin-bottom:26px}
-.rcard{background:#fff;box-shadow:var(--pf), var(--drop);margin:4px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
-.rcard .remo{font-size:calc(40px * var(--k));line-height:1.1}
-.rcard b{font:700 calc(17px * var(--k))/1.25 var(--display);min-height:2.5em;display:flex;align-items:center}
 .price{display:flex;align-items:center;gap:6px;font:700 calc(20px * var(--k))/1 var(--display)}
-.need{width:100%;display:flex;flex-direction:column;gap:6px;font:700 14px/1.2 var(--display);color:var(--muted)}
-.need .nb{height:14px;background:#E6EBF2;box-shadow:var(--pf);margin:4px}
-.need .nb i{display:block;height:100%;background:var(--sun)}
-.rcard .btn{width:calc(100% - 8px)}
 .histlist{background:#fff;box-shadow:var(--pf);margin:4px;padding:6px 16px}
 .histlist div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:4px solid var(--sky2);font:700 16px/1.3 var(--display)}
 .histlist div:last-child{border-bottom:0}
@@ -771,16 +763,7 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 }
 @media (max-height:760px){ .paldet .pdtop{padding:8px} .paldet .pdtop svg{max-height:120px;width:auto} }
 
-/* shop: more rewards per row, smaller cards */
-@media (min-width:700px){ .shopgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px} }
-@media (orientation:landscape) and (min-width:880px){ #shop{max-width:1320px} .shopgrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))} }
-.rcard{padding:12px;gap:8px}
-.rcard .remo{font-size:calc(34px * var(--k))}
 @media (max-width:560px){
-  .shopgrid{grid-template-columns:1fr 1fr;gap:10px}
-  .rcard{padding:10px 8px}
-  .rcard b{font-size:15px}
-  .rcard .btn{min-height:48px;font-size:17px}
   .shophead{padding:12px;gap:10px;margin-bottom:16px}
   .shophead h2{font-size:24px}
 }
@@ -817,7 +800,6 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
   .gtabs{margin-bottom:10px}
 }
 
-.rcard .btn{margin-top:auto}
 /* ===================== 练字本 ===================== */
 .cbov{position:fixed;inset:0;z-index:85;background:#E9F4FF var(--clouds) 0 0/640px 360px repeat;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 .cbbar{display:flex;align-items:center;gap:12px;padding:10px max(16px, env(safe-area-inset-left));max-width:1100px;width:100%;margin:0 auto}
@@ -1837,6 +1819,52 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .mepal{padding:12px 16px;gap:12px} .mtop .palme svg{width:80px}
 }
 @media (max-height:699px) and (min-width:600px) and (max-width:899px){ .mepal .megg{display:none} }
+/* ---------- Reward shop: my coins and the closest reward on top, every reward as one row to press ---------- */
+#shop{padding-top:16px}
+.shp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.shtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 16px;margin:4px;padding:16px;background:#FFF8DD;box-shadow:var(--pf), var(--drop)}
+.shtop .kibi{width:64px;height:auto}
+.shtop h2{margin:0;font:700 var(--t-body)/1.2 var(--display)}
+.shtop .shcoin{display:flex;align-items:center;gap:8px;margin-top:4px;font:700 var(--t-title)/1 var(--display)}
+.shtop .btn{align-self:start;min-height:44px;margin:4px;padding:8px 12px 12px;font-size:var(--t-body)}
+.shgoal{grid-column:1 / -1;display:grid;gap:8px;font:700 var(--t-body)/1.3 var(--body)}
+.shbar{height:12px;margin:4px;background:#fff;box-shadow:var(--pf)} .shbar i{display:block;height:100%;background:var(--sun)}
+.shgrp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.shgrp h3{margin:8px 4px 0;font:700 var(--t-button)/1.2 var(--display)}
+.rrw{display:flex;align-items:center;gap:12px;min-height:80px;margin:4px;padding:12px 16px;text-align:left;background:#fff;box-shadow:var(--pf), var(--drop)}
+button.rrw:active{transform:translateY(2px)}
+.rrw .remo{flex:none;width:40px;font-size:var(--t-title);line-height:1.2;text-align:center}
+.rrw > div:nth-child(2){flex:1;min-width:0}
+.rrw b{display:block;font:700 var(--t-body)/1.25 var(--display)}
+.rrw small{display:block;margin-top:4px;font:700 var(--t-note)/1.2 var(--body);color:var(--muted)}
+.rrw .shbar{height:8px;margin:8px 4px 4px}
+.rrw .price{flex:none;font-size:var(--t-button)}
+.rrw .get{flex:none;padding:8px;background:#2E7F34;color:#fff;font:700 var(--t-note)/1 var(--display);box-shadow:var(--pf)}
+.rrw .right{flex:none;display:grid;gap:12px;justify-items:end}
+.rrw.wait{background:#EDF0F5;box-shadow:var(--pf)}
+.shlist{margin:4px;padding:4px 16px;background:#fff;box-shadow:var(--pf), var(--drop)}
+.shlist > *{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 0;border-bottom:4px solid var(--sky2);background:none;text-align:left;font:700 var(--t-body)/1.3 var(--body)}
+.shlist > :last-child{border-bottom:0}
+.shlist span:last-child{flex:none;color:var(--muted)} .shlist .plus{color:#2E7F34 !important}
+.shempty{margin:4px;padding:16px;background:#fff;box-shadow:var(--pf);font:700 var(--t-body)/1.4 var(--body)}
+.shask{display:grid;gap:12px;justify-items:center;text-align:center} .shask > *{margin:0 !important}
+.shask .remo{font-size:var(--t-hero);line-height:1.2}
+.shask h3{font-size:var(--t-question)} .shask .sub{font-size:var(--t-body)}
+.shask .acts{width:100%;gap:12px} .mcard .shask .acts .btn{flex:1 1 220px;min-height:56px;margin:4px;font-size:var(--t-body);background-color:#fff;color:var(--ink);text-shadow:none}
+.mcard .shask .acts .btn.go{min-height:64px;font-size:var(--t-button);background-color:#2E7F34;color:#fff}
+@media (min-width:600px){
+  .shp{gap:24px} .shtop{padding:24px} .shtop .kibi{width:88px} .shtop .shcoin{font-size:var(--t-answer)}
+  .shgrp{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} .shgrp h3{grid-column:1 / -1}
+  .shgrp > .rrw:last-child:nth-child(even){grid-column:1 / -1}   /* the title is child 1: an even last card would sit alone */
+}
+@media (min-width:900px){
+  .shtop{grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr) auto} .shgoal{grid-column:auto;order:1} .shtop .btn{order:2}
+  .shp > .sh2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start} .sh2 .shgrp{grid-template-columns:minmax(0,1fr)}
+}
+.sh2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (max-width:899px){ .sh2 .shgrp{grid-template-columns:minmax(0,1fr)} }
+@media (max-height:699px){ #shop{padding-top:12px} .shp{gap:16px} .shtop{padding:12px 16px} .shtop .kibi{width:48px} .shtop .shcoin{font-size:var(--t-title)} }
+@media (max-height:699px) and (min-width:600px){ .shtop{grid-template-columns:auto minmax(0,1fr) minmax(0,1.6fr) auto} .shgoal{grid-column:auto;order:1} .shtop .btn{order:2} }   /* phone on its side: the goal beside the coins, so rewards show */
 </style>
 
 </head>
@@ -7956,7 +7984,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 J';
+const APPV = '2026-12-30 K';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8123,41 +8151,38 @@ function askPin(title, onOK, setMode){
 /* ---------- the child's shop ---------- */
 function renderShop(){
   const m = $('#shop'); m.innerHTML = '';
-  const coins = S.coins || 0;
-  const head = el('div', 'shophead', `${kibi('wow', {scale:4})}<div><h2>Reward Shop</h2><p>You have ${icon('kcoin', 3)} <span>${coins} K Coins</span></p></div>`);
-  const back = el('button', 'btn', '◀ Back'); back.style.marginLeft = 'auto'; back.onclick = () => show('me');
-  head.append(back); m.append(head);
-  const items = shopItems(false);
-  if (!items.length) m.append(el('div', 'lvlup', 'No rewards yet. Ask a grown-up to add some.'));
+  const coins = S.coins || 0, items = shopItems(false), box = el('div', 'shp'); m.append(box);
+  const can = items.filter(x => x.p <= coins).length, next = items.filter(x => x.p > coins).sort((a, b) => a.p - b.p)[0];
+  const bar = p => `<div class="shbar"><i style="width:${Math.floor(coins / p * 100)}%"></i></div>`;
+  const goal = [can ? `You can get ${can} ${can === 1 ? 'reward' : 'rewards'} now!` : '', next ? `${next.p - coins} more for: ${esc(next.e)} ${esc(next.n)}` : ''].filter(Boolean);
+  const head = el('div', 'shtop', `${kibi('wow', {scale:4})}<div><h2>Reward Shop</h2><div class="shcoin">${icon('kcoin', 5)}<span>${coins}</span></div></div>`), back = el('button', 'btn', '◀ Back');
+  back.onclick = () => { sfx.tap(); show('me'); }; head.append(back);
+  if (goal.length){ const g = el('div', 'shgoal', goal.map(x => `<span>${x}</span>`).join('') + (next ? bar(next.p) : '')); head.append(g); }
+  box.append(head);
+  const group = (title, ...kids) => { const g = el('section', 'shgrp', `<h3>${title}</h3>`); g.append(...kids); return g; };
+  if (!items.length) box.append(el('div', 'shempty', 'No rewards yet. Ask a grown-up to add some.'));
   TIERS.forEach((tn, t) => {
-    const its = items.filter(x => x.t === t).sort((a, b) => a.p - b.p);
-    if (!its.length) return;
-    m.append(el('div', 'tierh', tn.toUpperCase()));
-    const grid = el('div', 'shopgrid');
-    its.forEach(it => {
-      const card = el('div', 'rcard', `<div class="remo">${esc(it.e)}</div><b>${esc(it.n)}</b><div class="price">${icon('kcoin', 3)}${it.p}</div>`);
-      if (coins >= it.p){ const b = el('button', 'btn go', 'GET IT'); b.onclick = () => redeem(it); card.append(b); }
-      else card.append(el('div', 'need', `<div class="nb"><i style="width:${Math.floor(coins / it.p * 100)}%"></i></div>Need ${it.p - coins} more`));
-      grid.append(card);
-    });
-    m.append(grid);
+    const its = items.filter(x => x.t === t).sort((a, b) => a.p - b.p); if (!its.length) return;
+    box.append(group(tn, ...its.map(it => {
+      const ok = coins >= it.p, price = `<span class="price">${icon('kcoin', 3)}${it.p}</span>`;
+      const c = el(ok ? 'button' : 'div', 'rrw' + (ok ? ' rgo' : ' wait'), `<div class="remo">${esc(it.e)}</div><div><b>${esc(it.n)}</b>${ok ? '' : `<small>${it.p - coins} more to go</small>${bar(it.p)}`}</div>${ok ? `<div class="right">${price}<span class="get">GET IT</span></div>` : price}`);
+      if (ok) c.onclick = () => { sfx.tap(); redeem(it); };
+      return c;
+    })));
   });
-  const tasks = ensureTasks();
-  m.append(el('div', 'tierh', 'MORE WAYS TO EARN K COINS'));
-  m.append(el('div', 'histlist', `<div><span style="color:inherit">🧮 Finish a maths lesson</span><span class="plus">+10 or more</span></div>` + tasks.map(t => `<div><span style="color:inherit">${esc(t.e)} ${esc(t.n)}</span><span class="plus">+${t.v}</span></div>`).join('') + '<div><span style="color:inherit">Finished one? Tap Real-world quests on the Me page!</span><span></span></div>'));
-  m.append(el('div', '', '<div style="height:20px"></div>'));
+  const two = el('div', 'sh2'), earn = el('div', 'shlist', '<div><span>🧮 Finish a maths lesson</span><span class="plus">+10 or more</span></div>' + ensureTasks().map(t => `<div><span>${esc(t.e)} ${esc(t.n)}</span><span class="plus">+${t.v}</span></div>`).join(''));
+  if (ensureTasks().length){ const q = el('button', '', '<span>🌟 Did one? Open Real-world quests</span><span aria-hidden="true">▶</span>'); q.onclick = () => { sfx.tap(); questModal(); }; earn.append(q); }
+  two.append(group('More ways to earn K Coins', earn));
   const hist = (S.redeemed || []).filter(h => !h.refunded).slice(0, 10);
-  if (hist.length){
-    m.append(el('div', 'tierh', 'REWARDS YOU GOT'));
-    m.append(el('div', 'histlist', hist.map(h => `<div><span style="color:inherit">${esc(h.e || '🎁')} ${esc(h.n)}</span><span>${fmtDate(h.d)}</span></div>`).join('')));
-  }
+  if (hist.length) two.append(group('Rewards you got', el('div', 'shlist', hist.map(h => `<div><span>${esc(h.e || '🎁')} ${esc(h.n)}</span><span>${fmtDate(h.d)}</span></div>`).join(''))));
+  box.append(two);
 }
 function redeem(it){
   if (!S.pin){
-    openModal(`<h3>Almost!</h3><div class="sub">Ask a grown-up to set a secret code first. They can do it with the For grown-ups button on the Me page.</div><div class="acts"><button class="btn dark" data-close>OK</button></div>`);
+    openModal(`<div class="shask"><h3>Almost!</h3><div class="sub">Ask a grown-up to set a secret code first. They can do it with the For grown-ups button on the Me page.</div><div class="acts"><button class="btn go" data-close>OK</button></div></div>`);
     return;
   }
-  openModal(`<h3>${esc(it.e)} ${esc(it.n)}</h3><div class="sub">This costs ${it.p} K Coins. You have ${S.coins} K Coins.</div><div class="acts"><button class="btn ghost" data-close>Not now</button><button class="btn go" id="yesBtn">ASK A GROWN-UP</button></div>`, c => {
+  openModal(`<div class="shask"><div class="remo">${esc(it.e)}</div><h3>${esc(it.n)}</h3><div class="sub">It costs ${it.p} K Coins. You will have ${S.coins - it.p} left.</div><div class="acts"><button class="btn go" id="yesBtn">ASK A GROWN-UP</button><button class="btn" data-close>Not now</button></div></div>`, c => {
     c.querySelector('#yesBtn').onclick = () => askPin('Grown-up, please check', () => {
       if ((S.coins || 0) < it.p) return;
       S.coins -= it.p;
@@ -8166,7 +8191,7 @@ function redeem(it){
       S.redeemed = S.redeemed.slice(0, 100);
       logCoins(-it.p, `Reward: ${it.n}`);
       save(); sfx.win(); confetti(); renderShop(); renderStats(); fxAnim($('#coinN').closest('.stat'), 'bump', 400); fxAnim($('#shopBtn'), 'bump', 400);
-      openModal(`<div style="display:flex;justify-content:center">${kibi('happy', {scale:5})}</div><h3 style="text-align:center">Yay! You got it!</h3><div class="sub" style="text-align:center;font-size:20px">${esc(it.e)} ${esc(it.n)}</div><div class="acts"><button class="btn go" data-close>HOORAY</button></div>`);
+      openModal(`<div class="shask">${kibi('happy', {scale:5})}<h3>Yay! You got it!</h3><div class="sub">${esc(it.e)} ${esc(it.n)}</div><div class="acts"><button class="btn go" data-close>HOORAY</button></div></div>`);
     });
   });
 }
