@@ -390,9 +390,6 @@ rt{font:700 .48em/1 var(--body);color:#6A6380;letter-spacing:0}
 }
 @media (min-width:1000px) and (orientation:landscape){
   :root{--k:1.2}
-  .qgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
-  .qgrid.solo{grid-template-columns:1fr}
-  .lbody{padding-top:8px}
 }
 @media (max-width:940px){
   .goal span{display:none}
@@ -799,13 +796,6 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 
 /* lesson: landscape tablets/phones with limited height -> number pad in 2 rows of 6 */
 @media (orientation:landscape) and (max-height:900px) and (min-width:640px){
-  .keypad:not(.pinpad){grid-template-columns:repeat(6,minmax(0,calc(64px * var(--k))));gap:8px;width:100%;justify-content:center}
-  .keypad:not(.pinpad) button{height:calc(54px * var(--k));font-size:calc(26px * var(--k));margin:3px}
-  .keypad:not(.pinpad) > span{display:none}
-  .keypad:not(.pinpad) .del{order:1}
-  .numbox{height:calc(60px * var(--k))}
-  .q{gap:12px}
-  .qhead .kibi{width:calc(56px * var(--k))}
   .arena{padding:4px 10px}
   .arena svg{max-height:60px;width:auto}
   .ltop{padding-bottom:6px}
@@ -815,8 +805,6 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 /* pictures: never taller than the space we have */
 @media (max-height:760px){
   .qvis svg{max-height:30dvh;max-width:100%}
-  .choices{gap:10px}
-  .choice{min-height:calc(56px * var(--k));padding:8px 12px 10px;font-size:calc(22px * var(--k))}
   .arena svg{max-height:52px;width:auto}
   .arena{padding:4px 8px}
   .arena .ar-mid b{font-size:15px}
@@ -1389,27 +1377,7 @@ button,.node,.choice,.tile,.slot,.stab{touch-action:manipulation;-webkit-tap-hig
 @media (min-width:600px) and (max-width:739px){ :root{--k:1.12} .page{padding-top:18px} }
 /* short screens: Duo outer, iPhone in the Claude app, phones with toolbars */
 @media (max-height:760px){
-  .ltop{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
-  .pbar{height:20px}
-  .lbody{padding-top:2px;padding-bottom:12px}
-  .q{gap:10px}
-  .qhead .kibi{width:calc(52px * var(--k))}
-  .qgrid{gap:12px}
-  .qans{gap:10px}
-  .keypad{gap:6px}
-  .keypad button{height:calc(50px * var(--k))}
-  .numbox{height:calc(58px * var(--k))}
-  .lfoot{padding-top:16px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-  .lfoot .btn{min-height:54px}
-  .sheet{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-  .sheet h3{font-size:24px}
-  .sheet h3 .kibi{width:44px}
   .rt span{font-size:24px;padding:10px 4px}
-}
-/* any landscape wider than ~640: put the picture beside the answers (Duo inner landscape, Duo outer landscape, iPad) */
-@media (orientation:landscape) and (min-width:640px){
-  .qgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
-  .qgrid.solo{grid-template-columns:1fr}
 }
 /* tablets/foldables in landscape that are short (Duo inner landscape ~890x626) */
 @media (orientation:landscape) and (min-width:740px) and (max-height:700px){ :root{--k:1.05} }
@@ -1421,47 +1389,16 @@ button,.node,.choice,.tile,.slot,.stab{touch-action:manipulation;-webkit-tap-hig
   .bar-in{padding-left:max(10px, env(safe-area-inset-left));padding-right:max(10px, env(safe-area-inset-right))}
   .brand .kibi{width:36px}
 }
-/* number pad in two rows on portrait phones / Duo, so the question, picture and keys fit without scrolling */
-@media (orientation:portrait) and (max-height:920px){
-  .keypad{grid-template-columns:repeat(6,minmax(0,calc(58px * var(--k))));gap:6px;width:100%;justify-content:center}
-  .keypad button{height:calc(52px * var(--k));font-size:calc(26px * var(--k));margin:3px}
-  .keypad > span{display:none}
-  .keypad .del{order:1}
-  .numbox{height:calc(58px * var(--k));font-size:calc(36px * var(--k))}
-  .prompt{padding:8px 10px 8px 14px}
-  .say{width:42px;height:42px}
-  .panel{padding:12px}
-}
+@media (orientation:portrait) and (max-height:920px){ .panel{padding:12px} }
 /* phone landscape: very short */
 @media (orientation:landscape) and (max-height:500px){
   :root{--k:.85}
   .bar-in{padding-top:6px;padding-bottom:12px}
   .page{padding-top:12px}
-  .qhead .kibi{display:none}
-  .q{gap:8px;justify-content:flex-start}
-  .qgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
-  .qgrid.solo{grid-template-columns:1fr}
-  .keypad{grid-template-columns:repeat(6,minmax(0,calc(56px * var(--k))));gap:4px;justify-content:center}
-  .keypad button{height:calc(46px * var(--k));font-size:calc(24px * var(--k));margin:2px}
-  .keypad > span{display:none}
-  .keypad .del{order:1}
-  .numbox{height:calc(52px * var(--k));font-size:calc(32px * var(--k))}
   .ltop{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
   .pbar{height:16px}
   .iconbtn{width:40px;height:40px}
-  .prompt{padding:6px 8px 6px 12px}
-  .prompt p{font-size:calc(20px * var(--k))}
-  .say{width:38px;height:38px}
   .panel{padding:10px}
-  .qans{gap:8px}
-  .lbody{padding-bottom:8px}
-  .lfoot{padding-top:12px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-  .lfoot .btn{min-height:46px;font-size:18px}
-  .sheet{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-  .sheet-in{gap:6px}
-  .sheet h3{font-size:20px}
-  .sheet h3 .kibi{width:34px}
-  .sheet p{font-size:15px}
   .splash .sk .kibi{width:80px}
   .mcard{max-height:calc(100dvh - 16px);padding:14px}
 }
@@ -1618,6 +1555,177 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 @media (max-height:699px){ .prac{--tt:var(--t-question);gap:16px} .prac .pbest{display:flex;align-items:stretch} }
 @media (max-height:699px) and (min-width:600px){ .prac .pbest{align-items:center} .pbest .pact{width:200px} }
+/* ---------- answering: question, picture and answers together; one place for CHECK, TRY AGAIN and CONTINUE ---------- */
+.lesson{--tq:var(--t-button);--tc:var(--t-question)}
+.lesson .ltop{gap:12px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+.lesson .ltop .iconbtn{width:44px;height:44px;margin:4px}
+.lesson .pbar{height:16px}
+.lesson .lbody{padding-top:4px;padding-bottom:12px}
+.q{gap:12px;justify-content:flex-start}
+.q::before{content:"";flex:none;height:var(--lead, 0px);margin-bottom:-12px}   /* set by settle(): the block sits a little above the middle and does not jump when a hint opens */
+.qhead{position:sticky;top:0;z-index:3;gap:12px}
+.q.tallq .qhead{position:static}
+.qhead .kibi{width:56px;margin-top:4px}
+.prompt{padding:12px;gap:12px;align-items:center;min-height:68px}
+.prompt p{font:700 var(--tq)/1.35 var(--display)}
+.prompt .say{width:44px;height:44px;margin:4px;font-size:var(--t-button)}
+.qgrid{gap:12px;grid-template-columns:minmax(0,1fr)}
+.qans{gap:12px}
+.lesson .modetag{margin:4px;padding:4px 8px;font-size:var(--t-note)}
+.lesson .skipdemo{min-height:44px;padding:8px 12px;margin:4px;font-size:var(--t-body)}
+.lesson rt{font-size:max(11px, .48em)}
+.choices{display:grid;grid-template-columns:repeat(var(--n, 2),minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto}
+.choices.pics{display:flex}
+.lesson .choices.pics .choice{min-width:88px}
+.lesson .choice{position:relative;min-width:0;min-height:64px;padding:8px 12px 12px;font-size:var(--tc)}
+.lesson .choice.txt{font-size:var(--tq)}
+.lesson .choice.big{font-size:var(--t-title)}
+.lesson .choice.zh{font-size:var(--tc)}
+.lesson .choice.zh.big{font-size:var(--t-answer)}
+.lesson .choice .frac{font-size:var(--tc)}
+/* right and wrong: a mark on the answer itself, not only a colour */
+.lesson .choice[aria-pressed="true"]{box-shadow:0 -4px 0 0 #1D4FB0, 0 4px 0 0 #1D4FB0, -4px 0 0 0 #1D4FB0, 4px 0 0 0 #1D4FB0, inset 0 0 0 4px #1D4FB0}
+.lesson .choice.yes,.lesson .numbox.yes{color:var(--ink)}
+.lesson .choice.yes{box-shadow:0 -4px 0 0 #2E7F34, 0 4px 0 0 #2E7F34, -4px 0 0 0 #2E7F34, 4px 0 0 0 #2E7F34, inset 0 0 0 4px #2E7F34}
+.lesson .choice.no{opacity:1;background-color:#D9DCE3;color:#5B5670;transform:none}
+.lesson .choice.no > *{opacity:.5}
+.choice.yes::after,.choice.no::after,.numbox.yes::after,.numbox.no::after,.slots.yes::after,.slots.no::after{content:"✓";position:absolute;right:-8px;top:-8px;z-index:1;width:28px;height:28px;display:grid;place-items:center;background:#2E7F34;color:#fff;font:700 var(--t-button)/1 var(--body);text-decoration:none;box-shadow:0 0 0 4px var(--ink)}
+.choice.no::after,.numbox.no::after,.slots.no::after{content:"✕";background:#5B5670}
+.numbox,.slots{position:relative}
+.lesson .numbox{height:64px;min-width:200px;font-size:var(--t-answer)}
+.lesson .numbox .ph{color:#6A6380}
+.lesson .numbox .u{font-size:var(--tc)}
+.lesson .numbox.no{background:#D9DCE3;color:#5B5670;text-decoration:line-through}
+.lesson .keypad{grid-template-columns:repeat(6,minmax(52px,1fr));gap:8px;width:100%;max-width:640px}   /* two rows on every screen, so no key hides below */
+.lesson .keypad button{height:56px;margin:4px;font-size:var(--t-question)}
+.lesson .keypad > span{display:none}
+.lesson .keypad .del{order:1}
+.lesson .slots,.lesson .tiles{gap:12px 8px}
+.lesson .slots{padding-bottom:12px;min-height:0}
+.lesson .slots.no .slot{background:#D9DCE3;color:#5B5670;text-decoration:line-through;box-shadow:inset 0 0 0 4px #8E8E98}
+.lesson .slots.yes .slot{background:var(--goodbg);color:var(--ink);box-shadow:0 0 0 4px #2E7F34}
+.lesson .qans.demo .keypad{display:none}   /* Kibi answers here, so the room goes to the steps */
+.lesson .slot,.lesson .tile{width:72px;height:56px;margin:4px;font-size:var(--tc)}
+.lesson .slot.long,.lesson .tile.long{width:auto;min-width:64px;padding:0 12px;font-size:var(--tq)}
+.lesson .slot.long.zh,.lesson .tile.long.zh{height:64px;font-size:var(--tc)}
+.lesson .stepbox{gap:8px}
+.lesson .stp{padding:8px 12px;margin:4px;font-size:var(--t-body)}
+.lesson .stp small{font-size:var(--t-label)}
+.lesson .stp.done{padding:4px 12px;font-size:var(--t-body)}
+.lesson .stp.done small{display:none}
+.lesson .skslot{min-height:44px;flex-direction:row;gap:12px;padding:12px 16px;outline-offset:-8px}
+.lesson .skslot .skic{font-size:var(--t-question)}
+.lesson .skslot b{font-size:var(--t-button)}
+.lesson .skslot small{display:none}
+.lesson .skslot.has{padding:8px}
+/* no room: the drawing button shrinks to a pencil beside the answer box */
+.q.skmini .qgrid{grid-template-columns:minmax(64px,auto) minmax(0,1fr);align-items:center}
+.q.skmini .qans{display:contents}
+.q.skmini .keypad{grid-column:1 / -1;margin:0 auto}
+.q.skmini .numbox{min-width:0}
+.q.skmini .skslot{width:64px;padding:8px}
+.q.skmini .skslot b,.q.skmini .skslot small{display:none}
+.q.skmini .skslot.has img{max-height:40px}
+.lesson .hintbox{width:calc(100% - 8px);max-width:640px;margin:4px auto;padding:12px;gap:8px}
+.lesson .hintbox .ht{gap:12px;font-size:var(--t-body)}
+.lesson:has(#sheet:not([hidden])) .hintbox{display:none}   /* the panel below already says the hint */
+.lesson .lfoot:not(.rfoot){padding-top:20px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.lfoot-in{gap:12px}
+.lesson .lfoot .btn,.lesson .sheet .btn{min-height:64px;margin:4px;font-size:var(--t-button)}
+.lesson .btn.go{background-color:#2E7F34}
+.lesson .btn.warm{color:var(--ink);text-shadow:none}
+.lesson .lfoot #checkBtn:disabled{opacity:1;background-color:#C9CCD3;color:#4F4862;text-shadow:none}
+/* the panel after an answer takes its own room, so it never lies over the question */
+.lesson .sheet{position:relative;flex:none;display:flex;max-height:64dvh;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.lesson .sheet[hidden]{display:none}
+.qvis[style*="--vmax"] svg{max-height:var(--vmax);max-width:100%}
+.sheet-in{width:100%;min-height:0;gap:8px}
+.lesson .sheet h3{flex:none;font-size:var(--t-question);color:var(--ink);gap:12px}
+.lesson .sheet h3 .kibi{width:44px}
+.lesson .sheet p{font-size:var(--t-body)}
+.sheet-in > p{flex:0 1 auto;min-height:0;overflow:auto}
+.sheet-in > .row{flex:none}
+.lesson .teachbox{max-height:none;overflow:visible;gap:8px;margin-top:8px}
+.lesson .tstep{gap:12px;padding:8px 12px;margin:4px}
+.lesson .tstep > b{font-size:var(--t-body)}
+.lesson .tstep.ans > b{background:#2E7F34}
+@media (min-width:600px){
+  .lesson{--tq:var(--t-question)}
+  .lesson .hintbox .ht,.lesson .sheet p,.lesson .stp{font-size:var(--t-button)}
+}
+@media (min-width:600px) and (min-height:700px){   /* tablets: use the room */
+  .lesson{--tc:var(--t-title)}
+  .q,.qgrid,.qans{gap:24px}
+  .q::before{margin-bottom:-24px}
+  .q.shortq .prompt p{font-size:var(--t-title)}
+  .qhead .kibi{width:88px}
+  .prompt{padding:16px;min-height:88px}
+  .choices{gap:16px}
+  .lesson .choice{min-height:88px}
+  .lesson .choice.big,.lesson .choice.zh.big{font-size:var(--t-answer)}
+  .lesson .numbox{height:88px;min-width:240px}
+  .lesson .keypad{gap:12px}
+  .lesson .keypad button{height:64px;font-size:var(--t-title)}
+  .lesson .slot,.lesson .tile{width:88px;height:64px}
+  .lesson .slot.long,.lesson .tile.long{width:auto;min-width:88px;padding:0 16px}
+  .lesson .slot.long.zh,.lesson .tile.long.zh{height:80px}
+  .lesson .pbar{height:24px}
+  .lesson .skslot{min-height:88px}
+  .lesson .sheet h3{font-size:var(--t-title)} .lesson .sheet h3 .kibi{width:56px}
+}
+@media (min-width:900px),(min-width:600px) and (max-height:699px){   /* picture beside the answers */
+  .qgrid:not(.solo){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;column-gap:16px}
+}
+@media (min-width:600px) and (max-width:899px) and (max-height:699px){ .qgrid:not(.solo),.q:has(.qgrid:not(.solo)){--cols:minmax(0,1fr) minmax(372px,1fr)} .qgrid:not(.solo){grid-template-columns:var(--cols)} }
+@media (max-height:699px){
+  .q,.qgrid,.qans{gap:8px}
+  .q::before{margin-bottom:-8px}
+  .qhead .kibi{display:none}
+  .prompt::before{display:none}
+  .prompt{padding:8px 12px;min-height:60px}
+  .lesson .choice{min-height:56px}
+  .lesson .numbox{height:56px;font-size:var(--t-title)}
+  .lesson .keypad button{height:48px}
+  .lesson .lfoot .btn,.lesson .sheet .btn{min-height:56px}
+  .lesson .lfoot:not(.rfoot){padding-top:16px}
+  .lesson .lfoot:not(.rfoot),.lesson .sheet{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .lesson .panel{padding:8px;gap:8px}
+}
+@media (max-height:499px) and (min-width:600px){   /* phone on its side */
+  .lesson{--tq:var(--t-button)}
+  .lesson .ltop{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:0}
+  .lesson .lbody{padding-bottom:4px}
+  .lesson .keypad button{height:44px}
+  .lesson .keypad{gap:4px 8px}
+  .lesson .choice{min-height:44px;padding:4px 12px 8px}
+  .lesson .choice.zh{padding-top:8px}
+  .choices{gap:8px}
+  .lesson .numbox{height:48px}
+  .prompt{min-height:52px;padding:4px 12px}
+  .lesson .prompt .say{margin:0 4px}
+  .lesson .modetag{margin:0 4px;padding:4px 8px}
+  .lesson .slot,.lesson .tile,.lesson .slot.long,.lesson .tile.long{height:44px}
+  .lesson .slot.long.zh,.lesson .tile.long.zh{height:56px}
+  .lesson .slots{padding-bottom:8px;gap:4px}
+  .lesson .tiles{gap:4px}
+  .lesson .hintbox .ht,.lesson .sheet p,.lesson .stp{font-size:var(--t-body)}
+  .lesson .lfoot:not(.rfoot){padding-top:16px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .lesson .lfoot .btn,.lesson .sheet .btn{min-height:44px;padding:8px 16px 12px}
+  .lesson .sheet{padding-top:8px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .q:has(.qgrid:not(.solo)){display:grid;grid-template-columns:var(--cols, minmax(0,1fr) minmax(0,1fr));grid-auto-rows:auto;gap:4px 16px;align-content:start}   /* question over the picture on the left, answers on the right */
+  .q:has(.qgrid:not(.solo))::before{grid-column:1 / -1;margin:0 0 -4px}
+  .q:has(.qgrid:not(.solo)) > *{grid-column:1}
+  .q:has(.qgrid:not(.solo)) > .modetag,.q:has(.qgrid:not(.solo)) > .arena{grid-column:1 / -1}
+  .q:has(.qgrid:not(.solo)) > .qgrid{display:contents}
+  .q:has(.qgrid:not(.solo)) .qvis{grid-column:1}
+  .q:has(.qgrid:not(.solo)) .qans{grid-column:2;grid-row:2 / span 2;align-self:start}
+  .q:has(.qgrid:not(.solo)):has(> .modetag) .qans,.q:has(.qgrid:not(.solo)):has(> .arena) .qans{grid-row:3 / span 2}
+  .q:has(.qgrid:not(.solo)) > .hintbox{grid-column:1 / -1}
+  .sheet-in{display:grid;grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto minmax(0,1fr);gap:4px 16px}
+  .sheet-in > .row{grid-column:2;grid-row:1 / span 2;align-content:end}
+  .sheet-in > .row .btn{flex:1 1 100%}
+  .lesson .sheet h3{font-size:var(--t-button)} .lesson .sheet h3 .kibi{width:32px}
+}
 </style>
 
 </head>
@@ -3687,7 +3795,7 @@ function showDemo(){
   const nudge = e => { if (!LS || !LS.demo) return; e.preventDefault(); e.stopPropagation(); fxAnim($('#checkBtn'), 'bump', 400); fxAnim(tag, 'shake', 450); };
   qa.addEventListener('click', nudge, true); qa.addEventListener('touchend', nudge, {capture:true, passive:false});
   $('#hintBtn').hidden = true;
-  const b = $('#checkBtn'); b.disabled = false; b.textContent = 'NEXT STEP ▶'; b.classList.add('pulse');
+  const b = $('#checkBtn'); b.disabled = false; b.textContent = 'NEXT STEP ▶'; b.classList.add('pulse'); settle(true);
 }
 function demoStep(){
   const q = LS.queue[LS.i], D = LS.demo, hb = $('#hintbox');
@@ -3702,7 +3810,7 @@ function demoStep(){
     const raw = q.hints[D.step], helper = (typeof raw === 'object' && raw.helper) || (q.helper && D.step >= 1 ? q.helper : '');
     if (helper) hb.append(el('div', 'helper', helper));
     speak((q.hintSay && q.hintSay[D.step]) || ht(raw), q.lang);
-    D.step++;
+    D.step++; settle();
     hb.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'nearest'});
     return;
   }
@@ -3712,7 +3820,7 @@ function demoStep(){
     else { LS.order = q.answer.map(a => q.tiles.indexOf(a)); drawOrder(); }
     hb.append(el('div', 'ht good', `<span>${icon('check', 2, {W:'#4E9F2F'})}</span><div><b>${q.lang === 'zh' ? '答案：' : 'So the answer is:'}</b> ${q.explain}</div>`));
     speak(q.explain, q.lang);
-    D.step++;
+    D.step++; settle(); hb.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'end'});
     $('#checkBtn').textContent = 'TRY ONE TOGETHER';
     return;
   }
@@ -7247,7 +7355,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 C';
+const APPV = '2026-12-30 D';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8376,6 +8484,25 @@ function progress(){
   if (grew){ fxAnim($('.pbar'), 'shine', 800); if (LS.combo >= 2) fxAnim($('#combo'), 'bump', 300); }
 }
 
+/* where the question block starts, and how big the picture may be, so that question, picture, answers and CHECK are all in view */
+function settle(fresh){
+  const lb = $('#lbody'), q = lb.querySelector('.q'); if (!q || $('#lesson').hidden) return;
+  const v = q.querySelector('.qvis'), H = () => { const c = getComputedStyle(lb); return lb.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom); };
+  const need = () => { let b = 0; [...q.children, ...q.querySelectorAll('.qvis, .qans, .numbox, .keypad')].forEach(e => { if (e.offsetHeight) b = Math.max(b, e.offsetTop + e.offsetHeight); }); return b - q.offsetTop + 4; };
+  if (fresh !== true && !q.dataset.lead) return;
+  q.style.setProperty('--lead', '0px'); v.style.removeProperty('--k'); v.style.removeProperty('--vmax');
+  if (v.firstElementChild) v.firstElementChild.style.zoom = '';
+  const pn = v.querySelector('.panel'), wide = () => pn && pn.scrollWidth > pn.clientWidth + 1;
+  if (v.firstElementChild && !v.querySelector('.skslot')) for (let k = parseFloat(getComputedStyle(q).getPropertyValue('--k')) || 1, i = 0; (need() > H() || wide()) && k > .6 && i < 12; i++){ k -= .1; v.style.setProperty('--k', k.toFixed(2)); }
+  if (v.querySelector('svg')) for (let m = Math.round(lb.clientHeight * .6); need() > H() && m >= 96; m -= 12) v.style.setProperty('--vmax', m + 'px');
+  for (let z = .95; pn && need() > H() && z >= .75; z -= .05) pn.style.zoom = z;
+  q.classList.toggle('skmini', false); if (v.querySelector('.skslot') && q.querySelector('.numbox') && need() > H()) q.classList.add('skmini');
+  q.classList.toggle('tallq', q.querySelector('.qhead').offsetHeight > lb.clientHeight * .45);
+  const free = Math.max(0, H() - need());
+  if (fresh === true) q.dataset.lead = Math.round(free * .3);
+  q.style.setProperty('--lead', Math.min(+q.dataset.lead, free) + 'px');
+}
+window.addEventListener('resize', () => settle(true));
 function showQ(demo){
   const q = LS.queue[LS.i];
   LS.wrongNow = 0; LS.hintLvl = 0; LS.usedHint = false; LS.sel = null; LS.num = ''; LS.order = [];
@@ -8408,7 +8535,8 @@ function showQ(demo){
   else if (LS.mode === 'challenge') wrap.prepend(el('div', 'modetag adv', `${icon('bolt', 2)} ${lvName(LS.id, LS.adv).toUpperCase()} CHALLENGE`));
   else if (LS.mode === 'learn' && !demo){ wrap.prepend(el('div', 'modetag', `${icon('bulb', 3)} LET’S DO IT TOGETHER (${LS.i} of 2)`)); showHint(true); }
   if (!demo && LS.mode !== 'test' && LS.mode !== 'learn' && q.helper && adaptFlags().earlyHelper){ vis.append(el('div', 'helper early', q.helper)); }
-  updateCheck();
+  wrap.classList.toggle('shortq', p.textContent.length <= 48);
+  updateCheck(); settle(true);
   if (q.autoSay) setTimeout(() => { if (LS && LS.queue[LS.i] === q) speak(q.say, q.lang); }, LS.i === 0 && !REDUCE ? 1400 : 350);
   if (!demo && LS.slow && q.kind === 'choice' && LS.mode !== 'learn'){ const cs = [...document.querySelectorAll('#lbody .choice')]; cs.forEach(b => { b.disabled = true; b.classList.add('readfirst'); }); setTimeout(() => cs.forEach(b => { if (!b.classList.contains('no')){ b.disabled = false; } b.classList.remove('readfirst'); }), 1800); }
   if (!demo && LS.slow && LS.mode !== 'learn'){ LS.hold = true; updateCheck(); setTimeout(() => { if (LS && LS.queue[LS.i] === q){ LS.hold = false; updateCheck(); } }, 2500); }
@@ -8428,6 +8556,10 @@ function buildAnswer(q, box){
       b.onclick = () => { if (b.classList.contains('no')) return; sfx.tap(); fxAnim(b, 'sel', 250); LS.sel = o.value; ch.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-pressed', x === b)); updateCheck(); };
       ch.append(b);
     });
+    /* as many columns as the words allow: 4 short ones in a row, longer ones in two, whole sentences one below the other */
+    const n = q.options.length, len = Math.max(...q.options.map(o => o.html ? (/<svg|<img/.test(o.html) ? 99 : o.html.replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '').length * (o.zh ? 1.6 : 1)) : String(o.label).length * (o.zh ? 1.6 : 1)));
+    if (q.options.some(o => o.html && !/<ruby/.test(o.html) && /<svg|<img|<div/.test(o.html))) ch.classList.add('pics');
+    else ch.style.setProperty('--n', len > 14 ? 1 : n === 3 ? (len <= 7 ? 3 : 1) : n >= 4 && len <= 3 ? Math.min(n, 5) : 2);
     box.append(ch);
   } else if (q.kind === 'number'){
     const nb = el('div', 'numbox'); nb.id = 'numbox';
@@ -8455,11 +8587,12 @@ function key(k){
 }
 function drawNum(){
   const q = LS.queue[LS.i], nb = $('#numbox'); if (!nb) return;
+  nb.classList.remove('no');
   nb.innerHTML = `${q.pre ? `<span class="u">${q.pre}</span>` : ''}${LS.num ? `<span>${LS.num}</span>` : '<span class="ph">?</span>'}${q.unit ? `<span class="u">${q.unit}</span>` : ''}`;
 }
 function drawOrder(){
   const q = LS.queue[LS.i], slots = $('#slots'), tiles = $('#tiles'); if (!slots) return;
-  slots.innerHTML = '';
+  slots.innerHTML = ''; slots.classList.remove('no', 'yes');
   for (let s = 0; s < (q.need || q.tiles.length); s++){
     const ti = LS.order[s];
     const b = el('button', 'slot' + (ti != null ? ' full' : '') + (q.longTiles ? ' long' : '') + (q.zhTiles ? ' zh' : ''), ti != null ? q.tiles[ti] : '');
@@ -8497,6 +8630,7 @@ function showHint(fromWrong){
   if (raw && raw.act === 'outline' && LS.writer) LS.writer.showOutline();
   LS.hintLvl = Math.min(LS.hintLvl + 1, q.hints.length - 1);
   LS.usedHint = true;
+  settle();
   if (!fromWrong) hb.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block:'nearest'});
   return {html:ht(raw), say:(q.hintSay && q.hintSay[lvl]) || ht(raw)};
 }
@@ -8518,7 +8652,7 @@ function stepAdvance(q){
   LS.num = ''; LS.hintLvl = 0;
   const hb = $('#hintbox'); hb.hidden = true; hb.innerHTML = '';
   const nb = $('#numbox'); if (nb) nb.classList.remove('yes');
-  sfx.good(); drawSteps(q); drawNum(); updateCheck();
+  sfx.good(); drawSteps(q); drawNum(); updateCheck(); settle();
   fxAnim($('#stepbox'), 'bump', 300);
   speak(s.ask, q.lang);
 }
@@ -8596,7 +8730,7 @@ function teachIt(q){
   q.guess = true; q.usedHint = true; q.taught = true;
   rec(q, false, false); LS.answered++; LS.combo = 0; LS.guessN = (LS.guessN || 0) + 1;
   (LS.perSkill[q.skill] = LS.perSkill[q.skill] || {r:0, n:0}).n++;
-  if (q.kind === 'choice') document.querySelectorAll('.choice').forEach(b => { b.disabled = true; if (b.dataset.v === String(q.answer)) b.classList.add('yes'); });
+  if (q.kind === 'choice') document.querySelectorAll('.choice').forEach(b => { b.disabled = true; b.setAttribute('aria-pressed', 'false'); b.classList.add(b.dataset.v === String(q.answer) ? 'yes' : b.dataset.v === String(LS.sel) ? 'no' : 'rest'); });
   else if (q.kind === 'number'){ LS.num = String(q.answer); drawNum(); $('#numbox').classList.add('yes'); }
   else if (q.kind === 'order'){ LS.order = q.answer.map(a => q.tiles.indexOf(a)); drawOrder(); }
   const steps = q.steps ? q.steps.map(s => `${s.ask} <b>${s.work}</b>`) : (q.hints || []).map(h => typeof h === 'string' ? h : h.h);
@@ -8671,6 +8805,7 @@ function check(){
     (LS.perSkill[q.skill] = LS.perSkill[q.skill] || {r:0, n:0}).n++; if (first) LS.perSkill[q.skill].r++;
     if (q.kind === 'choice') document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === String(q.answer)) b.classList.add('yes'); });
     if (q.kind === 'number') $('#numbox').classList.add('yes');
+    if (q.kind === 'order') $('#slots').classList.add('yes');
     sfx.good2(first ? LS.combo - 1 : 0); if (LS.mode === 'boss') bossHit(first); progress(); fxAnswer(q, true, first);
     const praise = q.lang === 'zh' ? (first ? pick(['太棒了！', '答对了！', '真厉害！', '好极了！']) : pick(['你想出来了！', '不放弃，真棒！', '对了！'])) : first ? pick(['Great job!', 'Awesome!', 'You got it!', 'Super!', 'Brilliant!', 'Nice thinking!']) : pick(['You worked it out!', 'Well done for not giving up!', 'Yes! Good thinking!']);
     sheet('good', praise + (LS.combo >= 3 ? ` ${LS.combo} in a row!` : ''), q.explain + (q.inkTip || '') + (q.drew ? '<br>✏️ You drew a model first. That is how maths champions think!' : ''), [['CONTINUE', 'go primarykey', next]]);
@@ -8680,22 +8815,27 @@ function check(){
     if (q.kind === 'choice') document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === String(LS.sel)) { b.classList.add('no'); b.setAttribute('aria-pressed', 'false'); b.disabled = true; } });
     fxAnswer(q, false);
     LS.sel = null; LS.num = ''; LS.order = [];
-    if (q.kind === 'number') drawNum(); if (q.kind === 'order') drawOrder();
+    { const box = q.kind === 'number' ? $('#numbox') : q.kind === 'order' ? $('#slots') : null; if (box) box.classList.add('no'); }   /* what was tried stays in view, crossed out, until TRY AGAIN */
     if (LS.fwRun >= 2 && !LS.slow && LS.mode !== 'learn'){
       LS.slow = true; LS.fwRun = 0;
-      sheet('think', 'Whoa, slow down!', 'Kibi thinks you are going a bit fast. Read the question again, look carefully, then answer. Careful thinking wins stars!', [['OKAY!', 'warm primarykey', () => { $('#sheet').hidden = true; $('#lfoot').hidden = false; updateCheck(); }]]);
+      sheet('think', 'Whoa, slow down!', 'Kibi thinks you are going a bit fast. Read the question again, look carefully, then answer. Careful thinking wins stars!', [['OKAY!', 'warm primarykey', tryAgain]]);
       speak('Whoa, slow down! Read the question again, look carefully, then answer.', 'en');
       return;
     }
     const hint = showHint(true); q.usedHint = true;
     if (q.wp && !q.drew && LS.wrongNow === 1){ hint.html += '<br>✏️ Try drawing a model. It helps you see the problem.'; const ss = $('#skslot'); if (ss) fxAnim(ss, 'bump', 400); }
-    const btns = [['TRY AGAIN', 'warm primarykey', () => { $('#sheet').hidden = true; $('#lfoot').hidden = false; updateCheck(); }]];
+    const btns = [['TRY AGAIN', 'warm primarykey', tryAgain]];
     if (LS.wrongNow >= 2 && LS.skips < 2) btns.push(['Skip for now', 'ghost', skip]);
     sheet('think', q.lang === 'zh' ? pick(['再想一想！', '没关系，看看提示！', '差一点点！']) : pick(['Not yet! Let’s think.', 'Good try! Here’s a clue.', 'Almost! Let’s look again.']), hint.html, btns);
     speak(hint.say, q.lang);
   }
 }
 $('#checkBtn').onclick = () => { if ($('#checkBtn').disabled) return; if (LS.demo) demoStep(); else check(); };
+function tryAgain(){
+  const q = LS.queue[LS.i]; $('#sheet').hidden = true; $('#lfoot').hidden = false;
+  if (q.kind === 'number') drawNum(); if (q.kind === 'order') drawOrder();
+  updateCheck(); settle();
+}
 function skip(){
   const q = LS.queue[LS.i]; LS.skips++; rec(q, false, true);
   if (q.dict){ dictRecord(q, false); const L = dictLists().find(x => x.id === q.dict); LS.queue.push(Object.assign(dictQ(L, q.word), {requeued:true})); }
@@ -8712,7 +8852,7 @@ function sheet(kind, title, text, buttons){
   const row = el('div', 'row');
   buttons.forEach(([label, cls, fn]) => { const b = el('button', 'btn ' + cls, label); b.onclick = fn; row.append(b); });
   inner.append(row);
-  s.innerHTML = ''; s.append(inner); initMinis(inner);
+  s.innerHTML = ''; s.append(inner); initMinis(inner); settle(); $('#lbody').scrollTop = 0;
 }
 function next(){
   $('#sheet').hidden = true; $('#lfoot').hidden = false;
