@@ -1005,6 +1005,31 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 .cbfam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}.cbnote{text-align:center;max-width:44em;margin:0 auto}
 @media (max-width:560px){.cbfam{grid-template-columns:minmax(0,1fr)}.cbradopts .choice{width:68px;height:78px}.cbslots>span{width:72px;height:72px}.cbcap{font-size:20px}.cbhint{font-size:18px}}
 @media (orientation:landscape) and (min-width:700px){.cbpad:has(.cbscreen){flex:1 1 56%}.cbside{flex:1 1 40%}}
+/* 先学: the learning screen */
+.modal{z-index:95}
+.zm{z-index:88}
+.zmbar{display:flex;align-items:center;gap:12px;padding:12px max(16px, env(safe-area-inset-left));width:100%;max-width:1100px;margin:0 auto}
+.zmtag{font:700 var(--t-question)/1 var(--zhfont);background:var(--sun);color:var(--ink);padding:8px 12px;box-shadow:var(--pf);margin:4px}
+.zmof{margin-left:auto;font:700 var(--t-body)/1 var(--display);background:#fff;padding:8px 12px;box-shadow:var(--pf);margin-right:4px}.zmof:empty{display:none}
+.zmbody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:24px;padding:12px 16px;width:100%;max-width:1100px;margin:0 auto;text-align:center}
+.zmfoot{display:flex;gap:16px;justify-content:center;width:100%;max-width:680px;margin:0 auto;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}.zmfoot .btn{flex:1;min-height:64px}.zmfoot .btn.go{background-color:#2E7F34}
+.zmq{margin:4px;font:700 var(--t-question)/1.9 var(--zhfont);background:#fff;padding:4px 20px;box-shadow:var(--pf)}.zmq rt,.zmpart rt{font:400 14px/1 var(--body)}
+.zmbig{font:400 min(38vh,44vw,220px)/1.1 var(--zhfont);background:#fff;padding:12px 32px;box-shadow:var(--pf), var(--drop);margin:4px}
+.zmword{font:400 var(--t-answer)/1.8 var(--zhfont);background:#fff;padding:0 20px;box-shadow:var(--pf);margin:4px}.zmword b{font-weight:400;color:#B3402B}.zmword rt{font:400 var(--t-body)/1 var(--body)}
+.zmcard{display:flex;align-items:center;justify-content:center;gap:32px;background:#fff;padding:24px 32px;box-shadow:var(--pf), var(--drop);margin:4px}
+.zmcard .zmword{box-shadow:none;padding:0;margin:0}.zmleft,.zmright{display:flex;flex-direction:column;align-items:center;gap:8px}
+.zmpy{font:700 var(--t-answer)/1.1 var(--body);color:#B3402B}.zmpic{font-size:88px;line-height:1.1}.zmemo{font-size:32px;line-height:1.1}
+.zmmean{font:700 var(--t-button)/1.3 var(--body);color:var(--ink);background:#fff;padding:4px 12px}
+.zmpart{margin:0;font:700 var(--t-body)/1.9 var(--zhfont);background:#FFF6DC;padding:4px 12px;box-shadow:inset 0 0 0 4px var(--sun)}
+.zmopts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px}.zmopts .choice.txt{gap:12px;font-size:var(--t-button);width:calc(100% - 8px);min-height:64px}
+.zmopts.row{flex-direction:row;justify-content:center;gap:16px;max-width:none}.zmopts.row .choice{font-size:56px;min-width:96px;min-height:96px}
+.zmrows{display:flex;flex-direction:column;gap:16px;width:100%;max-width:640px}
+.zmrow{display:flex;align-items:center;gap:16px;text-align:left;background:#fff;padding:8px 16px;box-shadow:var(--pf), var(--bevel);margin:4px;border:0;color:var(--ink);cursor:pointer}.zmrow.heard{background:#FFF6DC}
+.zmspk{flex:0 0 44px;display:grid;place-items:center;height:44px}.zmline{font:400 28px/1.9 var(--zhfont)}.zmline b{font-weight:400;color:#B3402B}.zmline rt{font:400 14px/1 var(--body)}.zmline small{display:block;font:700 var(--t-body)/1.3 var(--body);color:var(--muted);padding-bottom:4px}
+.notyet{align-self:center;min-height:56px}
+@media (max-width:599px){.zmcard{flex-direction:column;gap:12px;padding:16px 20px}.zmbody{gap:16px}.zmpic{font-size:64px}.zmopts.row{gap:8px}.zmopts.row .choice{min-width:80px;padding:8px}.zmline{font-size:24px}.zmfoot{gap:12px}.zmfoot .btn{padding-left:8px;padding-right:8px}}
+@media (max-height:699px){.zmbody{gap:12px;padding-top:4px}.zmbar{padding-top:4px;padding-bottom:4px}.zmfoot{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.zmcard{padding:12px 20px}}
+@media (max-height:699px) and (min-width:600px){.zmbig{font-size:22vh;padding:8px 24px}.zmcard{flex-direction:row}.zmpic{font-size:56px}.zmfoot .btn{min-height:56px}.zmword{line-height:1.7}}
 /* landscape: info beside the writing grid */
 @media (orientation:landscape) and (min-width:700px){
   .cbsess{flex-direction:row;align-items:center;justify-content:center;gap:28px}
@@ -2905,21 +2930,22 @@ zh_blend(d){
 };
 /* lesson-group skills */
 function zhRZ(g, d){
-  const mode = d === 0 ? 'pic' : d === 1 ? pick(['pic', 'pic', 'num', 'pyc']) : d === 2 ? pick(['pyc', 'pic', 'cpic']) : pick(['pyc', 'cpic', 'pyc']);
-  const nums = g.chars.filter(c => ZH.num[c.c]);
+  let mode = d === 0 ? 'pic' : d === 1 ? pick(['pic', 'pic', 'num', 'pyc']) : d === 2 ? pick(['pyc', 'pic', 'cpic']) : pick(['pyc', 'cpic', 'pyc']);
+  const nums = g.chars.filter(c => ZH.num[c.c]), one = x => [x.c];
+  if (mode === 'num' ? !zhCan(nums, one) : mode !== 'pyc' && !zhCan(g.pics, one)) mode = 'pyc';
   if (mode === 'num' && nums.length >= 3){
-    const ci = pick(nums), n = ZH.num[ci.c];
+    const ci = zhPick(nums, x => [x.c]), n = ZH.num[ci.c];
     const os = uniqOpts(ci.c, nums.map(x => x.c));
     return zq(RB(PH('h_count')) + RB(PH('q_pic')), PL(PH('q_pic')), {visual:panel(`<div class="dotline">${'<i class="dot"></i>'.repeat(n)}</div>`), kind:'choice', options:os.map(x => zopt(x, {big:1})), answer:ci.c,
       hints:[RB(PH('h_count')), RB(PH('h_readall')), {h:RB(PH('h_readall')), helper:optsWithPy(os)}], explain:`${n}：${RB([[ci.c, ci.py]])}`});
   }
   if (mode === 'pyc'){
-    const ci = pick(g.chars.filter(x => !x.poly && x.tone <= 4));
+    const ci = zhPick(g.chars.filter(x => !x.poly && x.tone <= 4), x => [x.c]);
     const os = uniqOpts(ci.c, g.chars.filter(x => x.py !== ci.py).map(x => x.c));
     return zq(RB(PH('q_pyc')) + ` <b class="pyword">${ci.py}</b>？`, PL(PH('q_pyc')) + ci.c, {visual:'', kind:'choice', options:os.map(x => zopt(x, {big:1})), answer:ci.c,
       hints:[RB(PH('h_smym')), RB(PH('h_look')), RB(PH('h_listen'))], hintSay:[null, null, ci.c], explain:RB([[ci.c, ci.py]])});
   }
-  const p = pick(g.pics), ci = g.chars.find(x => x.c === p.c);
+  const p = zhPick(g.pics, x => [x.c]), ci = g.chars.find(x => x.c === p.c);
   if (mode === 'cpic'){
     const os = uniqOpts(p.e, g.pics.filter(x => x.c !== p.c).map(x => x.e));
     return zq(`“<b class="zbig">${p.c}</b>”` + RB(PH('q_cpic')), p.c + PL(PH('q_cpic')), {visual:'', kind:'choice', options:os.map(x => opt(x, x, {big:1})), answer:p.e,
@@ -2932,18 +2958,18 @@ function zhRZ(g, d){
 const charInfo = c => ALLC.find(x => x.c === c) || (typeof ZH2G !== 'undefined' ? ZH2G.flatMap(g => g.chars).find(x => x.c === c) : null) || (typeof P2Z !== 'undefined' ? P2Z.chars.find(x => x.c === c) : null);
 function zhPY(g, d){
   if (d === 2){
-    const ci = pick(g.chars.filter(x => !x.poly && x.tone >= 1 && x.tone <= 4));
+    const ci = zhPick(g.chars.filter(x => !x.poly && x.tone >= 1 && x.tone <= 4), x => [x.c]);
     return zq(`“<b class="zbig">${ci.c}</b>”` + RB(PH('q_tone')), ci.c + PL(PH('q_tone')), {visual:'', kind:'choice', options:[1, 2, 3, 4].map(k => opt(k, PL(TN[k]), {zh:1, txt:1})), answer:String(ci.tone),
       hints:[RB(PH('h_tonesong')), RB(PH('h_listen'))], hintSay:[null, ci.c], explain:`${RB([[ci.c, ci.py]])}：${RB(TN[ci.tone])}`});
   }
-  if (d === 3 && coin()){
-    const w = pick(g.words.filter(x => x.t.every(t => t[1]))), right = w.t.map(t => t[1]).join(' ');
+  if (d === 3 && coin() && zhCan(g.words, x => [...x.w])){
+    const w = zhPick(g.words.filter(x => x.t.every(t => t[1])), x => [...x.w]), right = w.t.map(t => t[1]).join(' ');
     const alt1 = w.t.map((t, i) => { if (i !== 0) return t[1]; const ci = charInfo(t[0]); return ci ? toneMark(ci.base, (ci.tone % 4) + 1) : t[1]; }).join(' ');
     const alt2 = w.t.map((t, i) => { if (i !== w.t.length - 1) return t[1]; const ci = charInfo(t[0]); return ci ? toneMark(ci.base, ((ci.tone + 1) % 4) + 1) : t[1]; }).join(' ');
     return zq(`“<b class="zbig">${w.w}</b>”` + RB(PH('q_wpy')), w.w + PL(PH('q_wpy')), {visual:'', kind:'choice', options:uniqOpts(right, [alt1, alt2]).map(x => opt(x, x, {txt:1})), answer:right,
       hints:[RB(PH('h_smym')), RB(PH('h_tonesong')), RB(PH('h_listen'))], hintSay:[null, null, w.w], explain:RB(w.t)});
   }
-  const ci = pick(g.chars.filter(x => !x.poly && x.tone >= 1 && x.tone <= 4));
+  const ci = zhPick(g.chars.filter(x => !x.poly && x.tone >= 1 && x.tone <= 4), x => [x.c]);
   const tv = [1, 2, 3, 4].filter(k => k !== ci.tone).map(k => toneMark(ci.base, k));
   const other = (CONF[ci.ini] || []).map(i => toneMark(i + ci.base.slice(ci.ini.length), ci.tone));
   const os = d === 0 ? uniqOpts(ci.py, tv) : uniqOpts(ci.py, [pick(tv), ...other]);
@@ -2951,12 +2977,12 @@ function zhPY(g, d){
     hints:[RB(PH('h_smym')), RB(PH('h_tonesong')), RB(PH('h_listen'))], hintSay:[null, null, ci.c], explain:RB([[ci.c, ci.py]])});
 }
 function zhCY(g, d){
-  if ((d >= 2 && coin()) && g.wpics.length >= 3){
-    const w = pick(g.wpics), os = uniqOpts(w.w, g.wpics.filter(x => x.w !== w.w).map(x => x.w));
+  if ((d >= 2 && coin()) && g.wpics.length >= 3 && zhCan(g.wpics, x => [...x.w])){
+    const w = zhPick(g.wpics, x => [...x.w]), os = uniqOpts(w.w, g.wpics.filter(x => x.w !== w.w).map(x => x.w));
     return zq(RB(PH('q_wpic')), PL(PH('q_wpic')), {visual:panel(`<div class="bigemo">${w.e}</div>`), kind:'choice', options:os.map(x => zopt(x, {txt:1})), answer:w.w,
       hints:[RB(PH('h_pic')), RB(PH('h_readall')), {h:RB(PH('h_readall')), helper:`<div class="pyhelp">${os.map(x => { const ww = g.wpics.find(y => y.w === x); return `<span>${RB(ww.t)}</span>`; }).join('')}</div>`}], explain:`${w.e} ${RB(w.t)}`});
   }
-  const w = pick(g.words.filter(x => x.w.length === 2 && x.w[0] !== x.w[1]));
+  const w = zhPick(g.words.filter(x => x.w.length === 2 && x.w[0] !== x.w[1]), x => [...x.w]);
   const k = rand(0, 1), miss = w.w[k], mp = w.t[k][1];
   const pool = g.chars.map(x => x.c).filter(c => !w.w.includes(c));
   const os = uniqOpts(miss, pool);
@@ -2966,7 +2992,7 @@ function zhCY(g, d){
 }
 function zhJZ(g, d){
   if (d <= 1 || coin()){
-    const f = pick(g.fill), os = shuffle([{w:f.a, t:f.at}, ...f.o]);
+    const f = pick(zhSeen('zh_jz_' + g.id, g.fill)), os = shuffle([{w:f.a, t:f.at}, ...f.o]);
     const full = f.s.map(t => t[0]).join('').replace(/＿+/, f.a);
     return zq(RB(PH('q_sfill')), PL(PH('q_sfill')), {visual:panel(`<div class="zsent">${RB(f.s)}</div>`), kind:'choice', options:os.map(o => zopt(o.w, {txt:1})), answer:f.a,
       hints:[RB(PH('h_sent')), {h:RB(PH('h_readall')), helper:`<div class="pyhelp">${os.map(o => `<span>${RB(o.t)}</span>`).join('')}</div>`}], explain:full});
@@ -2994,7 +3020,7 @@ const EN_UNITS = [
 ];
 const ZH_COLORS = ['#C9503B', '#4E9F2F', '#3C7FD8', '#C98A06', '#8456CF', '#1A9A93', '#D9623B'];
 const ZH_UNITS = [{id:'z0', title:'拼音乐园', color:ZH_COLORS[0], skills:['zh_tone', 'zh_sm', 'zh_ym', 'zh_blend']}]
-  .concat(ZH.groups.map((g, i) => ({id:'z' + (i + 1), title:g.title, color:ZH_COLORS[(i + 1) % ZH_COLORS.length], skills:['zh_rz_', 'zh_xz_', 'zh_py_', 'zh_cy_', 'zh_jz_'].map(p => p + g.id)})));
+  .concat(ZH.groups.map((g, i) => ({id:'z' + (i + 1), title:g.title, color:ZH_COLORS[(i + 1) % ZH_COLORS.length], skills:['zh_rz_', 'zh_py_', 'zh_cy_', 'zh_jz_', 'zh_xz_'].map(p => p + g.id)})));
 const ensk = (name, icon, syl, tips, ex, cap) => ({name, icon, syl, tips:{t:tips, ex, cap}});
 const EN_SK = {
   en_abc:ensk('ABC letters', 'Aa', 'Name letters; match capital and small letters; ABC order', ['Every capital letter has a small partner: A a, B b, C c.', 'b and d look alike. The round part of b faces right; d faces left.'], () => '<div class="seq"><span>Bb</span><span>Dd</span><span>Pp</span></div>', 'Capital and small partners'),
@@ -3055,11 +3081,11 @@ function zhXZ(g, d){
   const p2 = d >= 5, src = p2 ? P2Z : g;
   const wordsOf = c => zhCtxWords(c, src.words);
   const pool = src.chars.filter(c => hzData(c.c) && c.tone >= 1 && c.tone <= 5 && (!c.poly || wordsOf(c.c).length));
-  const ci = pick(pool), c = ci.c, n = hzStrokes(c);
+  const own = LS && LS.mode === 'test' ? pool.filter(x => hzWrite(x.c)) : [], ci = own.length ? pick(own) : zhPick(pool, x => [x.c]), c = ci.c, n = hzStrokes(c);
   const words = wordsOf(c);
   const w = words.length ? pick(words) : null;
   const py = w ? w.t.find(t => t[0] === c)[1] || ci.py : ci.py;
-  const mode = d <= 1 ? 'trace' : 'memory', listen = d === 4;
+  const mode = d <= 1 || (!hzWrite(c) && !(LS && LS.mode === 'test')) ? 'trace' : 'memory', listen = d === 4 && mode === 'memory';   /* learnt today: trace it, write it from memory another day */
   const ctx = w ? `<div class="xzrow"><div class="zword xzctx">${mode === 'trace' ? RB(w.t) : zhBlank(w, c, !listen)}</div>${zmean(w)}</div>` : '';
   const say = w ? `${w.w}的${c}` : c;
   let promptHTML;
@@ -3241,7 +3267,7 @@ function buildWrite(q, box){
   const quiz = () => { if (!LS || LS.queue[LS.i] !== q) return; LS.ink = ink; ink.start(); };
   LS.writeQuiz = quiz;
   if (LS.demo) return;
-  if (q.mode === 'trace' && (q.lvl || 0) === 0 && !q.demoed && !REDUCE){ q.demoed = true; w.animateCharacter({onComplete:() => { w.hideCharacter(); setTimeout(quiz, 150); }}); }
+  if (q.mode === 'trace' && ((q.lvl || 0) === 0 || !hzWrite(q.ch)) && !q.demoed && !REDUCE){ q.demoed = true; w.animateCharacter({onComplete:() => { w.hideCharacter(); setTimeout(quiz, 150); }}); }
   else quiz();
 }
 
@@ -3663,7 +3689,7 @@ const ADV_ZH = {
       const rt = right.t.map((t, i) => i === right.t.length - 1 ? [t[0], noTone(t[1])] : t);
       return zq(RB(PH2('q_qing')), PL(PH2('q_qing')), {visual:'', kind:'choice', options:shuffle([right, ...others]).map(o => zopt(o.w, {txt:1})), answer:right.w, hints:[RB(PH2('h_qing')), RB(PH2('h_qing2')), RB(PH2('h_qing3'))], hintSay:[null, null, shuffle([right, ...others]).map(o => o.w).join('，')], explain:RB(rt)});
     }
-    const ci = pick(P2C);
+    const ci = zhPick(P2C, x => [x.c]);
     return zq(`“<b class="zbig">${ci.c}</b>”` + RB(PH('q_tone')), ci.c + PL(PH('q_tone')), {visual:'', kind:'choice', options:[1, 2, 3, 4].map(k => opt(k, PL(TN[k]), {zh:1, txt:1})), answer:String(ci.tone), hints:[RB(PH('h_tonesong')), RB(PH('h_listen'))], hintSay:[null, ci.c], explain:`${RB([[ci.c, ci.py]])}：${RB(TN[ci.tone])}`});
   },
   zh_sm(d){
@@ -3672,7 +3698,7 @@ const ADV_ZH = {
   },
   zh_ym(d){ return d === 4 ? GEN_ZH.zh_ym(3) : ADV_ZH.zh_tone(4); },
   zh_blend(d){
-    const ci = pick(d === 4 ? ALLP1 : P2C), pool = d === 4 ? ALLP1 : P2C;
+    const ci = zhPick(d === 4 ? ALLP1 : P2C, x => [x.c]), pool = d === 4 ? ALLP1 : P2C;
     return zq(RB(PH('q_pyc')) + ` <b class="pyword">${ci.py}</b>？`, PL(PH('q_pyc')) + ci.c, {visual:'', kind:'choice', options:homoOpts(ci, pool).map(x => zopt(x, {big:1})), answer:ci.c, hints:[RB(PH('h_smym')), RB(PH('h_look')), RB(PH('h_listen'))], hintSay:[null, null, ci.c], explain:RB([[ci.c, ci.py]])});
   }
 };
@@ -3681,24 +3707,24 @@ function zhAdvGroup(kind, g, d){
   const G = d === 5 ? P2G : g;
   if (kind === 'rz'){
     const pool = (d === 5 ? P2C : g.chars.filter(c => !c.poly && c.tone <= 4));
-    const ci = pick(pool);
+    const ci = zhPick(pool, x => [x.c]);
     return zq(RB(PH('q_pyc')) + ` <b class="pyword">${ci.py}</b>？`, PL(PH('q_pyc')) + ci.c, {visual:'', kind:'choice', options:homoOpts(ci, d === 5 ? P2C : ALLP1).map(x => zopt(x, {big:1})), answer:ci.c, hints:[RB(PH('h_smym')), RB(PH('h_look')), RB(PH('h_listen'))], hintSay:[null, null, ci.c], explain:RB([[ci.c, ci.py]])});
   }
   if (kind === 'py'){
-    if (d === 4 || coin()){
-      const w = pick(G.words.filter(x => x.t.every(t => t[1]) && x.w.length >= 2)), right = w.t.map(t => t[1]).join(' ');
+    if ((d === 4 || coin()) && zhCan(G.words, x => [...x.w])){
+      const w = zhPick(G.words.filter(x => x.t.every(t => t[1]) && x.w.length >= 2), x => [...x.w]), right = w.t.map(t => t[1]).join(' ');
       const alts = [0, 1].map(k => w.t.map((t, i) => { if (i !== (k ? w.t.length - 1 : 0)) return t[1]; const ci = [...ALLC, ...P2Z.chars].find(x => x.c === t[0]); return ci ? toneMark(ci.base, ((ci.tone + k) % 4) + 1) : t[1]; }).join(' '));
       return zq(`“<b class="zbig">${w.w}</b>”` + RB(PH('q_wpy')), w.w + PL(PH('q_wpy')), {visual:'', kind:'choice', options:uniqOpts(right, alts).map(x => opt(x, x, {txt:1})), answer:right, hints:[RB(PH('h_smym')), RB(PH('h_tonesong')), RB(PH('h_listen'))], hintSay:[null, null, w.w], explain:RB(w.t)});
     }
-    const ci = pick(P2C), tv = [1, 2, 3, 4].filter(k => k !== ci.tone).map(k => toneMark(ci.base, k));
+    const ci = zhPick(d === 4 ? g.chars.filter(x => !x.poly && x.tone >= 1 && x.tone <= 4) : P2C, x => [x.c]), tv = [1, 2, 3, 4].filter(k => k !== ci.tone).map(k => toneMark(ci.base, k));
     return zq(`“<b class="zbig">${ci.c}</b>”` + RB(PH('q_cpy')), ci.c + PL(PH('q_cpy')), {visual:'', kind:'choice', options:uniqOpts(ci.py, tv).map(x => opt(x, x, {big:1})), answer:ci.py, hints:[RB(PH('h_smym')), RB(PH('h_tonesong')), RB(PH('h_listen'))], hintSay:[null, null, ci.c], explain:RB([[ci.c, ci.py]])});
   }
   if (kind === 'cy'){
-    if (G.wpics.length >= 3 && coin()){
-      const w = pick(G.wpics), os = uniqOpts(w.w, G.wpics.filter(x => x.w !== w.w).map(x => x.w));
+    if (G.wpics.length >= 3 && coin() && zhCan(G.wpics, x => [...x.w])){
+      const w = zhPick(G.wpics, x => [...x.w]), os = uniqOpts(w.w, G.wpics.filter(x => x.w !== w.w).map(x => x.w));
       return zq(RB(PH('q_wpic')), PL(PH('q_wpic')), {visual:panel(`<div class="bigemo">${w.e}</div>`), kind:'choice', options:os.map(x => zopt(x, {txt:1})), answer:w.w, hints:[RB(PH('h_pic')), RB(PH('h_readall'))], explain:`${w.e} ${RB(w.t)}`});
     }
-    const w = pick(G.words.filter(x => x.w.length === 2 && x.w[0] !== x.w[1])), k = rand(0, 1), miss = w.w[k];
+    const w = zhPick(G.words.filter(x => x.w.length === 2 && x.w[0] !== x.w[1]), x => [...x.w]), k = rand(0, 1), miss = w.w[k];
     const ci = [...ALLC, ...P2Z.chars].find(x => x.c === miss);
     const pool = (d === 5 ? P2Z.chars : ALLC).filter(x => !w.w.includes(x.c));
     const os = uniqOpts(miss, [...shuffle(pool.filter(x => ci && x.base === ci.base)), ...shuffle(pool)].map(x => x.c));
@@ -3706,7 +3732,7 @@ function zhAdvGroup(kind, g, d){
     return zq(RB(PH('q_wfill')), PL(PH('q_wfill')), {visual:panel(`<div class="zword">${shown}</div>`), kind:'choice', options:os.map(x => zopt(x, {big:1})), answer:miss, hints:[RB(PH('h_tryeach')), RB(PH('h_look'))], explain:RB(w.t)});
   }
   if (coin()){
-    const f = pick(G.fill), os = shuffle([{w:f.a, t:f.at}, ...f.o]), full = f.s.map(t => t[0]).join('').replace(/＿+/, f.a);
+    const f = pick(G === g ? zhSeen('zh_jz_' + g.id, g.fill) : G.fill), os = shuffle([{w:f.a, t:f.at}, ...f.o]), full = f.s.map(t => t[0]).join('').replace(/＿+/, f.a);
     return zq(RB(PH2('q_nopy')), PL(PH2('q_nopy')), {visual:panel(`<div class="zsent">${f.s.map(t => t[0] === '＿' ? '<span class="zblank"></span>' : t[0]).join('')}</div>`), kind:'choice', options:os.map(o => zopt(o.w, {txt:1})), answer:f.a, hints:[RB(PH('h_sent')), RB(PH('h_readall'))], explain:full});
   }
   const o = pick(G.orders), tiles = o.tiles.map(t => t.w);
@@ -3832,6 +3858,7 @@ const noResult = () => document.querySelectorAll('.rfoot').forEach(x => x.remove
 const rhead = (mood, title, text) => `<div class="rhead">${kibi(mood, {scale:5})}<div class="rsay"><h2>${title}</h2><div class="lvlup">${text}</div></div></div>`;
 function openLessonUI(){ noResult();  $('#checkBtn').classList.remove('pulse'); $('#checkBtn').textContent = 'CHECK'; $('#lesson').hidden = false; document.body.style.overflow = 'hidden'; $('#lfoot').hidden = false; $('#hintBtn').hidden = false; $('.pbar').classList.remove('fire'); $('#pfill').style.width = '0%'; splash(LS.mode === 'boss' && LS.boss.mega ? 'mega' : LS.mode); buddyBar(); }
 function startLearn(id){
+  if (zhKind(id) || /^zh2_/.test(id)){ startLesson(id, {re:true}); return; }   /* 华文 lessons teach their own new characters first */
   LS = {mode:'learn', id, keys:new Set(), queue:[], i:0, firstRight:0, answered:0, combo:0, skips:0, wrongNow:0, hintLvl:0, usedHint:false, perSkill:{}};
   LS.queue = [makeQ(id, 0), makeQ(id, 0), makeQ(id, Math.min(1, sk(id).lvl))];
   openLessonUI(); showDemo();
@@ -3888,6 +3915,7 @@ function finishLearn(){
 
 /* ---------- level check (adaptive placement) ---------- */
 function startTest(skills, title){
+  { const s = skills.filter(id => !isXZ(id) || zhKind(id).g.chars.filter(x => hzWrite(x.c)).length >= 3); if (s.length) skills = s; }   /* writing is checked only when there is something learnt to write */
   LS = {mode:'test', id:null, keys:new Set(), queue:[], i:0, firstRight:0, answered:0, combo:0, skips:0, wrongNow:0, hintLvl:0, usedHint:false, perSkill:{}, T:{skills, k:0, d:2, res:{}, title}, t0:Date.now()};
   openLessonUI(); $('#hintBtn').hidden = true;
   pushTestQ(); showQ();
@@ -3904,7 +3932,7 @@ function testAnswer(ok){
   progress();
   const go = () => { $('#sheet').hidden = true; $('#lfoot').hidden = false; if (T.k >= T.skills.length) finishTest(); else { pushTestQ(); LS.i++; showQ(); } };
   if (ok){ sfx.good(); sheet('good', pick(['Nice!', 'Got it!', 'Yes!']), 'Here comes the next one.', [['NEXT', 'go primarykey', go]]); }
-  else { sfx.tap(); sheet('think', 'Okay! Let’s keep going.', 'This is a check, so there are no hints. Just try your best.', [['NEXT', 'warm primarykey', go]]); }
+  else { sfx.tap(); sheet('think', 'Okay! Let’s keep going.', 'You will learn this one later. Just try your best.', [['NEXT', 'warm primarykey', go]]); }
 }
 function finishTest(){
   const T = LS.T; logSession(); save();
@@ -3922,6 +3950,7 @@ function finishTest(){
   showResult(r, 'CONTINUE', endLesson);
 }
 function quickSkills(subId){
+  const learnt = orderOf(subId).filter(id => sk(id).lvl >= 1); if (learnt.length >= 4) return shuffle(learnt).slice(0, 8);   /* check what was learnt */
   const units = SUBJECTS.find(x => x.id === subId).units;
   const pickOne = units.map(u => pick(u.skills));
   const rest = shuffle(units.flatMap(u => u.skills).filter(x => !pickOne.includes(x)));
@@ -4025,7 +4054,7 @@ function dictQ(L, w){
   if (L.lang === 'zh'){
     const chars = [...w].filter(isHan), ok = chars.every(c => hzData(c));
     const py = wordPY(w), x = dictCtx(w, 'zh'), say = dictSay(w, 'zh');
-    return Object.assign(base, zq(RB(DPH.q_dict) + (x ? `<div class="xzrow"><div class="zword xzctx">${zhBlank(x, w, false)}</div>${zmean(x)}</div>` : ''), w, {say, kind:ok ? 'dict' : 'dictself', chars, answer:w,
+    return Object.assign(base, zq(RB(DPH.q_dict) + (x ? `<div class="xzrow"><div class="zword xzctx">${zhBlank(x, w, false)}</div>${zmean(x)}</div>` : ''), w, {say, kind:ok ? 'dict' : 'dictself', chars, answer:w, hz:{cs:chars, w:chars.length > 1 ? {w, t:[...w].map(c => [c, CHARPY[c] || ''])} : null},
       hints:[{h:RB(DPH.h_dcount) + ` <b>${chars.length}</b>`}, {h:RB(DPH.h_dlisten)}, py ? {h:RB(DPH.h_dpy) + ` <b class="pyword">${py}</b>`} : {h:RB(DPH.h_dout), act:'outline'}],
       hintSay:[null, say, null], explain:`<span class="zbig">${py ? RB([...w].map(c => [c, CHARPY[c] || ''])) : w}</span>`}));
   }
@@ -4071,6 +4100,7 @@ function buildDict(q, box){
       onHelp:k => { msg.hidden = false; msg.innerHTML = cbRB(INK_SAY[k]); speak(cbTxt(INK_SAY[k]), 'zh'); },
       onDone:r => { if (!LS || LS.queue[LS.i] !== q) return; if (r.helped || !r.ok) LS.writeMist += q.chars.length + 1;
         const cell = row.children[LS.dIdx]; cell.textContent = ch; fxAnim(cell, 'popok', 400); sfx.tap(); LS.dIdx++; LS.ink = null; updateCheck(); setTimeout(next, 450); }});
+    if (!q.requeued && !hzWrite(ch) && LS.mode !== 'test'){ q.guided = true; LS.ink.under.innerHTML = cbZi(ch, () => '#C3CCD8'); }   /* learnt just now: follow the grey character, it comes back at the end */
     LS.ink.start(); updateCheck();
   };
   next();
@@ -5922,7 +5952,7 @@ const ZH2G = ZH2.groups;
 const PH2Z = k => ZH2.ph[k];
 const GEN_ZH2 = {
   zh2_lc(d){
-    const it = pick(ZH2.lc), others = shuffle(ZH2.lc.filter(x => x.a !== it.a));
+    const it = pick(zhSeen('zh2_lc', ZH2.lc)), others = shuffle(ZH2.lc.filter(x => x.a !== it.a));
     const os = uniqOpts(it.a, others.map(x => x.a));
     const show = it.p.map(t => t[0] === '＿' ? ['＿', ''] : t);
     const eg = others.slice(0, 3).map(x => RB(x.p.map(t => t[0] === '＿' ? [x.a, x.at[0][1]] : t))).join('、');
@@ -5930,7 +5960,7 @@ const GEN_ZH2 = {
       hints:[RB(PH2Z('h_lc')), `${RB(PH('h_readall'))} ${eg}`], explain:RB(it.p.map(t => t[0] === '＿' ? [it.a, it.at[0][1]] : t))});
   },
   zh2_fy(d){
-    const it = pick(ZH2.fy), others = shuffle(ZH2.fy.filter(x => x.w !== it.w && x.a !== it.w));
+    const it = pick(zhSeen('zh2_fy', ZH2.fy)), others = shuffle(ZH2.fy.filter(x => x.w !== it.w && x.a !== it.w));
     const os = uniqOpts(it.a, others.flatMap(x => [x.a, x.w]).filter(x => x !== it.w));
     const ex = others[0];
     return zq(`“<b class="zbig">${d >= 4 ? it.w : RB(it.wt)}</b>”` + RB(PH2Z('q_fy')), it.w + PL(PH2Z('q_fy')), {visual:'', kind:'choice', options:os.map(x => zopt(x, {big:1})), answer:it.a,
@@ -5959,7 +5989,7 @@ ZH2G.forEach(g => {
   SK2Z['zh_cy_' + g.id] = {name:'词语', sub:'cí yǔ', icon:'词', syl:`${g.title}：认读词语`, tips:{t:[RB(PH('t_cy1')), RB(PH('h_tryeach'))], ex:() => `<div class="pyhelp">${g.words.slice(0, 6).map(w => `<span>${RB(w.t)}</span>`).join('')}</div>`, cap:g.title}};
   SK2Z['zh_jz_' + g.id] = {name:'句子', sub:'jù zi', icon:'句', syl:`${g.title}：读句子、填词语、排句子`, tips:{t:[RB(PH('t_jz1')), RB(PH('t_jz2'))], ex:() => `<div class="zsent">${RB(g.fill[0].s)}</div>`, cap:g.title}};
 });
-const zhGroupUnit = (g, i) => ({id:'y' + g.id, title:g.title, color:ZH_COLORS[(i + 2) % ZH_COLORS.length], skills:['zh_rz_', 'zh_xz_', 'zh_py_', 'zh_cy_', 'zh_jz_'].map(p => p + g.id)});
+const zhGroupUnit = (g, i) => ({id:'y' + g.id, title:g.title, color:ZH_COLORS[(i + 2) % ZH_COLORS.length], skills:['zh_rz_', 'zh_py_', 'zh_cy_', 'zh_jz_', 'zh_xz_'].map(p => p + g.id)});
 const ZH_UNITS2 = [...ZH.groups.filter(g => g.id === 'g5' || g.id === 'g6'), ...ZH2G].map(zhGroupUnit)
   .concat([{id:'yd', title:'语文园地', color:'#8456CF', skills:['zh2_lc', 'zh2_fy']}]);
 /* P1 华文 keeps 拼音乐园 + 一上/一下 only */
@@ -6625,6 +6655,144 @@ const CB_PARTS = {
 CB_PARTS['笑'] = null; CB_PARTS['国'] = null; CB_PARTS['看'] = null; /* keep the game honest: only simple left-right / top-bottom joins */
 
 const cbS = () => { const C = S.cb = S.cb || {chars:{}, day:{}, src:'auto'}; C.chars = C.chars || {}; C.day = C.day || {}; return C; };
+/* ================= 先学: nothing is asked before it was taught =================
+   S.hz[c] = {d: day the character was introduced, k: 1 when the child could already read it}.
+   Rule for every 华文 screen: a character is first seen, heard, read and understood (zhMeet), then practised; it is written from
+   memory from the next day on (hzWrite). genQ() notes in q.hz which characters a question is about, showQ() introduces the ones that
+   are still new, so no kind of lesson can ask about a character out of the blue.
+   newPart(id, lvl, o) says what is new in a lesson: {run(done)} shows it before the first question, null when there is nothing new. */
+const hzRec = c => (S.hz || {})[c] || null;
+const cbSure = c => { const r = S.cb && S.cb.chars && S.cb.chars[c]; return !!r && (r.best || 0) >= 3; };
+const hzMet = c => !!hzRec(c) || cbSure(c);
+const hzWrite = c => { const h = hzRec(c); return h ? h.k === 1 || h.d < today() : cbSure(c); };
+function hzMark(c, k){ S.hz = S.hz || {}; S.hz[c] = {d:today(), k:k ? 1 : 0}; save(); }
+const zhGroup = gid => [...ZH.groups, ...ZH2G].find(g => g.id === gid);
+const zhKind = id => { const m = /^zh_(rz|py|cy|jz|xz)_(g\d+)$/.exec(id || ''); return m ? {k:m[1], g:zhGroup(m[2])} : null; };
+/* picks what a question is about: first what this lesson just taught, then what was met before; at most 3 new characters in one sitting */
+let ZHT = null;
+function zhPick(list, chars){
+  let from = list;
+  if (LS && list.length){
+    const nw = LS.znew = LS.znew || new Set(), cs = it => chars(it).filter(isHan), ok = it => cs(it).every(c => hzMet(c) || nw.has(c)), known = list.filter(ok);
+    if (LS.mode === 'test') from = known.length >= 4 ? known : list;
+    else {
+      const now = LS.zset ? known.filter(it => cs(it).some(c => LS.zset.has(c))) : [];
+      if (now.length && Math.random() < .65) from = now;
+      else if (known.length >= Math.min(4, list.length)) from = known;
+      else {
+        const left = list.filter(it => !ok(it)), few = it => [...new Set(cs(it))].filter(c => !hzMet(c) && !nw.has(c)), add = left.find(it => few(it).length + nw.size <= 3);
+        if (add){ few(add).forEach(c => nw.add(c)); from = [add]; } else if (known.length) from = known;
+      }
+    }
+  }
+  const it = pick(from); ZHT = {cs:[...new Set(chars(it))].filter(isHan), w:it.t && it.w ? it : null}; return it;
+}
+/* is there a question of this kind that needs at most the new characters still allowed? */
+const zhCan = (list, chars) => { if (!LS || LS.mode === 'test') return list.length > 0; const nw = LS.znew || new Set(); return list.some(it => { const n = new Set(chars(it).filter(c => isHan(c) && !hzMet(c) && !nw.has(c))).size; return !n || n + nw.size <= 3; }); };
+/* sentences, measure words and opposites are taught in small groups, in order; S.hzs[id] = how many so far */
+const zhSeen = (id, list) => { const n = (S.hzs || {})[id] || 0; return n && !(LS && LS.mode === 'test') ? list.slice(0, Math.max(2, n)) : list; };
+const zhFull = f => { let done = false; return f.s.flatMap(t => t[0] !== '＿' ? [t] : done ? [] : (done = true, f.at.map(x => [x[0], x[1], 1]))); };
+function newPart(id, lvl, o = {}){
+  if (lvl >= 5) return null;
+  const Z = zhKind(id), list = id === 'zh2_lc' ? ZH2.lc : id === 'zh2_fy' ? ZH2.fy : Z && Z.k === 'jz' ? Z.g.fill : null;
+  if (list){
+    const had = (S.hzs || {})[id] || 0, from = o.re ? Math.max(0, had - 3) : had, part = list.slice(from, from + 3); if (!part.length) return null;
+    const row = x => id === 'zh2_lc' ? {t:x.p.map(t => t[0] === '＿' ? [x.a, x.at[0][1], 1] : t)} : id === 'zh2_fy' ? {t:[...x.wt, [' ↔ ', ''], ...x.at.map(t => [t[0], t[1], 1])]} : {t:zhFull(x), w:{w:x.a, t:x.at}};
+    return {run:done => zhRead(part.map(row), {quit:lessonQuit, done:() => { S.hzs = S.hzs || {}; S.hzs[id] = Math.max(had, from + part.length); save(); done(); }})};
+  }
+  if (!Z) return null;
+  const g = Z.g, can = g.chars.filter(c => hzData(c.c) && !c.poly && c.tone <= 4).map(c => c.c), met = can.filter(hzMet), fresh = can.filter(c => !hzMet(c));
+  let set = [];
+  if (o.re) set = met.filter(hzRec).sort((a, b) => hzRec(a).d < hzRec(b).d ? 1 : -1).slice(0, 3).map(c => ({c, re:true}));
+  if (!set.length){
+    if (Z.k === 'rz'){ const pic = fresh.filter(c => g.pics.some(p => p.c === c)); set = [...new Set([...pic.slice(0, sk(id).lvl ? 2 : 3), ...fresh])].slice(0, 3).map(c => ({c})); }
+    else if (Z.k !== 'cy' && met.length < 6) set = fresh.slice(0, 3).map(c => ({c}));
+    else if (Z.k === 'cy') for (const w of g.words){
+      if (w.w.length !== 2 || w.w[0] === w.w[1]) continue;
+      const nw = [...w.w].filter(c => !hzMet(c) && !set.some(x => x.c === c));   /* two words with 2 new characters each */
+      if (nw.length && set.length + nw.length <= 4) nw.forEach(c => set.push({c, w}));
+      if (set.length >= 3) break;
+    }
+  }
+  if (!set.length) return null;
+  return {set:set.map(x => x.c), run:done => zhMeet(set, {quit:lessonQuit, done})};
+}
+const zhMissing = q => q.hz ? q.hz.cs.filter(c => !hzMet(c)).map(c => ({c, w:q.hz.w})) : [];
+
+/* ---------- the learning screen: one frame for every subject ---------- */
+const lessonQuit = () => { $('#quitBtn').onclick(); };
+function firstShell(o){
+  document.querySelectorAll('.zm').forEach(x => x.remove());
+  const V = el('div', 'cbov zm', `<div class="zmbar"><button class="iconbtn" aria-label="Close">${icon('cross', 3)}</button><b class="zmtag">先学</b><span class="zmof"></span></div><div class="zmbody"></div><div class="zmfoot"></div>`);
+  V.querySelector('.iconbtn').onclick = () => o.quit ? o.quit() : V.remove();
+  document.body.append(V);
+  const F = {V, body:V.querySelector('.zmbody'), alive:() => V.isConnected, close:() => { V.remove(); try{ speechSynthesis.cancel(); }catch(e){} }};
+  F.page = (of, html, buttons) => {
+    V.querySelector('.zmof').textContent = of; F.body.innerHTML = html; F.body.scrollTop = 0;
+    const ft = V.querySelector('.zmfoot'); ft.innerHTML = '';
+    buttons.forEach(([label, cls, fn]) => { const b = el('button', 'btn ' + cls, label); b.onclick = () => { sfx.tap(); fn(b); }; ft.append(b); });
+    initMinis(F.body);
+  };
+  return F;
+}
+const zmMean = w => w && (w.en ? [w.en, w.e] : ZMEAN[w.w]) || null;
+const zmWord = (w, c, py) => `<div class="zmword">${w.t.map(t => { const h = t[0] === c ? `<b>${t[0]}</b>` : t[0]; return py && t[1] ? `<ruby>${h}<rt>${t[1]}</rt></ruby>` : h; }).join('')}</div>`;
+/* meets each character: can you read it? → see, hear and understand it → find it once. list: [{c, w (word to use), re (show again, no question)}] */
+function zhMeet(list, o){
+  const F = firstShell(o), of = i => `${i + 1} / ${list.length}`;
+  const next = i => { if (!F.alive()) return; if (i >= list.length){ F.close(); o.done(); return; } one(i); };
+  const one = i => {
+    const {c, re} = list[i], I = cbInfo(c), w = zmMean(list[i].w) ? list[i].w : I.word || list[i].w, m = zmMean(w), py = I.py || (w && (w.t.find(t => t[0] === c) || [])[1]) || '';
+    const say = () => speak(w && w.w.length > 1 ? `${c}，${w.w}的${c}` : c, 'zh');
+    const g = [...ZH.groups, ...ZH2G].find(g => g.chars.some(x => x.c === c));
+    const ask = () => {
+      F.page(of(i), `<p class="zmq">${cbRB('这zhè个gè字zì，你nǐ会huì读dú吗ma？')}</p><div class="zmbig zh">${c}</div>${w && w.w.length > 1 ? zmWord(w, c) : ''}`,
+        [['还不会', '', teach], ['会读', '', () => m ? prove() : (hzMark(c, 1), next(i + 1))]]);
+      speak('这个字，你会读吗？', 'zh');
+    };
+    /* "I can read it": check gently with the meaning */
+    const prove = () => {
+      const all = (g ? g.words : []).concat(Object.keys(ZCTX).map(zctxWord)).filter(x => zmMean(x) && !x.w.includes(c) && zmMean(x)[0] !== m[0]).map(zmMean), os = [m];
+      for (const x of shuffle(all)){ if (os.length >= 3) break; if (!os.some(y => y[0] === x[0] || (y[1] && y[1] === x[1]))) os.push(x); }
+      const T = shuffle(os);
+      F.page(of(i), `<p class="zmq">${cbRB('它tā是shì什shén么me意yì思si？')}</p>${zmWord(w, c)}<div class="zmopts">${T.map((x, k) => `<button class="choice txt" data-k="${k}">${x[1] ? `<span class="zmemo">${x[1]}</span>` : ''}<span>${x[0]}</span></button>`).join('')}</div>`, []);
+      F.body.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+        if (F.body.dataset.busy) return; F.body.dataset.busy = 1; const ok = T[b.dataset.k] === m;
+        b.classList.add(ok ? 'yes' : 'no'); if (ok){ sfx.good(); hzMark(c, 1); say(); } else sfx.tap();
+        setTimeout(() => { delete F.body.dataset.busy; if (F.alive()) ok ? next(i + 1) : teach(); }, ok ? 1100 : 700);
+      });
+    };
+    const teach = () => {
+      const t = cbCut(c), part = t && t.part && t.h1 ? t.h1.replace(/，先.*$/, '。') : '', pic = ((g && (g.pics || []).find(p => p.c === c)) || {}).e || (m && m[1]);   /* the picture the questions use */
+      F.page(of(i), `<div class="zmcard"><div class="zmleft"><div class="zmpy">${py}</div>${hzData(c) ? `<div class="hzmini" data-ch="${c}" data-s="${innerHeight < 560 ? 130 : 200}"></div>` : `<div class="zmbig zh">${c}</div>`}</div>
+        <div class="zmright">${pic ? `<div class="zmpic">${pic}</div>` : ''}${w ? zmWord(w, c, true) : ''}${m ? `<div class="zmmean">${m[0]}</div>` : ''}${part ? `<p class="zmpart">${cbRB(part)}</p>` : ''}</div></div>`,
+        [['🔊 再听一次', '', say], [re ? '下一步 ▶' : '记住了 ▶', 'go', re ? () => next(i + 1) : find]]);
+      say();
+    };
+    /* finds it once among three; nothing is lost by a wrong tap */
+    const find = () => {
+      const pool = (g ? g.chars : ALLC).filter(x => x.c !== c && x.py !== py && !(w && w.w.includes(x.c))), met = pool.filter(x => hzMet(x.c));
+      const T = shuffle([c, ...shuffle(met.length >= 2 ? met : pool).slice(0, 2).map(x => x.c)]);
+      F.page(of(i), `<p class="zmq">${cbRB('哪nǎ一yí个gè是shì')} <b class="pyword">${py || '🔊'}</b>？</p>${m ? `<div class="zmmean">${m[1] ? `<span class="zmemo">${m[1]}</span> ` : ''}${m[0]}</div>` : ''}<div class="zmopts row">${T.map(x => `<button class="choice zh big" data-v="${x}">${x}</button>`).join('')}</div>`, [['🔊 再听一次', '', say]]);
+      say(); let done = false;
+      F.body.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+        if (done) return; if (b.dataset.v !== c){ b.disabled = true; b.classList.add('no'); sfx.tap(); say(); return; }
+        done = true; b.classList.add('yes'); sfx.good(); burstAt(b, {n:12, r:70}); hzMark(c, 0); setTimeout(() => next(i + 1), 1000);
+      });
+    };
+    re ? teach() : ask();
+  };
+  next(0);
+}
+/* reads a few sentences or phrases, with sound and pinyin. rows: [{t: [[character, pinyin, 1 = the part to learn]], w}] */
+function zhRead(rows, o){
+  const F = firstShell(o), say = k => speak(rows[k].t.map(t => t[0] === ' ↔ ' ? '，' : t[0]).join(''), 'zh');
+  F.page('', `<p class="zmq">${cbRB('先xiān听tīng一yì听tīng，读dú一yì读dú。')}</p><div class="zmrows">${rows.map((r, k) => { const m = zmMean(r.w); return `<button class="zmrow" data-k="${k}"><span class="zmspk">${icon('speaker', 3)}</span><span class="zmline">${r.t.map(t => { const h = t[2] ? `<b>${t[0]}</b>` : t[0]; return t[1] ? `<ruby>${h}<rt>${t[1]}</rt></ruby>` : h; }).join('')}${m ? `<small>${m[1] || ''} ${m[0]}</small>` : ''}</span></button>`; }).join('')}</div>`,
+    [['读好了 ▶', 'go', () => { F.close(); o.done(); }]]);
+  F.body.querySelectorAll('.zmrow').forEach(b => b.onclick = () => { b.classList.add('heard'); say(+b.dataset.k); });
+  say(0); F.body.querySelector('.zmrow').classList.add('heard');
+}
+
 const cbDate = n => { const d = new Date(Date.now() + n * 864e5); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
 function cbGroups(){ const g = curGrade(); return g >= 2 ? [...ZH.groups.filter(x => x.id === 'g5' || x.id === 'g6'), ...ZH2G] : ZH.groups.filter(x => ['g1', 'g2', 'g3', 'g4'].includes(x.id)); }
 function cbInfo(c){
@@ -6645,9 +6813,11 @@ function cbPlan(){
   if (D.date === today() && D.plan && D.plan.length) return D;
   const pool = cbPool(), seen = C.chars;
   const due = Object.keys(seen).filter(c => hzData(c) && seen[c].due && seen[c].due <= today()).sort((a, b) => (seen[a].box || 0) - (seen[b].box || 0) || (seen[a].due < seen[b].due ? -1 : 1)).slice(0, 3);
-  const fresh = pool.filter(c => !seen[c] && !due.includes(c));
+  /* at most 3 new characters a day, fewer while many are waiting to be written again; characters met in a lesson come first */
+  const wait = Object.keys(seen).filter(c => hzData(c) && seen[c].due && seen[c].due <= today()).length, all = pool.filter(c => !seen[c] && !due.includes(c));
+  const fresh = [...all.filter(hzMet), ...all.filter(c => !hzMet(c))].slice(0, wait > 6 ? 1 : wait > 3 ? 2 : 3);
   let plan = due.concat(fresh).slice(0, CB_DAILY);
-  if (plan.length < CB_DAILY){ const weak = Object.keys(seen).filter(c => hzData(c) && !plan.includes(c)).sort((a, b) => (seen[a].best || 0) - (seen[b].best || 0)); plan = plan.concat(weak).slice(0, CB_DAILY); }
+  if (plan.length < CB_DAILY){ const weak = Object.keys(seen).filter(c => hzData(c) && !plan.includes(c) && seen[c].last !== today()).sort((a, b) => (seen[a].best || 0) - (seen[b].best || 0)); plan = plan.concat(weak).slice(0, CB_DAILY); }
   C.day = {date:today(), plan, done:{}, berry:false};
   save(); return C.day;
 }
@@ -6690,8 +6860,8 @@ function cbTab(t){ SCENES_ZH.stop(); ({today:cbToday, album:cbAlbum, flash:cbFla
 function cbToday(){
   const body = cbFrame('today'), C = cbS(), D = cbPlan(), done = Object.keys(D.done).length;
   const srcs = [['auto', '课本生字'], ...cbGroups().map(g => [g.id, g.title]), ...dictLists().filter(L => L.lang === 'zh').map(L => ['d' + L.id, '听写：' + L.name])];
-  const tiles = D.plan.map(c => { const d = D.done[c], r = C.chars[c]; return `<div class="cbtile${d ? ' done' : ''}${r && r.due && r.due <= today() && !d ? ' due' : ''}"><span class="zh">${c}</span>${d ? cbStars(d.stars) + (d.gold ? '<em class="gold">金</em>' : '') : r ? '<small>复习</small>' : '<small>新字</small>'}</div>`; }).join('');
-  body.innerHTML = `<div class="cbhero">${palState().buddy ? palSprite(palState().buddy, palState().own[palState().buddy].form, 3) : kibi('happy', {scale:3})}<div><h3>${done >= D.plan.length && D.plan.length ? '今天的字都写完了！' : '今天写 ' + D.plan.length + ' 个字'}</h3><p>${done >= D.plan.length && D.plan.length ? 'Great job! Come back tomorrow, or play ⚡ 闪现记忆 and 🧩 部件拼字.' : 'Write each character from memory. Stuck? Tap 💡 for one small hint. Finish all 5 to earn 1 🍓.'}</p></div></div>
+  const tiles = D.plan.map(c => { const d = D.done[c], r = C.chars[c]; return `<div class="cbtile${d ? ' done' : ''}${r && r.due && r.due <= today() && !d ? ' due' : ''}"><span class="zh">${c}</span>${d && d.learn ? '<small>明天写</small>' : d ? cbStars(d.stars) + (d.gold ? '<em class="gold">金</em>' : '') : r ? '<small>复习</small>' : '<small>新字</small>'}</div>`; }).join('');
+  body.innerHTML = `<div class="cbhero">${palState().buddy ? palSprite(palState().buddy, palState().own[palState().buddy].form, 3) : kibi('happy', {scale:3})}<div><h3>${done >= D.plan.length && D.plan.length ? '今天的字都写完了！' : '今天学写 ' + D.plan.length + ' 个字'}</h3><p>${done >= D.plan.length && D.plan.length ? 'Great job! Come back tomorrow, or play ⚡ 闪现记忆 and 🧩 部件拼字.' : `新字先认识，再描一描，明天才自己写。学过的字，今天自己写。<br>New ones: learn and trace today, write tomorrow. Finish all ${D.plan.length} to earn 1 🍓.`}</p></div></div>
     <div class="cbtiles">${tiles || '<p class="small">No characters found for this list.</p>'}</div>
     <div class="cbgo"></div>
     <div class="cbsrc"><small>Characters from</small><select id="cbSrc">${srcs.map(([v, t]) => `<option value="${v}"${(C.src || 'auto') === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
@@ -6733,15 +6903,16 @@ function cbSession(list, kind){
   const queue = list.map(c => ({c, again:false})), res = {}, C = cbS();
   let at = 0, turn = 0;
   const isNew = c => kind === 'family' || !(C.chars[c] || {}).n;
+  const day1 = c => kind !== 'family' && !hzWrite(c);   /* learnt today: tracing only, no writing from memory */
   const later = c => queue.splice(Math.min(queue.length, at + 3), 0, {c, again:true});
   const run = () => {
     if (!CBV) return;
     turn++; SCENES_ZH.stop();
     if (at >= queue.length) return cbFinish(kind, list, res);
     const {c, again} = queue[at];
-    if (again || !isNew(c)) return write(c, again);
-    if (SCENES_ZH.INFO[c]) return clue(c);
-    trace(c);
+    const go = () => { if (!CBV) return; if (again) return day1(c) ? trace(c, true) : write(c, true); if (!isNew(c) && !day1(c)) return write(c, false); if (SCENES_ZH.INFO[c] && isNew(c)) return clue(c); trace(c); };
+    if (!again && !hzMet(c) && !(SCENES_ZH.INFO[c] && isNew(c))) return zhMeet([{c}], {done:go, quit:() => { document.querySelectorAll('.zm').forEach(x => x.remove()); cbClose(); }});
+    go();
   };
   const next = () => { at++; run(); };
   const frame = (side, main) => {
@@ -6780,7 +6951,7 @@ function cbSession(list, kind){
       if (done) return; const x = T[b.dataset.i], fb = body.querySelector('.cbhint');
       if (x[0] !== c){ b.disabled = true; sfx.think(); fb.hidden = false; fb.innerHTML = cbRB(x[1]); speak(cbTxt(x[1]), 'zh'); return; }
       done = true; sfx.good(); fb.hidden = true; const sl = body.querySelector('#cbSl'); sl.innerHTML = x[2]; burstAt(sl, {n:12, r:70});
-      setTimeout(() => { if (me === turn && CBV) write(c, false); }, 1000);
+      if (!hzMet(c)) hzMark(c, 0); setTimeout(() => { if (me === turn && CBV) day1(c) ? trace(c) : write(c, false); }, 1000);
     });
   }
   function padIn(body, c, outline, on){
@@ -6794,14 +6965,22 @@ function cbSession(list, kind){
     return {wrap, w, ink};
   }
   /* a new character without a scene: watch it, trace it once */
-  function trace(c){
-    const me = ++turn, I = cbInfo(c), t = cbCut(c);
-    const body = frame(`<div class="cbq"><div class="cbbig zh"><ruby>${c}<rt>${I.py}</rt></ruby></div>${ctxOf(c, true)}</div><p class="cbcap">${cbRB('先xiān看kàn，再zài描miáo一yí次cì，记jì住zhù它tā。')}</p>${t && t.part ? `<p class="cbhint">${cbRB(t.h1)}</p>` : ''}<div class="cbbtns"><button class="btn small" id="cbSay">🔊 读一读</button></div>`, '');
+  function trace(c, again){
+    const me = ++turn, I = cbInfo(c), t = cbCut(c), today1 = day1(c);
+    const body = frame(`<div class="cbq"><div class="cbbig zh"><ruby>${c}<rt>${I.py}</rt></ruby></div>${ctxOf(c, true)}</div><p class="cbcap">${cbRB(again ? '还hái记jì得de吗ma？再zài描miáo一yí次cì。' : today1 ? '跟gēn着zhe灰huī色sè的de字zì描miáo。今jīn天tiān不bú用yòng默mò写xiě。' : '先xiān看kàn，再zài描miáo一yí次cì，记jì住zhù它tā。')}</p>${t && t.part ? `<p class="cbhint">${cbRB(t.h1)}</p>` : ''}<div class="cbbtns"><button class="btn small" id="cbSay">🔊 读一读</button></div>`, '');
     body.querySelector('#cbSay').onclick = () => cbSay(c); body.querySelector('.cbbtns').after(inkTools(() => P.ink, true));
     /* tracing only warms up: whatever was traced is fine */
-    const P = padIn(body, c, true, {calm:true, onDone:() => setTimeout(() => { if (me === turn && CBV){ sfx.good(); write(c, false); } }, 500)});
-    if (REDUCE) P.ink.start(); else P.w.animateCharacter({onComplete:() => { if (me !== turn || !CBV) return; P.w.hideCharacter(); P.ink.start(); }});
+    const P = padIn(body, c, true, {calm:true, onDone:() => setTimeout(() => { if (me !== turn || !CBV) return; sfx.good(); if (!today1) write(c, false); else if (!again){ later(c); next(); } else learnt(c, P.wrap); }, 500)});
+    if (REDUCE || again) P.ink.start(); else P.w.animateCharacter({onComplete:() => { if (me !== turn || !CBV) return; P.w.hideCharacter(); P.ink.start(); }});
     cbSay(c);
+  }
+  /* learnt today: comes back tomorrow, then from memory */
+  function learnt(c, wrap){
+    const r = C.chars[c] = C.chars[c] || {best:0, gold:false, n:0, box:0}, D = cbPlan(), I = cbInfo(c);
+    r.n++; r.last = today(); r.box = 0; r.due = cbDate(1); dlog('cb'); if (D.plan.includes(c) && !D.done[c]) D.done[c] = {stars:0, gold:false, learn:true}; save();
+    burstAt(wrap, {n:14, r:90}); const side = CBV.querySelector('.cbside'); side.querySelectorAll('.inktools,.cbhint').forEach(x => x.remove());
+    side.querySelector('.cbcap').innerHTML = cbRB('你nǐ认rèn识shi它tā了le！明míng天tiān再zài自zì己jǐ写xiě。'); speak('你认识它了！明天再自己写。', 'zh');
+    const bt = side.querySelector('.cbbtns'); bt.innerHTML = '<button class="btn go wide">下一个 NEXT ▶</button>'; bt.firstChild.onclick = () => { sfx.tap(); next(); };
   }
   function write(c, again){
     const me = ++turn, n = hzStrokes(c), t = cbCut(c), fresh = !again && isNew(c);
@@ -6878,10 +7057,12 @@ function cbFinish(kind, list, res = {}){
     D.berry = true; const P = palState(); P.berries = (P.berries || 0) + 1; if (P.buddy) addFr(P.buddy, 2); cbCredit(20);
     reward = `<p class="cbreward">🍓 +1 berry · ⚡ +20 XP${P.buddy ? ` · ${palName(P.buddy, P.own[P.buddy].form)} ♥ +2` : ''}</p>`;
   }
+  const learn = c => !!(D.done[c] || {}).learn, nw = list.filter(learn);
   const C = cbS(), golds = list.filter(c => (D.done[c] || {}).gold).length, stuck = list.filter(c => res[c] && res[c][res[c].length - 1] > 0);
-  body.innerHTML = `<div class="cbdone">${kibi('wow', {scale:5})}<h2>写完了！Well done!</h2>${reward}
-    <div class="cbtiles">${list.map(c => `<div class="cbtile done"><span class="zh">${c}</span>${cbStars((C.chars[c] || {}).best || 0)}</div>`).join('')}</div>
-    ${stuck.length ? `<p class="cbcap">${cbRB('还hái会huì卡kǎ住zhù')}：${stuck.map(c => `<span class="zh">${c}</span>`).join(' ')}<br><small>Still needs hints. These will come back soon.</small></p>` : `<p class="cbcap">${cbRB('都dōu自zì己jǐ写xiě出chū来lái了le！')}</p>`}
+  body.innerHTML = `<div class="cbdone">${kibi('wow', {scale:5})}<h2>完成了！Well done!</h2>${reward}
+    <div class="cbtiles">${list.map(c => `<div class="cbtile done"><span class="zh">${c}</span>${learn(c) ? '<small>明天写</small>' : cbStars((C.chars[c] || {}).best || 0)}</div>`).join('')}</div>
+    ${nw.length ? `<p class="cbcap">${cbRB('今jīn天tiān学xué了le新xīn字zì')}：${nw.map(c => `<span class="zh">${c}</span>`).join(' ')}<br><small>${cbRB('明míng天tiān再zài自zì己jǐ写xiě。')}</small></p>` : ''}
+    ${stuck.length ? `<p class="cbcap">${cbRB('还hái会huì卡kǎ住zhù')}：${stuck.map(c => `<span class="zh">${c}</span>`).join(' ')}<br><small>Still needs hints. These will come back soon.</small></p>` : nw.length ? '' : `<p class="cbcap">${cbRB('都dōu自zì己jǐ写xiě出chū来lái了le！')}</p>`}
     <p>${golds ? `${golds} gold stamp${golds > 1 ? 's' : ''} today! 🏅 ` : ''}Your characters are now in the 📚 字卡图鉴.</p>
     <div class="acts"><button class="btn" data-g="album">📚 图鉴</button><button class="btn warm" data-g="flash">⚡ 闪现记忆</button><button class="btn go" data-g="x">DONE</button></div></div>`;
   confetti();
@@ -6913,10 +7094,10 @@ function cbCardModal(c){
 /* ---------- ⚡ 闪现记忆 ---------- */
 function cbFlash(){
   const body = cbFrame('flash'), C = cbS();
-  let pool = Object.keys(C.chars).filter(c => hzData(c));
-  if (pool.length < 3) pool = [...new Set(pool.concat(cbPlan().plan, cbPool().slice(0, 10)))];
+  const pool = [...new Set(Object.keys(C.chars).concat(Object.keys(S.hz || {})))].filter(c => hzData(c) && hzMet(c));   /* only characters already learnt */
   body.innerHTML = `<div class="cbhero"><span class="cbbigemo">⚡</span><div><h3>闪现记忆 Flash memory</h3><p>A character appears for a few seconds, then hides. Write it from memory! 5 rounds. Best: ${C.flashBest || 0}/5</p></div></div><div class="cbgo"></div>`;
-  const b = el('button', 'btn go wide', '开始 START'); b.onclick = () => round(0, 0, shuffle(pool).slice(0, 5)); body.querySelector('.cbgo').append(b);
+  const b = el('button', 'btn go wide', '开始 START'); b.onclick = () => round(0, 0, shuffle(pool).slice(0, 5)); if (pool.length < 3){ body.querySelector('.cbhero p').innerHTML = '先学几个字，再来玩。<br>Learn a few characters first, then play this game.'; b.textContent = '去学字 LEARN'; b.onclick = () => { sfx.tap(); cbTab('today'); }; }
+  body.querySelector('.cbgo').append(b);
   function round(i, score, list){
     if (!CBV) return;
     if (i >= list.length){
@@ -7294,6 +7475,12 @@ function mixedCard(SUB){
   const b = el('button', 'btn dark', 'GO'); b.onclick = () => startLesson(null);
   rc.append(b); return rc;
 }
+/* nothing played yet in this subject: learning comes first, not a check */
+function firstCard(SUB){
+  const order = orderOf(SUB.id); if (order.some(id => sk(id).lvl >= 1)) return null;
+  const id = order.find(unlocked), rc = el('div', 'reviewcard', `<div><small>${icon('bulb', 2)} LEARN FIRST</small><h3>${SK[id].name}</h3><p>Start here. Kibi shows you how, then you try.</p></div>`);
+  const b = el('button', 'btn go', 'START'); b.onclick = () => startLesson(id); rc.append(b); return rc;
+}
 function checkCard(SUB){
   const order = orderOf(SUB.id);
   const lc = el('div', 'reviewcard check', `<div><h3>${SUB.label} level check</h3><p>About 10 minutes, no hints. Shows Mum and Dad how far you have got${S.place && order.some(id => S.place[id]) ? ' (you can do it again any time)' : ''}.</p></div>`);
@@ -7395,7 +7582,7 @@ function renderPractice(){
   const SUB = SUBJECTS.find(x => x.id === curSub()), sub = SUB.id, zh = sub.startsWith('zh'), math = sub.startsWith('math'); ORDER = orderOf(sub);
   m.append(subjTabs());
   const box = el('div', 'prac'); m.append(box);
-  const review = [mistCard(sub), recoCard(sub), mixedCard(SUB), checkCard(SUB)].filter(Boolean), dict = math ? [] : dictCards(sub);
+  const review = [mistCard(sub), recoCard(sub) || firstCard(SUB), mixedCard(SUB), checkCard(SUB)].filter(Boolean), dict = math ? [] : dictCards(sub);
   /* the best thing to do now: old mistakes, then a test in the next two days, then the first review card */
   const best = review[0].classList.contains('mhome') ? review[0] : dict.find(c => c.classList.contains('soon')) || review[0];
   box.append(bestCard(best));
@@ -7415,7 +7602,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 E';
+const APPV = '2026-12-30 F';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8496,8 +8683,10 @@ function playPending(){
 /* ================= lesson engine ================= */
 let LS = null;
 function genQ(id, d){
-  if (d >= 4) return advQ(id, Math.min(5, d));
-  const L = Math.max(0, Math.min(3, d)), q = GEN[id](L); q.lvl = L; return q;
+  const zh = /^zh/.test(id); ZHT = null;
+  const L = Math.max(0, Math.min(3, d)), q = d >= 4 ? advQ(id, Math.min(5, d)) : GEN[id](L); if (d < 4) q.lvl = L;
+  if (zh && ZHT){ q.hz = ZHT; ZHT = null; }   /* the characters this question is about: showQ introduces the new ones first */
+  return q;
 }
 /* fixed question banks (P2 English): remember the last 30 questions of each skill, so new lessons bring new ones */
 const isBank = id => /^e2_/.test(id);
@@ -8523,9 +8712,12 @@ function makeQ(id, d){
 /* a maths story sum gets the drawing pad */
 function tagWP(q){ if (q.wp == null) q.wp = q.kind === 'number' && !q.visual && /^math/.test((subOf(q.skill) || {}).id || '') && !/___/.test(q.prompt) && q.prompt.split(' ').length >= 10; return q; }
 function startLesson(id, o = {}){
-  if (id && !o.skipLearn && !o.lvl && !sk(id).learned && sk(id).lvl === 0){ startLearn(id); return; }
+  const taught = id && (zhKind(id) || /^zh2_/.test(id));
+  if (id && !taught && !o.skipLearn && !o.lvl && !sk(id).learned && sk(id).lvl === 0){ startLearn(id); return; }
   const N = id ? 6 : 8;
   LS = {id, mode:o.lvl ? 'challenge' : id ? 'lesson' : 'review', adv:o.lvl || 0, keys:new Set(), queue:[], i:0, firstRight:0, answered:0, combo:0, skips:0, wrongNow:0, hintLvl:0, usedHint:false, perSkill:{}, t0:Date.now(), fwRun:0, slow:adaptFlags().slow};
+  const part = id ? newPart(id, o.lvl || 0, o) : null;
+  if (part && part.set){ LS.zset = new Set(part.set); LS.znew = new Set(part.set); }
   if (id){
     const d = o.lvl || Math.max(0, Math.min(4, sk(id).lvl + coachAdj(id)));
     for (let k = 0; k < N; k++) LS.queue.push(makeQ(id, o.lvl ? d : k < 2 ? d - 1 : d));
@@ -8535,7 +8727,9 @@ function startLesson(id, o = {}){
     for (let k = 0; k < N; k++){ const s = pick(weighted); LS.queue.push(makeQ(s, Math.max(0, sk(s).lvl - 1 + coachAdj(s)))); }
   }
   openLessonUI();
-  showQ();
+  if (taught){ sk(id).learned = true; if (S.focus && S.focus[id]) S.focus[id].done = true; }
+  const L = LS;
+  if (part) part.run(() => { if (LS === L) showQ(); }); else showQ();
 }
 function progress(){
   const w = (LS.boss ? (1 - LS.boss.hp / LS.boss.max) * 100 : LS.answered / LS.queue.length * 100) + '%', f = $('#pfill'), grew = f.style.width && f.style.width !== w && LS.answered > 0;
@@ -8565,6 +8759,7 @@ function settle(fresh){
 window.addEventListener('resize', () => settle(true));
 function showQ(demo){
   const q = LS.queue[LS.i];
+  if (!demo && LS.mode !== 'test'){ const nw = zhMissing(q), L = LS; if (nw.length){ zhMeet(nw, {quit:lessonQuit, done:() => { if (LS === L) showQ(); }}); return; } }
   LS.wrongNow = 0; LS.hintLvl = 0; LS.usedHint = false; LS.sel = null; LS.num = ''; LS.order = [];
   q.t0 = Date.now(); q.idx = LS.i;
   $('#sheet').hidden = true;
@@ -8587,6 +8782,10 @@ function showQ(demo){
   if (q.steps) drawSteps(q);
   if (q.wp && !demo){ if (skWide) vis.append(skSlot(q)); else { const db = el('button', 'say', '✏️'); db.setAttribute('aria-label', 'Draw a model'); db.onclick = () => { sfx.tap(); skOpen(q); }; pr.append(db); } }
   buildAnswer(q, ans);
+  if (LS.mode === 'test'){   /* not taught yet is a fine answer: nobody has to guess */
+    const nb = el('button', 'btn ghost notyet', q.lang === 'zh' ? '还没学过' : 'Not learnt yet');
+    nb.onclick = () => { if (!$('#sheet').hidden) return; LS.answered++; testAnswer(false); }; ans.append(nb);
+  }
   $('#hintBtn').disabled = false;
   if (q.mid) wrap.prepend(el('div', 'modetag', `🔁 ${q.fresh ? (q.lang === 'zh' ? '和上次错的题很像，再试一次' : 'A NEW ONE LIKE THE ONE YOU MISSED') : (q.lang === 'zh' ? `${dShort(q.mdate)} 做错的题，再试一次` : `YOU MISSED THIS ON ${dShort(q.mdate).toUpperCase()} · TRY AGAIN`)}`));
   if (LS.mode === 'boss') wrap.prepend(bossArena());
@@ -8857,7 +9056,7 @@ function check(){
     if (q.kind === 'dict' && LS.writeMist > q.chars.length) LS.wrongNow = Math.max(LS.wrongNow, 1);
     if (q.kind === 'dictself' && !LS.selfOK) LS.wrongNow = Math.max(LS.wrongNow, 1);
     const first = LS.wrongNow === 0 && !LS.usedHint;
-    if (q.dict){ dictRecord(q, first); if (!first && !q.requeued){ const L = dictLists().find(x => x.id === q.dict); if (L) LS.queue.push(Object.assign(dictQ(L, q.word), {requeued:true})); } }
+    if (q.dict){ if (!q.guided) dictRecord(q, first); if ((!first || q.guided) && !q.requeued){ const L = dictLists().find(x => x.id === q.dict); if (L) LS.queue.push(Object.assign(dictQ(L, q.word), {requeued:true})); } }
     if (first){ LS.firstRight++; LS.combo++; } else { LS.combo = 0; if (!q.guess) LS.grit = (LS.grit || 0) + 1; }
     watchStruggle(q, first);
     q.usedHint = q.usedHint || LS.usedHint; rec(q, first, false);
@@ -8992,7 +9191,7 @@ function finish(){
   resultFX(r, {earned, perfect, newStar:lvlA > lvlB && LS.mode !== 'challenge' ? lvlA : 0, badge:advA > advB, unit:unitL ? unitL[0].replace('Unit mastered: ', '') : ''});
 }
 function endLesson(){
-  noResult();
+  noResult(); document.querySelectorAll('.zm').forEach(x => x.remove());
   LS = null; $('#lesson').hidden = true; document.body.style.overflow = '';
   try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){}
   if (view !== 'learn' && FX.pending.unlock) show('learn'); else render();
@@ -9658,7 +9857,7 @@ function watchOne(m){
 function later(m){m.put=true;tellReady()}
 function seen(m){fresh=fresh.filter(x=>x!==m);tellReady()}
 /* never over an exercise, a pop-up or a book: the message waits until that is closed */
-const HOLD='.lesson:not([hidden]),.sheet:not([hidden]),.modal:not([hidden]),.storyov,.paperov,.palov,.playov,.skov';
+const HOLD='.zm,.lesson:not([hidden]),.sheet:not([hidden]),.modal:not([hidden]),.storyov,.paperov,.palov,.playov,.skov';
 const held=()=>!!busy||!!document.querySelector(HOLD)||[...document.querySelectorAll('.cbov')].some(x=>x!==host);
 function tellReady(){
   document.documentElement.toggleAttribute('data-drawing',!!(running||queue.length||fresh.length));
