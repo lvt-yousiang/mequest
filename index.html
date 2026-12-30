@@ -1153,25 +1153,54 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
 .mlist em{display:block;font-style:normal;color:#2E7F34;font:700 14px/1.4 var(--body)}
 @media (max-width:640px){ .wktiles{grid-template-columns:repeat(2,minmax(0,1fr))} .wkt span{font-size:28px} }
 /* ===================== 📰 Kibi News ===================== */
-.nwhome{display:flex;flex-direction:column;gap:12px;max-width:860px;width:100%;margin:0 auto}
-.nwmission{background:#FFF8DD;box-shadow:var(--pf);margin:4px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.nwmission.ok{background:#E8F6E2}
-.nwmission b{font:700 20px/1.25 var(--display)}
-.nwmission span{font:700 15px/1.4 var(--body);color:var(--muted)}
-.nwchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
-.nwchips i,.nwchips em{font:700 15px/1 var(--display);font-style:normal;background:#fff;box-shadow:var(--pf);padding:8px 10px;margin:3px;display:inline-flex;align-items:center;gap:5px}
-.nwchips i.ok{background:#C9F0B4}
-.nwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
-.nwcard{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;box-shadow:var(--pf), var(--bevel);margin:4px;padding:14px;min-height:96px;color:var(--ink)}
-.nwcard.read{background:#F2F5FA}
-.nwic{flex:0 0 auto;width:56px;height:56px;display:grid;place-items:center;font-size:34px;line-height:1;background:#FFE58A;box-shadow:var(--pf)}
+.nwhome{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%}
+.nwic{flex:0 0 auto;width:56px;height:56px;margin:4px;display:grid;place-items:center;font-size:32px;line-height:1;background:#FFE58A;box-shadow:var(--pf)}
 .nwic.big{width:72px;height:72px;font-size:44px}
-.nwmeta{display:flex;flex-direction:column;gap:5px;min-width:0}
-.nwmeta small{font:400 11px/1.3 var(--label);letter-spacing:.04em;color:var(--muted)}
-.nwmeta b{font:700 20px/1.25 var(--display)}
+.nwtoday{display:grid;gap:16px}
+.nwgoal{margin:4px;padding:12px 16px;background:#FFF8DD;box-shadow:var(--pf);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font:700 var(--t-body)/1.3 var(--body)}
+.nwgoal b{font:700 var(--t-question)/1.2 var(--display);flex:1 1 240px}
+.nwgoal.ok{background:#E8F6E2}
+.nwgoal span{display:inline-flex;align-items:center;gap:4px}
+.nwlist{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+/* one story. Not read yet: white, raised, yellow tag. Read: grey, flat, grey picture with a tick on it */
+.nwcard{display:flex;flex-direction:column;gap:12px;text-align:left;margin:4px;padding:12px 16px;background:#fff;color:var(--ink);box-shadow:var(--pf), var(--drop)}
+.nwcard:active{transform:translateY(2px)}
+.nwrow{display:flex;align-items:center;gap:12px;width:100%;flex:1}
+.nwmeta{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.nwmeta small{font:700 var(--t-note)/1.3 var(--body);color:var(--muted)}
+.nwmeta b{font:700 var(--t-button)/1.25 var(--display)}
 .nwmeta b.zh,.nwart.zh h2{font-family:var(--zhfont)}
-.nwgrid.small .nwcard{min-height:0;padding:10px}.nwgrid.small .nwic{width:40px;height:40px;font-size:24px}.nwgrid.small .nwmeta b{font-size:17px}
-.nwh{margin:8px 4px 0;font:700 18px/1.2 var(--display)}
+.rtag{display:inline-block;padding:4px 8px;font:700 var(--t-note)/1.2 var(--body);background:var(--sun);color:var(--ink)}
+.rtag.ok{background:#DDF2D2}
+.nwcard.read{background:#E9EDF3;box-shadow:var(--pf)}
+.nwcard.read .nwic{position:relative;background:#D5DBE5}
+.nwcard.read .nwic > i{font-style:normal;filter:grayscale(1);opacity:.6}
+.nwcard.read .nwic::after{content:"✓";position:absolute;right:-8px;bottom:-8px;width:24px;height:24px;display:grid;place-items:center;background:#2E7F34;color:#fff;font:700 17px/1 var(--body);box-shadow:0 0 0 3px #fff}
+.nwcard .btn{width:100%;margin:0;min-height:64px;display:grid;place-items:center;font-size:var(--t-question);background-color:#2E7F34}
+/* the shelf of all news: not read / read, then year, month, week */
+.nwshelf{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.nwshelf h3,.sbsec{margin:0 4px;font:700 var(--t-question)/1.2 var(--display)}
+.nwtabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nwtabs button,.nwyears button,.nwmons button{margin:4px;background:#fff;color:var(--ink);box-shadow:var(--pf), var(--bevel);font:700 var(--t-button)/1.2 var(--display)}
+.nwtabs button{min-height:56px;padding:8px 4px 12px;font-size:var(--t-body)}
+.nwtabs button.on,.nwyears button.on,.nwmons button.on{background:var(--sun)}
+.nwyears{display:flex;flex-wrap:wrap;gap:12px}
+.nwyears button{min-height:44px;min-width:88px;padding:8px 12px 12px}
+.nwmons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nwmons button{min-height:56px;padding:8px 4px 12px}
+.nwmons small{display:block;font:700 var(--t-note)/1.2 var(--body)}
+.nwweek{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.nwwk{display:flex;align-items:center;gap:12px;min-height:56px;margin:4px;padding:8px 16px;background:#D8E8FA;box-shadow:var(--pf);text-align:left;font:700 var(--t-body)/1.3 var(--body)}
+.nwwk b{flex:1;font:700 var(--t-button)/1.2 var(--display)}
+.nwempty{margin:4px;padding:16px;background:#E8F6E2;box-shadow:var(--pf);font:700 var(--t-body)/1.4 var(--body)}
+.sbov .iconbtn{flex:none;width:44px;height:44px;margin:4px}
+@media (min-width:600px){
+  .nwlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nwtabs button{font-size:var(--t-button)}
+  .nwmons{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .nwlist > .nwcard:last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (max-height:699px){ .nwhome{gap:16px} .nwtoday .nwcard .btn{min-height:56px;font-size:var(--t-button)} }
 .nwart{background:#FFFDF5;box-shadow:var(--pf);margin:4px auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;max-width:820px;width:calc(100% - 8px)}
 .nwhead{display:flex;gap:14px;align-items:center}
 .nwhead small{font:400 12px/1.3 var(--label);letter-spacing:.05em;color:#A86400}
@@ -1207,19 +1236,23 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
 }
 /* ===================== 📚 story books ===================== */
 .sbbody{gap:12px}
-.sbov .cbbar > b{font:700 22px/1.2 var(--display)}
+.sbov .cbbar > b{font:700 var(--t-question)/1.2 var(--display)}
 .sblv{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sblv small{font:400 12px/1 var(--label);color:var(--muted);margin-right:4px}
 .sblv button{background:#fff;box-shadow:var(--pf);margin:4px;padding:9px 12px;font:700 15px/1 var(--display)}
 .sblv button.on{background:var(--sun)}
-.sbshelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.sbbook{background:#fff;box-shadow:var(--pf), var(--drop);margin:4px;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:left;line-height:1.2}
+.sbshelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.sbsec{margin-top:8px}
+.sbbook{position:relative;background:#fff;box-shadow:var(--pf), var(--drop);margin:4px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;line-height:1.2}
 .sbbook img{width:100%;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink)}
-.sbbook b{font:700 18px/1.2 var(--display)}
-.sbbook .zh{font:400 18px/1.2 var(--zhfont);color:var(--muted)}
-.sbbook small{font:400 11px/1.3 var(--label);color:#2E7F34}
+.sbbook b{font:700 var(--t-button)/1.2 var(--display)}
+.sbbook .zh{font:400 var(--t-body)/1.3 var(--zhfont);color:var(--muted)}
+.sbbook .sblangs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;font:700 var(--t-note)/1.3 var(--body)}
+.sbbook .rtag{position:absolute;left:12px;top:12px;box-shadow:0 0 0 3px var(--ink)}
+.sbbook.read{background:#E9EDF3;box-shadow:var(--pf)}
+.sbbook.read img{filter:grayscale(.75);opacity:.75}
 .sbbook.soon{background:#FFF8DD;align-items:center;justify-content:center;text-align:center;min-height:200px}
-.sbbook.soon small{color:var(--muted);font:700 14px/1.4 var(--body)}
+.sbbook.soon small{color:var(--muted);font:700 var(--t-body)/1.4 var(--body)}
 .sbsoonic{font-size:40px}
 .sbcover{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
 .sbpic{background:#fff;padding:8px;box-shadow:var(--pf), var(--drop);margin:4px;line-height:0}
@@ -1266,7 +1299,7 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
   .sbpage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
   .sbtext{max-height:calc(100dvh - 190px);overflow:auto}
 }
-@media (max-width:560px){ .sben{font-size:20px} .sbzh{font-size:23px;line-height:2.2} .sbshelf{grid-template-columns:1fr 1fr} .sbbook b{font-size:15px} .sbct h2{font-size:24px} }
+@media (max-width:560px){ .sben{font-size:20px} .sbzh{font-size:23px;line-height:2.2} .sbshelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .sbbook{padding:8px} .sbbook b{font-size:var(--t-body)} .sbbook .rtag{left:8px;top:8px} .sbct h2{font-size:24px} }
 /* ================= FX ================= */
 .fxl{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
 .burst{position:absolute;width:0;height:0}
@@ -6838,15 +6871,17 @@ function sbLevelChips(B, onChange){
 }
 function sbShelf(){
   const B = sbS(), body = sbFrame('📚 故事书 Story books');
-  const g = el('div', 'sbshelf');
-  STORYBOOKS.forEach(st => {
-    const r = B.books[st.id] || {};
-    const b = el('button', 'sbbook', `<img src="${st.cover}" alt=""><b>${st.title.en}</b><span class="zh">${st.title.zh}</span><small>${r.reads ? `Read ${r.reads}× · quiz ${r.best || 0}/${r.qn || 0}` : 'NEW'}</small>`);
-    b.onclick = () => { sfx.tap(); sbCover(st); };
-    g.append(b);
-  });
-  g.append(el('div', 'sbbook soon', `<span class="sbsoonic">✏️</span><b>Your story next!</b><small>Tell Mum or Dad something fun that happened. It could become the next book!</small>`));
-  body.append(g);
+  /* books never opened come first, under their own title; finished ones go below, grey and with a tick */
+  const isRead = st => !!(B.books[st.id] || {}).reads;
+  const book = st => {
+    const r = B.books[st.id] || {}, by = r.by || {}, b = el('button', 'sbbook' + (r.reads ? ' read' : '')), did = l => !!by[l] || (!!r.reads && r.lang === l);
+    b.innerHTML = `<img src="${st.cover}" alt=""><span class="rtag${r.reads ? ' ok' : ''}">${r.reads ? '✓ 读过了 Read' : '还没读 New'}</span><b>${st.title.en}</b><span class="zh">${st.title.zh}</span>${r.reads ? `<span class="sblangs"><span>${did('en') ? '✓' : '○'} English</span><span>${did('zh') ? '✓' : '○'} 中文</span></span>` : ''}`;
+    b.onclick = () => { sfx.tap(); sbCover(st); }; return b;
+  };
+  const sec = (title, list, extra) => { if (!list.length && !extra) return; const g = el('div', 'sbshelf'); list.forEach(st => g.append(book(st))); if (extra) g.append(extra); body.append(el('h3', 'sbsec', title), g); };
+  const fresh = STORYBOOKS.filter(st => !isRead(st)), old = STORYBOOKS.filter(isRead);
+  sec(`还没读 Not read yet · ${fresh.length}`, fresh, el('div', 'sbbook soon', `<span class="sbsoonic">✏️</span><b>Your story next!</b><small>Tell Mum or Dad something fun that happened. It could become the next book!</small>`));
+  sec(`读过了 Read · ${old.length}`, old);
 }
 function sbCover(st){
   const B = sbS(), body = sbFrame('📚 ' + st.title.en);
@@ -6912,7 +6947,7 @@ function sbQuiz(st, lang, lv, R){
   });
   function finishBook(){
     const B = sbS(), r = B.books[st.id] = B.books[st.id] || {reads:0};
-    r.reads++; dlog('sb'); r.last = today(); r.best = Math.max(r.best || 0, right); r.qn = Q.length; r.lv = +lv; r.lang = lang;
+    r.reads++; dlog('sb'); r.last = today(); r.best = Math.max(r.best || 0, right); r.qn = Q.length; r.lv = +lv; r.by = r.by || (r.lang ? {[r.lang]:1} : {}); r.by[lang] = 1; r.lang = lang;
     let reward = '';
     if (r.berryDay !== today()){ r.berryDay = today(); const P = palState(); P.berries = (P.berries || 0) + 1; if (P.buddy) addFr(P.buddy, 2); cbCredit(15); reward = '🍓 +1 berry · ⚡ +15 XP'; }
     save();
@@ -7212,7 +7247,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 B';
+const APPV = '2026-12-30 C';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -7687,19 +7722,32 @@ const NWKEY = 'mq-news-feed';
 let NWV = null;
 const nwS = () => { const N = S.news = S.news || {lv:2, py:'all', read:{}}; N.read = N.read || {}; if (!N.day || N.day.date !== today()) N.day = {date:today()}; if (N.lv !== 3) N.lv = 2; if (!['all', 'new', 'off'].includes(N.py)) N.py = 'all'; return N; };
 const nwValid = a => !!a && typeof a.id === 'string' && /^\d{4}-\d\d-\d\d$/.test(a.date || '') && (a.lang === 'en' || a.lang === 'zh') && Array.isArray(a.paras) && Array.isArray(a.quiz) && a.quiz.length >= 2 && !!a.vocab && typeof a.title === 'string';
+/* The feed holds the newest stories in full and an index of every story ever: [id, date, lang, icon, title]. A story that is
+   only in the index is a "stub"; its text is in news/YYYY-MM.json, fetched when the child opens that month and then kept on
+   the device, so it can be read again without internet. */
+const NWARCH = 'mq-news-archive', NWM = {};
+const nwStub = x => Array.isArray(x) && typeof x[0] === 'string' && /^\d{4}-\d\d-\d\d$/.test(x[1] || '') && (x[2] === 'en' || x[2] === 'zh') && typeof x[4] === 'string' ? {id:x[0], date:x[1], lang:x[2], icon:String(x[3] || ''), title:x[4], stub:true} : null;
 function nwAll(){
-  let extra = []; try { const j = JSON.parse(localStorage.getItem(NWKEY) || 'null'); if (j && Array.isArray(j.items)) extra = j.items.filter(nwValid); } catch (e) {}
-  const by = {}; NEWS0.concat(extra).forEach(a => { by[a.id] = a; });
-  return Object.values(by).filter(a => a.date <= today()).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : a.lang < b.lang ? -1 : 1);
+  let extra = [], idx = []; try { const j = JSON.parse(localStorage.getItem(NWKEY) || 'null'); if (j && Array.isArray(j.items)) extra = j.items.filter(nwValid); if (j && Array.isArray(j.index)) idx = j.index.map(nwStub).filter(Boolean); } catch (e) {}
+  const by = {}; idx.concat(NEWS0, ...Object.values(NWM), extra).forEach(a => { by[a.id] = a; });
+  return Object.values(by).filter(a => a.date <= today()).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : a.lang < b.lang ? -1 : a.lang > b.lang ? 1 : b.id.length - a.id.length);
 }
 async function nwFetch(){
   let got = null;
   try { if (/^https?:/.test(location.protocol)){ const r = await fetch('news.json?t=' + Date.now(), {cache:'no-store'}); if (r.ok) got = await r.json(); } } catch (e) {}
   if (!got) try { if (window.claude && typeof window.claude.use === 'function'){ const db = await window.claude.use('db'); if (db){ const s = await Promise.race([db.doc('news/feed').get(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]); if (s && s.exists) got = s.data(); } } } catch (e) {}
   if (got && Array.isArray(got.items)){
-    const items = got.items.filter(nwValid).slice(0, 30), txt = JSON.stringify({items});
+    const items = got.items.filter(nwValid).slice(0, 30), txt = JSON.stringify({items, index:Array.isArray(got.index) ? got.index.filter(nwStub) : []});
     try { if (localStorage.getItem(NWKEY) !== txt){ localStorage.setItem(NWKEY, txt); if (!LS && !NWV && !SBV) render(); } } catch (e) {}
   }
+}
+/* the full stories of one month: from this device if the wanted story is there, else from the internet */
+async function nwMonth(ym, id){
+  const url = 'news/' + ym + '.json', has = l => !!l && (!id || l.some(a => a.id === id));
+  const take = j => { const l = j && Array.isArray(j.items) ? j.items.filter(nwValid) : null; if (has(l)) NWM[ym] = l; return has(l); };
+  if (has(NWM[ym])) return true;
+  let c = null; try { c = await caches.open(NWARCH); const m = await c.match(url); if (m && take(await m.json())) return true; } catch (e) {}
+  try { const r = await within(fetch(url + '?t=' + Date.now(), {cache:'no-store'}), 10000); if (!r.ok) return false; const cp = r.clone(), ok = take(await r.json()); if (ok && c) await c.put(url, cp).catch(() => {}); return ok; } catch (e) { return false; }
 }
 /* text from the feed is never trusted as markup: only <w>…</w> survives */
 const nwEN = t => hx(t).replace(/&lt;w&gt;(.*?)&lt;\/w&gt;/g, '<w>$1</w>');
@@ -7724,25 +7772,65 @@ function nwFrame(back){
   NWV.querySelector('#nwX').onclick = () => { try { speechSynthesis.cancel(); } catch (e) {} sfx.tap(); if (back) nwHome(); else nwClose(); };
   const b = NWV.querySelector('.sbbody'); b.scrollTop = 0; return b;
 }
+/* where the child was in the news shelf, kept while the app is open: tab, month, weeks opened or closed by hand, scroll */
+const NWH = {tab:'new', ym:'', hold:'', wk:{}, y:0};
+const nwMon = d => { const t = tkDate(d); t.setDate(t.getDate() - (t.getDay() + 6) % 7); return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`; };   // Monday of that week
+const nwEnM = (d, o) => tkDate(d).toLocaleDateString('en-SG', o);
+function nwStory(a, main){
+  const N = nwS(), r = N.read[a.id] || {}, zh = a.lang === 'zh', c = el('button', 'nwcard' + (r.n ? ' read' : ''));
+  const day = zh ? `${tkDate(a.date).toLocaleDateString('zh-SG', {weekday:'long'})} · ${+a.date.slice(5, 7)}月${+a.date.slice(8)}日 · 中文` : `${nwEnM(a.date, {weekday:'long'})} · ${nwEnM(a.date, {day:'numeric', month:'short'})} · English`;
+  c.innerHTML = `<span class="nwrow"><span class="nwic"><i style="font-style:normal">${hx(a.icon || '📰')}</i></span><span class="nwmeta"><small>${hx(day)}</small><b class="${zh ? 'zh' : ''}">${hx(a.title)}</b><span class="rtag${r.n ? ' ok' : ''}">${r.n ? (zh ? '✓ 读过了' : '✓ Read') + (r.best ? ` · ${zh ? '测验' : 'quiz'} ${r.best}/${r.qn || 3}` : '') : zh ? '还没读' : 'Not read yet'}</span></span>${main ? '' : TARR}</span>${main ? `<span class="btn go">${zh ? '读新闻 ▶' : 'READ ▶'}</span>` : ''}`;
+  c.onclick = () => { sfx.tap(); NWH.y = NWV.querySelector('.sbbody').scrollTop; nwRead(a); }; return c;
+}
 function nwHome(){
-  const N = nwS(), T = nwToday(), all = nwAll(), body = nwFrame(false);
-  const done = l => !!N.day[l];
-  const wrap = el('div', 'nwhome');
-  wrap.innerHTML = `<div class="nwmission${N.day.bonus ? ' ok' : ''}"><b>${N.day.bonus ? 'Today’s news mission is done! 今天的任务完成了！' : 'Today’s mission 今天的任务'}</b><span>Read 1 English + 1 中文 news story, and pass each quiz.</span><div class="nwchips"><i class="${done('en') ? 'ok' : ''}">${done('en') ? '✓' : '○'} English</i><i class="${done('zh') ? 'ok' : ''}">${done('zh') ? '✓' : '○'} 中文</i><em>🍓 +2 · ${icon('kcoin', 2)} +20</em></div></div><div class="nwgrid"></div>`;
-  const grid = wrap.querySelector('.nwgrid');
-  const card = a => {
-    const r = N.read[a.id] || {}, c = el('button', 'nwcard' + (r.n ? ' read' : ''));
-    c.innerHTML = `<span class="nwic">${hx(a.icon || '📰')}</span><span class="nwmeta"><small>${a.lang === 'zh' ? '中文' : 'ENGLISH'} · ${hx(nwDate(a))}${r.n ? ' · ✓ ' + (a.lang === 'zh' ? '读过了' : 'READ') : ' · ' + (a.lang === 'zh' ? '新' : 'NEW')}</small><b class="${a.lang === 'zh' ? 'zh' : ''}">${hx(a.title)}</b></span>`;
-    c.onclick = () => { sfx.tap(); nwRead(a); }; return c;
-  };
-  ['en', 'zh'].forEach(l => { if (T[l]) grid.append(card(T[l])); });
-  const rest = all.filter(a => a !== T.en && a !== T.zh).slice(0, 12);
-  if (rest.length){ wrap.append(el('h4', 'nwh', 'Earlier news · 之前的新闻')); const g2 = el('div', 'nwgrid small'); rest.forEach(a => g2.append(card(a))); wrap.append(g2); }
-  if (!T.en && !T.zh) wrap.append(el('p', 'small', 'No news yet. Come back soon!'));
-  body.append(wrap);
+  const N = nwS(), all = nwAll(), next = nwToday(), body = nwFrame(false), wrap = el('div', 'nwhome'), isRead = a => !!(N.read[a.id] || {}).n;
+  /* today: one English and one 中文. A language that is done today shows the story that was read */
+  const top = ['en', 'zh'].map(l => (N.day[l] && all.find(a => a.lang === l && isRead(a) && N.read[a.id].d === today())) || next[l]).filter(Boolean);
+  const box = el('div', 'nwtoday'), two = el('div', 'nwlist'), first = N.day.bonus ? null : top.find(a => !isRead(a));
+  box.append(el('div', 'nwgoal' + (N.day.bonus ? ' ok' : ''), N.day.bonus ? '<b>✓ 今天的新闻读完了！ All done today!</b>' : `<b>今天的新闻 Today’s news</b><span>${N.day.en ? '✓' : '○'} English</span><span>${N.day.zh ? '✓' : '○'} 中文</span><span>🍓 +2 · ${icon('kcoin', 2)} +20</span>`));
+  top.forEach(a => two.append(nwStory(a, a === first))); box.append(two); wrap.append(box);
+  if (!top.length) wrap.append(el('div', 'nwempty', '还没有新闻。 No news yet. Come back soon!'));
+  /* everything else: not read / read → year → month → week. Stories shown above are not repeated here */
+  const rest = all.filter(a => !top.some(t => t.id === a.id)), lists = {new:rest.filter(a => !isRead(a)), read:rest.filter(isRead)};
+  if (rest.length){ const sh = el('div', 'nwshelf'); wrap.append(sh); nwShelf(sh, lists, rest); }
+  body.append(wrap); body.scrollTop = NWH.y;
+}
+function nwShelf(sh, lists, rest){
+  const y0 = () => { NWH.y = NWV.querySelector('.sbbody').scrollTop; }, redraw = () => { y0(); sh.innerHTML = ''; nwShelf(sh, lists, rest); NWV.querySelector('.sbbody').scrollTop = NWH.y; };
+  const list = lists[NWH.tab], mOf = a => a.date.slice(0, 7), months = [...new Set(rest.map(mOf))], count = m => list.filter(a => mOf(a) === m).length;
+  if (NWH.hold !== NWH.ym && !count(NWH.ym) || !months.includes(NWH.ym)) NWH.ym = months.find(count) || months[0];   // the month the child picked, else the newest one that has something on this page
+  sh.append(el('h3', '', '所有新闻 All news'));
+  const pick = (cls, items) => { const d = el('div', cls); items.forEach(([label, on, go, aria]) => { const b = el('button', on ? 'on' : '', label); b.setAttribute('aria-pressed', on); if (aria) b.setAttribute('aria-label', aria); b.onclick = () => { sfx.tap(); go(); redraw(); }; d.append(b); }); sh.append(d); };
+  pick('nwtabs', [['new', '还没读 New'], ['read', '✓ 读过了 Read']].map(([k, t]) => [`${t} · ${lists[k].length}`, NWH.tab === k, () => { NWH.tab = k; NWH.wk = {}; NWH.hold = ''; }]));
+  const years = [...new Set(months.map(m => m.slice(0, 4)))], yr = NWH.ym.slice(0, 4);
+  if (years.length > 1) pick('nwyears', years.map(y => [y, y === yr, () => { if (y === yr) return; const ms = months.filter(m => m.startsWith(y)); NWH.ym = ms.find(count) || ms[0]; NWH.wk = {}; NWH.hold = NWH.ym; }]));
+  const ms = months.filter(m => m.startsWith(yr)).reverse();
+  pick('nwmons', ms.map(m => { const n = count(m), en = nwEnM(m + '-01', {month:'short'}); return [`${+m.slice(5)}月<small>${en} · ${n || (NWH.tab === 'new' ? '✓' : 0)}</small>`, m === NWH.ym, () => { NWH.ym = m; NWH.wk = {}; NWH.hold = m; }, `${en} ${yr}, ${n} ${NWH.tab === 'new' ? 'not read yet' : 'read'}`]; }));
+  const here = list.filter(a => mOf(a) === NWH.ym);
+  if (!here.length) sh.append(el('div', 'nwempty', NWH.tab === 'new' ? '这个月的新闻都读完了！🌟 You have read all the news of this month!' : '这个月还没有读过的新闻。 Nothing read in this month yet.'));
+  const wks = {}; here.forEach(a => { (wks[nwMon(a.date)] = wks[nwMon(a.date)] || []).push(a); });
+  const now = nwMon(today()), prev = nwMon((d => { d.setDate(d.getDate() - 7); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; })(tkDate(today())));
+  Object.keys(wks).sort().reverse().forEach((k, i) => {
+    /* a week that crosses into another month shows only the days of this month */
+    const s = tkDate(k), e = tkDate(k), [Y, M] = NWH.ym.split('-').map(Number); e.setDate(e.getDate() + 6);
+    const d1 = s.getMonth() + 1 === M ? s.getDate() : 1, d2 = e.getMonth() + 1 === M ? e.getDate() : new Date(Y, M, 0).getDate();
+    const open = NWH.wk[k] === undefined ? i === 0 : NWH.wk[k], w = el('section', 'nwweek');
+    const span = `${M}月${d1}日${d2 > d1 ? `–${d2}日` : ''}`, h = el('button', 'nwwk', `<span aria-hidden="true">${open ? '▼' : '▶'}</span><b>${k === now ? '这个星期 This week' : k === prev ? '上个星期 Last week' : span}</b><span>${k === now || k === prev ? span + ' · ' : ''}${wks[k].length} 篇</span>`);
+    h.setAttribute('aria-expanded', open); h.onclick = () => { sfx.tap(); NWH.wk[k] = !open; redraw(); };
+    w.append(h); if (open){ const g = el('div', 'nwlist'); wks[k].forEach(a => g.append(nwStory(a))); w.append(g); }
+    sh.append(w);
+  });
+  if (here.some(a => a.stub)) nwMonth(NWH.ym);   // get this month ready, so its stories also open later without internet
 }
 function nwPop(html){ document.querySelectorAll('.sbpop').forEach(p => p.remove()); const p = el('div', 'sbpop', html); NWV.append(p); setTimeout(() => p.remove(), 4200); }
-function nwRead(a){
+async function nwRead(a){
+  if (a.stub){
+    const v = NWV, ym = a.date.slice(0, 7), wait = nwFrame(true); wait.append(el('div', 'nwempty', '正在拿这篇新闻… Getting this story…'));
+    const mark = wait.firstChild, ok = await nwMonth(ym, a.id);
+    if (NWV !== v || !mark.isConnected) return;   // the child went somewhere else meanwhile
+    if (!ok){ mark.textContent = '这篇旧新闻要有网络才能打开。连上网络后再试一次。 This older story needs the internet. Try again when you are online.'; return; }
+    a = NWM[ym].find(x => x.id === a.id);
+  }
   const N = nwS(), zh = a.lang === 'zh', body = nwFrame(true);
   const paras = a.paras.concat(N.lv === 3 && a.more ? [a.more] : []);
   const draw = () => {
@@ -7802,7 +7890,8 @@ function nwDone(a, right, n, fb){
   if (first){ P.berries = (P.berries || 0) + 1; if (P.buddy) addFr(P.buddy, 2); cbCredit(10); gain.push('🍓 +1', '⚡ +10 XP'); }
   let bonus = false;
   if (N.day.en && N.day.zh && !N.day.bonus){ N.day.bonus = bonus = true; S.coins = (S.coins || 0) + 20; logCoins(20, 'News: English + 中文'); P.berries = (P.berries || 0) + 2; if (P.buddy) addFr(P.buddy, 3); }
-  const ids = Object.keys(N.read); if (ids.length > 80) ids.sort((x, y) => (N.read[x].d || '') < (N.read[y].d || '') ? -1 : 1).slice(0, ids.length - 80).forEach(k => delete N.read[k]);
+  /* never forget that a story was read. Only the newest 80 keep all details (title, level, feedback) */
+  const ids = Object.keys(N.read); if (ids.length > 80) ids.sort((x, y) => (N.read[x].d || '') < (N.read[y].d || '') ? -1 : 1).slice(0, ids.length - 80).forEach(k => { const o = N.read[k]; if (o.t) N.read[k] = {n:o.n, d:o.d, best:o.best, qn:o.qn, lang:o.lang}; });
   save();
   const T = nwToday(), other = zh ? 'en' : 'zh', next = !N.day[other] && T[other] ? T[other] : null, body = nwFrame(true);
   body.innerHTML = `<div class="cbdone">${kibi(bonus ? 'wow' : 'happy', {scale:5})}<h2>${bonus ? (zh ? '今天的新闻任务完成了！' : 'News mission complete!') : zh ? '读完了，真棒！' : 'Well read!'}</h2>
