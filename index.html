@@ -284,6 +284,7 @@ svg.px{display:inline-block;vertical-align:middle;shape-rendering:crispEdges;ima
 .col .op{font-size:calc(34px * var(--k));padding-right:8px}
 .col .rule{grid-column:1/-1;height:4px;background:var(--ink);width:100%}
 .col .bx{width:calc(46px * var(--k));height:calc(50px * var(--k));box-shadow:inset 0 0 0 3px #9AA9C4;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(154,169,196,.18) 6px 9px)}
+.col .ansrow{grid-column:2 / -1;display:grid;grid-template-columns:repeat(var(--c),calc(52px * var(--k)));gap:6px 4px;align-items:center;justify-items:center}
 .col .t{color:#2F6FDE}.col .o{color:#C9701B}
 .plates{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:620px}
 .plate{width:calc(78px * var(--k));min-height:calc(78px * var(--k));border-radius:46%;border:4px solid var(--grp);background:#fff;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0;padding:8px}
@@ -1591,6 +1592,14 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .choice.no::after,.numbox.no::after,.slots.no::after{content:"✕";background:#5B5670}
 .numbox,.slots{position:relative}
 .lesson .numbox{height:64px;min-width:200px;font-size:var(--t-answer)}
+.lesson .col .numbox.ansrow{height:auto;min-width:0;margin:0;padding:0;background:none;box-shadow:none;font-size:inherit}
+.lesson .ansrow .bx{display:grid;place-items:center;height:calc(54px * var(--k));cursor:pointer;color:var(--ink)}
+.lesson .ansrow .bx.full{background:#fff;box-shadow:inset 0 0 0 3px #5B5670}
+.lesson .ansrow .bx.on{background:#FFF1C4;box-shadow:inset 0 0 0 4px #C98A06}
+.lesson .ansrow.yes .bx.full{background:var(--goodbg);box-shadow:inset 0 0 0 4px #2E7F34}
+.lesson .ansrow.no .bx.full{background:#D9DCE3;color:#5B5670;text-decoration:line-through}
+.ansrow.yes::after,.ansrow.no::after{right:auto;left:-32px;top:calc(50% - 14px)}
+.lesson .ansrow.yes .bx.on,.lesson .ansrow.no .bx.on{background:none;box-shadow:inset 0 0 0 3px #9AA9C4}
 .lesson .numbox .ph{color:#6A6380}
 .lesson .numbox .u{font-size:var(--tc)}
 .lesson .numbox.no{background:#D9DCE3;color:#5B5670;text-decoration:line-through}
@@ -2062,7 +2071,7 @@ function bondSVG(w, a, b, miss){
 function column(a, b, op){
   const d = n => [Math.floor(n / 10) || '', n % 10];
   const [at, ao] = d(a), [bt, bo] = d(b);
-  return `<div class="col"><span></span><span class="h">Tens</span><span class="h">Ones</span><span></span><span class="t">${at}</span><span class="o">${ao}</span><span class="op">${op}</span><span class="t">${bt}</span><span class="o">${bo}</span><span class="rule"></span><span></span><span class="bx"></span><span class="bx"></span></div>`;
+  return `<div class="col"><span></span><span class="h">Tens</span><span class="h">Ones</span><span></span><span class="t">${at}</span><span class="o">${ao}</span><span class="op">${op}</span><span class="t">${bt}</span><span class="o">${bo}</span><span class="rule"></span><span></span><span class="ansrow" style="--c:2"><span class="bx"></span><span class="bx"></span></span></div>`;
 }
 function clockSVG(h, m, size = 220){
   let ticks = '';
@@ -3309,7 +3318,7 @@ const words3d = n => { const h = Math.floor(n / 100), r = n % 100; return (h ? O
 function column3(a, b, op){
   const d = n => [Math.floor(n / 100) || '', Math.floor(n / 10) % 10, n % 10];
   const A = d(a), B = d(b); if (b < 100) B[0] = ''; if (b < 10) B[1] = '';
-  return `<div class="col" style="grid-template-columns:auto repeat(3,calc(52px * var(--k)))"><span></span><span class="h">H</span><span class="h">T</span><span class="h">O</span><span></span><span>${A[0]}</span><span class="t">${A[1]}</span><span class="o">${A[2]}</span><span class="op">${op}</span><span>${B[0]}</span><span class="t">${B[1]}</span><span class="o">${B[2]}</span><span class="rule"></span><span></span><span class="bx"></span><span class="bx"></span><span class="bx"></span></div>`;
+  return `<div class="col" style="grid-template-columns:auto repeat(3,calc(52px * var(--k)))"><span></span><span class="h">H</span><span class="h">T</span><span class="h">O</span><span></span><span>${A[0]}</span><span class="t">${A[1]}</span><span class="o">${A[2]}</span><span class="op">${op}</span><span>${B[0]}</span><span class="t">${B[1]}</span><span class="o">${B[2]}</span><span class="rule"></span><span></span><span class="ansrow" style="--c:3"><span class="bx"></span><span class="bx"></span><span class="bx"></span></span></div>`;
 }
 const flats = (h, t, o) => `<div class="tens">${'<div class="flat"></div>'.repeat(h)}${tensOnes(t, o).replace('<div class="tens">', '').replace(/<\/div>$/, '')}</div>`;
 const nq = (prompt, answer, hints, explain, extra) => Object.assign({prompt, visual:'', kind:'number', answer, hints, explain}, extra);
@@ -7923,7 +7932,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 G';
+const APPV = '2026-12-30 H';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -9172,7 +9181,9 @@ function buildAnswer(q, box){
     else ch.style.setProperty('--n', len > 14 ? 1 : n === 3 ? (len <= 7 ? 3 : 1) : n >= 4 && len <= 3 ? Math.min(n, 5) : 2);
     box.append(ch);
   } else if (q.kind === 'number'){
-    const nb = el('div', 'numbox'); nb.id = 'numbox';
+    /* a sum set out in columns: the digits go straight into the boxes under it */
+    const row = !q.steps && document.querySelector('#lbody .qvis .col .ansrow'), nb = row || el('div', 'numbox'); nb.id = 'numbox';
+    if (row){ row.classList.add('numbox'); LS.cell = undefined; [...row.children].forEach((c, i) => c.onclick = () => { if (LS.demo || !$('#sheet').hidden) return; sfx.tap(); LS.cell = i; nb.right = i < row.children.length - 1; drawNum(); }); }
     const kp = el('div', 'keypad');
     [1,2,3,4,5,6,7,8,9,'del',0,'ok'].forEach(k => {
       if (k === 'ok'){ kp.append(el('span')); return; }
@@ -9181,7 +9192,7 @@ function buildAnswer(q, box){
       b.onclick = () => key(k);
       kp.append(b);
     });
-    box.append(nb, kp); drawNum();
+    if (!row) box.append(nb); box.append(kp); drawNum();
   } else {
     const slots = el('div', 'slots'); slots.id = 'slots';
     const tiles = el('div', 'tiles'); tiles.id = 'tiles';
@@ -9191,13 +9202,33 @@ function buildAnswer(q, box){
 }
 function key(k){
   const q = LS && LS.queue[LS.i]; if (!q || LS.demo || q.kind !== 'number' || !$('#sheet').hidden) return;
+  if ($('#numbox').classList.contains('ansrow')){ colKey(k); return; }
   if (k === 'del') LS.num = LS.num.slice(0, -1);
   else if (LS.num.length < 4) LS.num = (LS.num === '0' ? '' : LS.num) + k;
   sfx.tap(); drawNum(); updateCheck(); fxAnim($('#numbox'), 'sel', 200);
 }
+/* column sums: ones first, then to the left, as the tips teach. Tap another box to start there: then it goes on to the right */
+function colKey(k){
+  const nb = $('#numbox'), C = nb.cells, n = C.length, H = nb.typed; let at = LS.cell;
+  if (k === 'del'){ if (at == null || !C[at]) at = H.pop(); if (at == null) return; C[at] = ''; nb.typed = H.filter(i => i !== at); LS.cell = at; }
+  else {
+    if (at == null) return;   /* every box is full */
+    C[at] = String(k); nb.typed = H.filter(i => i !== at).concat(at);
+    const empty = d => { let i = at + d; while (i >= 0 && i < n && C[i]) i += d; return i >= 0 && i < n ? i : null; }, d = nb.right ? 1 : -1;
+    LS.cell = empty(d) ?? empty(-d);
+  }
+  const from = C.findIndex(Boolean); LS.num = from >= 0 && C.slice(from).every(Boolean) ? C.slice(from).join('') : '';   /* a gap in the middle is not an answer yet */
+  nb.num = LS.num; sfx.tap(); drawNum(); updateCheck(); if (k !== 'del') fxAnim(nb.children[at], 'sel', 200);
+}
 function drawNum(){
   const q = LS.queue[LS.i], nb = $('#numbox'); if (!nb) return;
   nb.classList.remove('no');
+  if (nb.classList.contains('ansrow')){
+    const n = nb.children.length;
+    if (!nb.cells || nb.num !== LS.num){ nb.cells = LS.num.padStart(n, ' ').slice(-n).split('').map(x => x.trim()); nb.typed = []; nb.right = false; nb.num = LS.num; LS.cell = LS.num ? null : n - 1; }
+    [...nb.children].forEach((c, i) => { c.textContent = nb.cells[i]; c.classList.toggle('full', !!nb.cells[i]); c.classList.toggle('on', i === LS.cell); });
+    return;
+  }
   nb.innerHTML = `${q.pre ? `<span class="u">${q.pre}</span>` : ''}${LS.num ? `<span>${LS.num}</span>` : '<span class="ph">?</span>'}${q.unit ? `<span class="u">${q.unit}</span>` : ''}`;
 }
 function drawOrder(){
