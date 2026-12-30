@@ -1027,6 +1027,12 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 .zmrow{display:flex;align-items:center;gap:16px;text-align:left;background:#fff;padding:8px 16px;box-shadow:var(--pf), var(--bevel);margin:4px;border:0;color:var(--ink);cursor:pointer}.zmrow.heard{background:#FFF6DC}
 .zmspk{flex:0 0 44px;display:grid;place-items:center;height:44px}.zmline{font:400 28px/1.9 var(--zhfont)}.zmline b{font-weight:400;color:#B3402B}.zmline rt{font:400 14px/1 var(--body)}.zmline small{display:block;font:700 var(--t-body)/1.3 var(--body);color:var(--muted);padding-bottom:4px}
 .notyet{align-self:center;min-height:56px}
+.zmen .zmtag,.zmen .zmq{font-family:var(--body);line-height:1.4}.zmen .zmcard{flex-direction:column;gap:16px;width:calc(100% - 8px);max-width:640px}.zmen .iconbtn{min-width:44px;min-height:44px}.zmen .zmopts .choice.txt{font-family:var(--body);font-weight:700;font-size:var(--t-question)}
+.zwbig{font:700 var(--t-answer)/1.2 var(--body);overflow-wrap:anywhere}.zwex{margin:0;font:400 var(--t-question)/1.4 var(--body)}.zwex b,.zmen .zmline b{font-weight:700;color:#B3402B}
+.zwrows{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left}.zwrows div{display:flex;align-items:baseline;gap:16px;font:400 var(--t-button)/1.3 var(--body)}.zwrows b{flex:0 0 38%;font-size:32px;text-align:right}
+.zmen .zmline{font:700 32px/1.3 var(--body)}.zmen .zmbody.list{justify-content:flex-start}
+@media (min-width:600px){.zmen .list .zmrows{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px}}
+@media (max-height:699px) and (min-width:600px){.zmen .zmopts{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px}}
 @media (max-width:599px){.zmcard{flex-direction:column;gap:12px;padding:16px 20px}.zmbody{gap:16px}.zmpic{font-size:64px}.zmopts.row{gap:8px}.zmopts.row .choice{min-width:80px;padding:8px}.zmline{font-size:24px}.zmfoot{gap:12px}.zmfoot .btn{padding-left:8px;padding-right:8px}}
 @media (max-height:699px){.zmbody{gap:12px;padding-top:4px}.zmbar{padding-top:4px;padding-bottom:4px}.zmfoot{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.zmcard{padding:12px 20px}}
 @media (max-height:699px) and (min-width:600px){.zmbig{font-size:22vh;padding:8px 24px}.zmcard{flex-direction:row}.zmpic{font-size:56px}.zmfoot .btn{min-height:56px}.zmword{line-height:1.7}}
@@ -2721,7 +2727,8 @@ en_syll(d){
 },
 en_sight(d){
   if (d <= 1){
-    const w = pick(EN.SIGHT.filter(x => x.length >= (d === 0 ? 3 : 4) && x !== 'I'));
+    const w = wPick('en_sight', EN.SIGHT.filter(x => x.length >= (d === 0 ? 3 : 4)), x => x, EN.SIGHT.filter(x => x.length >= 3));
+    if (wAsked(w)) return wTag(w, dictQ({lang:'en'}, w));
     const bads = new Set();
     const vowels = 'aeiou';
     for (let t = 0; t < 30 && bads.size < 4; t++){
@@ -2732,22 +2739,23 @@ en_sight(d){
       else { const i = rand(0, w.length - 1); b = w.slice(0, i + 1) + w[i] + w.slice(i + 1); }
       if (b !== w && !EN.SIGHT.includes(b)) bads.add(b);
     }
-    return enQ('Which word is spelled correctly?', {say:`Which word is spelled correctly? ${w}.`, visual:'', kind:'choice', options:shuffle([w, ...[...bads].slice(0, 2)]).map(x => opt(x, x, {txt:1})), answer:w,
-      hints:['Look at each word letter by letter.', 'Which one looks like the word you see in your storybooks?', 'Press the speaker to hear the word, then check each letter.'], explain:`“${w}” is spelled ${w.split('').join('-')}.`});
+    return wTag(w, enQ('Which word is spelled correctly?', {say:`Which word is spelled correctly? ${w}.`, visual:'', kind:'choice', options:shuffle([w, ...[...bads].slice(0, 2)]).map(x => opt(x, x, {txt:1})), answer:w,
+      hints:['Look at each word letter by letter.', 'Which one looks like the word you see in your storybooks?', 'Press the speaker to hear the word, then check each letter.'], explain:`“${w}” is spelled ${w.split('').join('-')}.`}));
   }
-  const [s, a, bad] = pick(EN.SIGHT_FILL);
-  return enQ(s, {visual:'', kind:'choice', options:shuffle([a, ...bad]).map(x => opt(x, x, {txt:1})), answer:a,
-    hints:['Read the sentence with each word in the gap.', 'Which one makes sense and is spelled the right way?'], explain:s.replace('___', a)});
+  const [s, a, bad] = wPick('en_sight', EN.SIGHT_FILL, x => x[1].toLowerCase()), k = a.toLowerCase();
+  if (wAsked(k)) return wTag(k, dictQ({lang:'en'}, k));
+  return wTag(k, enQ(s, {visual:'', kind:'choice', options:shuffle([a, ...bad]).map(x => opt(x, x, {txt:1})), answer:a,
+    hints:['Read the sentence with each word in the gap.', 'Which one makes sense and is spelled the right way?'], explain:s.replace('___', a)}));
 },
 en_plural(d){
   const grp = d === 3 ? pick([0, 1, 2]) : d;
-  const [one, many] = pick(EN.PLURAL[grp]);
+  const [one, many] = grp === 2 ? wPick('en_plural', EN.PLURAL[2], x => x[0]) : pick(EN.PLURAL[grp]);
   let wrong;
   if (grp === 2) wrong = EN.WRONGPL[one];
   else if (grp === 1) wrong = [one + 's', one];
   else wrong = [one + 'es', one];
   const H = grp === 0 ? ['“Two” means more than one.', 'Most words just add “s” for more than one.'] : grp === 1 ? ['“Two” means more than one.', 'Words that end in s, x, sh or ch add “es”. Look at the end of the word.'] : ['This word changes in a special way. It does not just add “s”.', 'Say “one … , two …” out loud. Which one have you heard before?'];
-  return enQ(`One ${one}, two ___.`, {visual:pe(one, 2) ? panel(pe(one, 2)) : '', kind:'choice', options:shuffle([many, ...wrong.filter(x => x !== many)].slice(0, 3)).map(x => opt(x, x, {txt:1})), answer:many, hints:H, explain:`One ${one}, two ${many}.`});
+  return enQ(`One ${one}, two ___.`, {visual:pe(one, 2) ? panel(pe(one, 2)) : '', kind:'choice', options:shuffle([many, ...wrong.filter(x => x !== many)].slice(0, 3)).map(x => opt(x, x, {txt:1})), answer:many, hints:H, explain:`One ${one}, two ${many}.`, w:one});
 },
 en_article(d){
   if (d <= 1){
@@ -2761,17 +2769,17 @@ en_article(d){
 },
 en_opp(d){
   const pairs = EN.OPP.filter(p => p[0] !== 'old' && p[1] !== 'old');
-  const [a, b] = pick(pairs), flip = coin(), q = flip ? b : a, ans = flip ? a : b;
+  const [a, b] = wPick('en_opp', pairs, x => x[0]), flip = wAsked(a) ? !LS.queue.some(x => x.w === a && x.flip) : coin(), q = flip ? b : a, ans = flip ? a : b;
   const pool = pairs.flat().filter(w => w !== a && w !== b);
   return enQ(`What is the opposite of “${q}”?`, {visual:'', kind:'choice', options:shuffle([ans, ...shuffle(pool).slice(0, 2)]).map(x => opt(x, x, {txt:1})), answer:ans,
-    hints:['Opposite means as different as can be.', `Picture something that is “${q}”. Now picture the other end. What word fits?`], explain:`“${q}” and “${ans}” are opposites.`});
+    hints:['Opposite means as different as can be.', `Picture something that is “${q}”. Now picture the other end. What word fits?`], explain:`“${q}” and “${ans}” are opposites.`, w:a, flip});
 },
 en_contr(d){
-  const [s, l] = pick(EN.CONTR), others = shuffle(EN.CONTR.filter(c => c[0] !== s)).slice(0, 2);
-  if (d <= 1) return enQ(`What does “${s}” mean?`, {visual:'', kind:'choice', options:shuffle([l, ...others.map(o => o[1])]).map(x => opt(x, x, {txt:1})), answer:l,
-    hints:['The little mark ’ takes the place of missing letters.', 'Look at the first part of the short word. Which answer starts the same way?'], explain:`“${s}” is short for “${l}”.`});
+  const [s, l] = wPick('en_contr', EN.CONTR, x => x[0]), others = shuffle(EN.CONTR.filter(c => c[0] !== s)).slice(0, 2);
+  if (d <= 1 && !wAsked(s)) return enQ(`What does “${s}” mean?`, {visual:'', kind:'choice', options:shuffle([l, ...others.map(o => o[1])]).map(x => opt(x, x, {txt:1})), answer:l,
+    hints:['The little mark ’ takes the place of missing letters.', 'Look at the first part of the short word. Which answer starts the same way?'], explain:`“${s}” is short for “${l}”.`, w:s});
   return enQ(`What is the short form of “${l}”?`, {visual:'', kind:'choice', options:shuffle([s, ...others.map(o => o[0])]).map(x => opt(x, x, {txt:1})), answer:s,
-    hints:['The short form joins the two words and uses ’ for missing letters.', 'Find the answer that starts like the first word.'], explain:`“${l}” becomes “${s}”.`});
+    hints:['The short form joins the two words and uses ’ for missing letters.', 'Find the answer that starts like the first word.'], explain:`“${l}” becomes “${s}”.`, w:s});
 },
 en_pron(d){
   const [s, a, bad] = pick(EN.PRON);
@@ -2788,9 +2796,10 @@ en_be(d){
 },
 en_past(d){
   const tier = d === 0 ? 0 : d === 1 ? pick([0, 1]) : 1;
-  const [s, a, bad] = pick(EN.PAST[tier]);
+  const [s, a, bad] = tier === 1 ? wPick('en_past', EN.PAST[1], x => x[1]) : pick(EN.PAST[0]);
+  if (tier === 1 && wAsked(a)) return enQ(`Today: “${bad[0]}”. Yesterday: “___”.`, {visual:'', kind:'choice', options:shuffle([a, ...bad]).map(x => opt(x, x, {txt:1})), answer:a, hints:['The word “yesterday” tells us it already happened.', 'This word changes in a special way. It does not add “ed”.'], explain:`Today: “${bad[0]}”. Yesterday: “${a}”.`, w:a});
   return enQ(s, {visual:'', kind:'choice', options:shuffle([a, ...bad]).map(x => opt(x, x, {txt:1})), answer:a,
-    hints:['Words like “yesterday” or “last…” tell us it already happened.', tier === 0 ? 'Many action words add “ed” for things that already happened.' : (() => { const ex = pick([['run', 'ran'], ['see', 'saw'], ['eat', 'ate'], ['go', 'went'], ['swim', 'swam']].filter(p => p[1] !== a)); return `Some action words change in a special way for the past, like “${ex[0]}” becomes “${ex[1]}”. Which word sounds like it already happened?`; })()], explain:s.replace('___', a)});
+    hints:['Words like “yesterday” or “last…” tell us it already happened.', tier === 0 ? 'Many action words add “ed” for things that already happened.' : (() => { const ex = pick([['run', 'ran'], ['see', 'saw'], ['eat', 'ate'], ['go', 'went'], ['swim', 'swam']].filter(p => p[1] !== a)); return `Some action words change in a special way for the past, like “${ex[0]}” becomes “${ex[1]}”. Which word sounds like it already happened?`; })()], explain:s.replace('___', a), w:a});
 },
 en_prep(d){
   if (d <= 1){
@@ -3860,8 +3869,9 @@ function openLessonUI(){ noResult();  $('#checkBtn').classList.remove('pulse'); 
 function startLearn(id){
   if (zhKind(id) || /^zh2_/.test(id)){ startLesson(id, {re:true}); return; }   /* 华文 lessons teach their own new characters first */
   LS = {mode:'learn', id, keys:new Set(), queue:[], i:0, firstRight:0, answered:0, combo:0, skips:0, wrongNow:0, hintLvl:0, usedHint:false, perSkill:{}};
-  LS.queue = [makeQ(id, 0), makeQ(id, 0), makeQ(id, Math.min(1, sk(id).lvl))];
-  openLessonUI(); showDemo();
+  const L = LS, part = newPart(id, 0, {re:sk(id).learned}); if (part) LS.wset = new Set(part.set);
+  [0, 0, Math.min(1, sk(id).lvl)].forEach(d => LS.queue.push(makeQ(id, d)));
+  openLessonUI(); if (part) part.run(() => { if (LS === L) showDemo(); }); else showDemo();
 }
 function showDemo(){
   const q = unstep(LS.queue[LS.i]);
@@ -3869,7 +3879,11 @@ function showDemo(){
   showQ(true);
   const wrap = $('#lbody .q');
   const tag = el('div', 'modetag demotag', `${icon('bulb', 3)} WATCH KIBI FIRST · tap NEXT STEP`);
-  if (LS.mode === 'learn'){ const sk1 = el('button', 'skipdemo', 'I know this! Skip ▶'); sk1.onclick = () => { const id = LS.id; sk(id).learned = true; save(); startLesson(id, {skipLearn:true}); }; tag.append(sk1); }
+  if (LS.mode === 'learn'){ const sk1 = el('button', 'skipdemo', 'I know this! Skip ▶'); sk1.onclick = () => { const id = LS.id; sk(id).learned = true; save(); startLesson(id, {skipLearn:true, wset:LS.wset}); }; tag.append(sk1); }
+  else if (q.nk){
+    tag.innerHTML = `${icon('bulb', 3)} NEW KIND · WATCH KIBI FIRST`;
+    const sk2 = el('button', 'skipdemo', 'I know this! Skip ▶'); sk2.onclick = () => { if (LS && LS.demo && LS.queue[LS.i] === q) demoEnd(q); }; tag.append(sk2);
+  }
   else tag.innerHTML = `${icon('bulb', 3)} LET’S LEARN IT TOGETHER · tap NEXT STEP`;
   wrap.prepend(tag);
   const qa = wrap.querySelector('.qans'); qa.classList.add('demo');
@@ -3905,12 +3919,16 @@ function demoStep(){
     $('#checkBtn').textContent = 'TRY ONE TOGETHER';
     return;
   }
+  demoEnd(q);
+}
+function demoEnd(q){
+  qShown(q); try{ speechSynthesis.cancel(); }catch(e){}
   LS.demo = null; LS.i++; $('#checkBtn').textContent = 'CHECK'; $('#checkBtn').classList.remove('pulse'); $('#hintBtn').hidden = false; if (LS.i >= LS.queue.length) (LS.mode === 'learn' ? finishLearn : finish)(); else showQ();
 }
 function finishLearn(){
   const s = sk(LS.id); s.learned = true; if (S.focus && S.focus[LS.id]) S.focus[LS.id].done = true; logSession(); save();
-  const id = LS.id;
-  showResult(el('div', 'result', rhead('happy', 'Your turn!', 'You watched and tried it together. Now show Kibi what you can do!')), 'START THE LESSON', () => startLesson(id, {skipLearn:true}));
+  const id = LS.id, wset = LS.wset;
+  showResult(el('div', 'result', rhead('happy', 'Your turn!', 'You watched and tried it together. Now show Kibi what you can do!')), 'START THE LESSON', () => startLesson(id, {skipLearn:true, wset}));
 }
 
 /* ---------- level check (adaptive placement) ---------- */
@@ -4070,7 +4088,9 @@ function startDict(id, onlyWeak){
   const words = onlyWeak ? dictWeak(L) : L.words.slice();
   if (!words.length) return;
   LS = {id:null, dict:L.id, dictName:L.name, mode:'dict', keys:new Set(), queue:shuffle(words).map(w => dictQ(L, w)), i:0, firstRight:0, answered:0, combo:0, skips:0, wrongNow:0, hintLvl:0, usedHint:false, perSkill:{}, t0:Date.now(), fwRun:0, slow:false};
-  openLessonUI(); showQ();
+  const L0 = LS, go = () => { if (LS === L0) showQ(); }, fresh = L.lang === 'en' && !onlyWeak ? words.filter(w => !dw()[dkey(L, w)]) : [];
+  openLessonUI();
+  if (fresh.length) ewRead(fresh, {quit:lessonQuit, done:go}); else go();   /* English words not tried before: look and listen first */
 }
 function dictRecord(q, ok){
   const L = dictLists().find(x => x.id === q.dict); if (!L) return;
@@ -5851,10 +5871,11 @@ function p2eSets(k){
   return P2E_SETS[k] || (P2E_SETS[k] = P2E[k].map(set => { let t = ''; return set.split('\n').reduce((a, ln) => { if (ln.startsWith('T:')) t = ln.slice(2); else a.push({p:ln.split('|'), t}); return a; }, []); }));
 }
 /* d 0: easy · 1: mostly middle · 2: middle and hard · 3 and up: hard */
-function p2ePick(k, d){
+function p2ePool(k, d){
   const [E, C, H] = p2eSets(k);
-  return pick(d <= 0 ? E : d === 1 ? E.concat(C, C) : d === 2 ? C.concat(C, H) : H);
+  return d <= 0 ? E : d === 1 ? E.concat(C, C) : d === 2 ? C.concat(C, H) : H;
 }
+const p2ePick = (k, d) => pick(p2ePool(k, d));
 const txtOpts = a => shuffle(a).map(x => opt(x, x, {txt:1}));
 const p2eFill = (k, d, hints, extra) => { const S = p2ePick(k, d).p; return cq(S[0], txtOpts(S.slice(1)), S[1], hints, /___/.test(S[0]) ? S[0].replace('___', S[1]) : `The answer is “${S[1]}”.`, typeof extra === 'function' ? extra(S) : extra); };
 const p2eStory = (k, d, hints, lead) => { const {p:S, t} = p2ePick(k, d); return cq(S[0], txtOpts(S.slice(1)), S[1], hints, `${lead}: ${S[1]}.`, {visual:panel(`<p class="story">${hx(t)}</p>`), say:`${t} ${S[0]}`}); };
@@ -5863,15 +5884,22 @@ e2_vowelteam:d => p2eFill('e2_vowelteam', d, ['Say each word out loud and listen
 e2_rcontrol:d => p2eFill('e2_rcontrol', d, ['Listen for the vowel + r sound.', 'er, ir and ur can sound the same. Picture the word in your storybook.']),
 e2_silent:d => p2eFill('e2_silent', d, ['Say the word out loud. Which letters can you NOT hear?', 'Some letters are silent: kn, wr, mb. c and g can be soft before e, i and y.']),
 e2_spell(d){
-  const W = p2ePick('e2_spell', d).p;
-  return cq('Which word is spelled correctly?', txtOpts(W), W[0], ['Say the word slowly in parts.', 'Check each part with how it looks in your books.'], `“${W[0]}” is spelled ${W[0].split('').join('-')}.`, {say:`Which word is spelled correctly? ${W[0]}.`});
+  const W = wPick('e2_spell', p2ePool('e2_spell', d), x => x.p[0], p2eSets('e2_spell').flat()).p;
+  if (wAsked(W[0]) && W[0].length <= 8) return wTag(W[0], dictQ({lang:'en'}, W[0]));
+  return wTag(W[0], cq('Which word is spelled correctly?', txtOpts(W), W[0], ['Say the word slowly in parts.', 'Check each part with how it looks in your books.'], `“${W[0]}” is spelled ${W[0].split('').join('-')}.`, {say:`Which word is spelled correctly? ${W[0]}.`}));
 },
 e2_prefix:d => p2eFill('e2_prefix', d, ['A prefix goes at the start of a word and changes its meaning.', 'un- and dis- mean “not” or “the opposite”. re- means “again”.']),
 e2_suffix:d => p2eFill('e2_suffix', d, ['A suffix goes at the end of a word.', '-ful means “full of”, -less means “without”, -ly tells how something is done.']),
-e2_homophone:d => p2eFill('e2_homophone', d, ['Homophones sound the same but are spelled differently and mean different things.', 'Read the whole sentence. Which meaning fits?']),
+e2_homophone(d){
+  const S = wPick('e2_homophone', p2ePool('e2_homophone', d), x => hmGroup(x.p[1]), p2eSets('e2_homophone').flat()).p, w = S[1].toLowerCase(), g = hmGroup(w), H = ['Homophones sound the same but are spelled differently and mean different things.'];
+  if (wAsked('=' + S[0])) return wTag(g, cq(`Which word means “${HM[w][0]}”?`, txtOpts(g.split('/')), w, [...H, 'Look at the letters. Remember the picture for each word.'], `“${w}” means ${HM[w][0]}.`));
+  return wTag('=' + S[0], cq(S[0], txtOpts(S.slice(1)), S[1], [...H, 'Read the whole sentence. Which meaning fits?'], S[0].replace('___', S[1])));
+},
 e2_synant(d){
-  const ant = coin(), S = p2ePick(ant ? 'e2_ant' : 'e2_syn', d).p;
-  return cq(`Which word means the ${ant ? 'OPPOSITE of' : 'SAME as'} “${S[0]}”?`, txtOpts(S.slice(1)), S[1], [ant ? 'Opposite means as different as can be.' : 'Same means nearly the same meaning.', `Put each word into a sentence with “${S[0]}”. Does it ${ant ? 'flip' : 'keep'} the meaning?`], `“${S[0]}” and “${S[1]}” are ${ant ? 'opposites' : 'synonyms'}.`);
+  const all = ['e2_ant', 'e2_syn'].flatMap(k => p2ePool(k, d).map(x => ({p:x.p, ant:k === 'e2_ant'}))), it = wPick('e2_synant', all, wPair, ['e2_ant', 'e2_syn'].flatMap(k => p2eSets(k).flat().map(x => ({p:x.p, ant:k === 'e2_ant'})))), ant = it.ant; let S = it.p;
+  /* asked before in this lesson: turn the pair round */
+  if (wAsked(wPair(it))) S = [S[1], S[0], ...(ant ? shuffle(all.filter(x => x.ant && x !== it).map(x => x.p[0]).filter(x => !['big', 'long', 'loud', 'heavy'].includes(x))).slice(0, 2) : S.slice(2))];
+  return wTag(wPair(it), cq(`Which word means the ${ant ? 'OPPOSITE of' : 'SAME as'} “${S[0]}”?`, txtOpts(S.slice(1)), S[1], [ant ? 'Opposite means as different as can be.' : 'Same means nearly the same meaning.', `Put each word into a sentence with “${S[0]}”. Does it ${ant ? 'flip' : 'keep'} the meaning?`], `“${S[0]}” and “${S[1]}” are ${ant ? 'opposites' : 'synonyms'}.`));
 },
 e2_tense:d => p2eFill('e2_tense', d, ['Look for time clues: yesterday, now, look!, when, while, every day.', 'Past = already happened. -ing with am/is/are = happening now; with was/were = happening in the past.']),
 e2_agree:d => p2eFill('e2_agree', d, ['Find WHO or WHAT the sentence is about.', 'One person or thing: is, has, does, -s. More than one: are, have, do.']),
@@ -5903,8 +5931,12 @@ e2_build(d){
 e2_comp:d => p2eStory('e2_comp', d, ['Find the key word from the question in the story.', 'Read the sentence around it carefully.'], 'The story says'),
 e2_infer:d => p2eStory('e2_infer', d, ['The story does not say it directly. Look for clues.', 'What do the clues tell you? Use what you know too.'], 'The clues tell us'),
 e2_vocab(d){
-  const [t, w, a, x, y] = p2ePick('e2_vocab', d).p;
-  return cq(`What does “${w}” mean?`, txtOpts([a, x, y]), a, ['Find the word in the sentence.', 'Read the rest of the sentence. What clues tell you the meaning?'], `“${w}” means ${a}.`, {visual:panel(`<p class="story">${hx(t)}</p>`), say:t});
+  const pool = p2ePool('e2_vocab', d), [t, w, a, x, y] = wPick('e2_vocab', pool, x => x.p[1], p2eSets('e2_vocab').flat()).p;
+  if (wAsked(w)){
+    const near = pool.map(x => x.p).filter(p => p[1] !== w && !p[2].split(' ').some(c => c.length > 4 && a.includes(c))).map(p => p[1]), met = near.filter(k => wKnown('e2_vocab', k));
+    return wTag(w, cq(`Which word means “${a}”?`, txtOpts([w, ...shuffle(met.length >= 2 ? met : near).slice(0, 2)]), w, ['Say each word. Which one did you learn with this meaning?', `Think of the sentence: “${t.replace(w, '___')}”`], `“${w}” means ${a}.`));
+  }
+  return wTag(w, cq(`What does “${w}” mean?`, txtOpts([a, x, y]), a, ['Find the word in the sentence.', 'Read the rest of the sentence. What clues tell you the meaning?'], `“${w}” means ${a}.`, {visual:panel(`<p class="story">${hx(t)}</p>`), say:t}));
 },
 e2_seq(d){
   const s = p2ePick('e2_seq', d).p;
@@ -6693,6 +6725,7 @@ const zhCan = (list, chars) => { if (!LS || LS.mode === 'test') return list.leng
 const zhSeen = (id, list) => { const n = (S.hzs || {})[id] || 0; return n && !(LS && LS.mode === 'test') ? list.slice(0, Math.max(2, n)) : list; };
 const zhFull = f => { let done = false; return f.s.flatMap(t => t[0] !== '＿' ? [t] : done ? [] : (done = true, f.at.map(x => [x[0], x[1], 1]))); };
 function newPart(id, lvl, o = {}){
+  if (EW[id]) return ewPart(id, lvl, o);
   if (lvl >= 5) return null;
   const Z = zhKind(id), list = id === 'zh2_lc' ? ZH2.lc : id === 'zh2_fy' ? ZH2.fy : Z && Z.k === 'jz' ? Z.g.fill : null;
   if (list){
@@ -6723,7 +6756,7 @@ const zhMissing = q => q.hz ? q.hz.cs.filter(c => !hzMet(c)).map(c => ({c, w:q.h
 const lessonQuit = () => { $('#quitBtn').onclick(); };
 function firstShell(o){
   document.querySelectorAll('.zm').forEach(x => x.remove());
-  const V = el('div', 'cbov zm', `<div class="zmbar"><button class="iconbtn" aria-label="Close">${icon('cross', 3)}</button><b class="zmtag">先学</b><span class="zmof"></span></div><div class="zmbody"></div><div class="zmfoot"></div>`);
+  const V = el('div', 'cbov zm', `<div class="zmbar"><button class="iconbtn" aria-label="Close">${icon('cross', 3)}</button><b class="zmtag">${o.tag || '先学'}</b><span class="zmof"></span></div><div class="zmbody"></div><div class="zmfoot"></div>`);
   V.querySelector('.iconbtn').onclick = () => o.quit ? o.quit() : V.remove();
   document.body.append(V);
   const F = {V, body:V.querySelector('.zmbody'), alive:() => V.isConnected, close:() => { V.remove(); try{ speechSynthesis.cancel(); }catch(e){} }};
@@ -6784,6 +6817,294 @@ function zhMeet(list, o){
   };
   next(0);
 }
+/* ---------- English words: learn a few, then practise only those and the ones learnt before ----------
+   S.wd[skill] = {word: day it was taught, 1 = already known, _o: stars the child had when this was added}.
+   Sets below that number of stars count as known, so earlier progress is kept.
+   HM: homophones, word → [meaning, sentence]. WX: a short example for each spelling word, sight word and word pair. */
+const HMG = 'sun/son eight/ate see/sea bee/be blue/blew here/hear rode/road flower/flour tail/tale right/write two/too/to there/their/they’re know/no won/one bear/bare pear/pair whether/weather your/you’re its/it’s wait/weight hole/whole waste/waist'.split(' ');
+const hmGroup = w => HMG.find(g => g.split('/').includes(w.toLowerCase())) || w.toLowerCase();
+const HM = Object.fromEntries(`sun|☀️ the bright light in the sky
+son|👦 a boy child
+eight|8️⃣ the number 8
+ate|🍽️ had some food
+see|👀 look at with your eyes
+sea|🌊 the big salty water
+bee|🐝 a small insect that makes honey
+be|is, am or are: be good
+blue|🔵 a colour
+blew|💨 pushed air out
+here|📍 in this place
+hear|👂 listen with your ears
+rode|🚲 went on a bicycle or a horse
+road|🛣️ where cars go
+flower|🌸 a pretty part of a plant
+flour|🥣 white powder for baking
+tail|🐒 the long part at the back of an animal
+tale|📖 a story
+right|➡️ not left
+write|✏️ make words with a pencil
+two|2️⃣ the number 2
+too|also, or more than enough
+to|➡️ going somewhere: to school
+there|👉 in that place
+their|👨‍👩‍👧 belonging to them
+they’re|they are
+know|💡 have it in your mind
+no|❌ not yes
+won|🏆 came first
+one|1️⃣ the number 1
+bear|🐻 a big furry animal
+bare|🦶 with nothing on
+pear|🍐 a green fruit
+pair|🧦 two things that go together
+whether|if: yes or no
+weather|⛅ sun, rain or wind
+your|👉 belonging to you
+you’re|you are
+its|🐾 belonging to it
+it’s|it is
+wait|⏳ stay until something happens
+weight|⚖️ how heavy something is
+hole|🕳️ an empty gap
+whole|🍕 all of it
+waste|🗑️ use too much
+waist|👖 the middle of your body`.split('\n').map(x => { const [w, m] = x.split('|'); return [w, [m]]; }));
+const WX = Object.fromEntries(`because|I ran because I was late.
+friend|Mei is my best friend.
+people|Many people are on the bus.
+school|We walk to school.
+there|The cat is over there.
+said|“Hello,” said Dad.
+what|What is your name?
+were|We were happy.
+come|Please come here.
+again|Let us play again.
+little|I have a little fish.
+mother|My mother can cook.
+water|I drink water every day.
+pretty|The flower is pretty.
+different|My two socks are different.
+favourite|Red is my favourite colour.
+answer|I know the answer.
+library|We read in the library.
+Wednesday|Wednesday comes after Tuesday.
+tomorrow|We will go tomorrow.
+already|I have already eaten.
+minute|Wait for one minute.
+sentence|Read the sentence aloud.
+enough|I have enough food.
+animal|A tiger is an animal.
+breakfast|I had eggs for breakfast.
+trouble|The naughty boy was in trouble.
+caught|I caught the ball.
+beautiful|What a beautiful garden!
+February|My birthday is in February.
+interesting|This book is interesting.
+probably|It will probably rain.
+surprise|The party was a surprise.
+believe|I believe you.
+necessary|A helmet is necessary.
+separate|Keep the two boxes separate.
+vegetable|A carrot is a vegetable.
+chocolate|I like chocolate milk.
+temperature|The temperature is high today.
+neighbour|My neighbour lives next door.
+Saturday|We swim on Saturday.
+excellent|Your work is excellent!
+the|the red bus
+and|you and me
+you|I like you.
+was|It was hot.
+for|This is for you.
+they|They are my friends.
+see|I see a bird.
+look|Look at me!
+here|Come here.
+play|We play ball.
+yellow|a yellow duck
+blue|a blue bag
+red|a red apple
+big|a big elephant
+one|one egg
+two|two eyes
+three|three cups
+down|Sit down.
+where|Where is my hat?
+can|I can swim.
+not|It is not mine.
+she|She is my sister.
+have|I have a pen.
+are|We are here.
+like|I like cake.
+this|This is my book.
+that|Look at that star.
+with|Come with me.
+all|We all sing.
+but|I am small but strong.
+went|I went to the zoo.
+saw|I saw a monkey.
+came|Grandma came to my house.
+ran|The dog ran fast.
+eat|I eat rice.
+into|Jump into the pool.
+new|I have new shoes.
+now|Go to bed now.
+our|This is our home.
+please|Help me, please.
+soon|We will go soon.
+too|I want to go too.
+under|The cat is under the bed.
+want|I want some milk.
+who|Who is that?
+will|I will help you.
+yes|Yes, I can!
+get|Get your bag.
+good|You are a good boy.
+ate|I ate an apple.
+black|a black cat
+brown|a brown bear
+four|four legs
+white|white clouds
+some|I have some sweets.
+your|Is this your hat?
+could|I could not sleep.
+would|I would like some tea.
+their|They love their dog.
+after|We play after school.
+many|I see many ants.
+every|I read every day.
+my|This is my toy.
+more|Can I have more rice?
+a:big|An elephant is big. An ant is small.
+a:hot|Soup is hot. Ice is cold.
+a:up|Birds fly up. Rain falls down.
+a:happy|I smile when I am happy. I cry when I am sad.
+a:open|In the day the shop is open. At night it is shut.
+a:wet|The towel is wet. In the sun it gets dry.
+a:long|A snake is long. A worm is short.
+a:brave|Ali was brave. Ben was scared.
+a:early|I came early. The bus came late.
+a:loud|A drum is loud. A mouse is quiet.
+a:empty|My cup is empty. Your cup is full.
+a:heavy|A rock is heavy. A feather is light.
+a:rough|Sand is rough. Glass is smooth.
+a:remember|Remember your bag. Do not forget it!
+a:ancient|The temple is ancient. The mall is modern.
+a:generous|A generous boy shares. A selfish boy does not.
+a:shallow|The small pool is shallow. The sea is deep.
+a:arrive|We arrive at eight. We leave at two.
+a:polite|“Please” is polite. Shouting is rude.
+a:lazy|The lazy boy slept. The hardworking boy read.
+a:increase|Prices increase when they go up. They decrease when they go down.
+s:big|A big house is a large house.
+s:glad|I am glad. I am happy.
+s:fast|A fast runner is a quick runner.
+s:little|A little cat is a small cat.
+s:shut|Shut the door. Close the door.
+s:begin|Let us begin. Let us start.
+s:sick|I feel sick. I feel ill.
+s:shout|Do not shout. Do not yell.
+s:tired|I am tired. I am sleepy.
+s:tiny|A tiny ant is a little ant.
+s:smart|A smart girl is a clever girl.
+s:present|A birthday present is a birthday gift.
+s:jump|Frogs jump. Frogs leap.
+s:scared|I am scared of snakes. I am afraid of snakes.
+s:enormous|An enormous whale is a huge whale.
+s:delighted|Mum was delighted. She was very pleased.
+s:furious|Dad was furious. He was very angry.
+s:difficult|A difficult sum is a hard sum.
+s:repair|Repair the bike. Fix the bike.
+s:silent|The room was silent. It was very quiet.
+s:speedy|A speedy car is a quick car.`.split('\n').map(x => { const i = x.indexOf('|'); return [x.slice(0, i), x.slice(i + 1)]; }));
+const wPair = x => (x.ant ? 'a:' : 's:') + x.p[0];
+/* EW: which sets a lesson at each number of stars takes its new words from; null = nothing new to teach there */
+const EW3 = d => [[0, 0, 0], [1, 1, 0], [1, 1, 2], [2, 2, 2]][Math.min(3, d)];
+const EW = {e2_spell:EW3, e2_vocab:EW3, e2_synant:EW3, e2_homophone:d => EW3(d).slice(0, 2),
+  en_sight:d => d < 2 ? [0, 0, 0] : d < 4 ? [2, 2, 2] : null, en_opp:d => d < 4 ? [0, 0, 0] : null, en_contr:d => d < 4 ? [0, 0, 0] : null,
+  en_plural:d => d === 2 || d === 3 ? [2, 2, 2] : null, en_past:d => d > 0 && d < 4 ? [1, 1, 1] : null};
+const EWI = {};
+function ewItems(id){
+  if (EWI[id]) return EWI[id];
+  const out = [], add = (k, t, x) => { if (!out.some(y => y.k === k)) out.push(Object.assign({k, t}, x)); }, sets = (k, f) => p2eSets(k).forEach((S, t) => S.forEach(x => f(x.p, t)));
+  const hear = (w, pool) => () => ({q:'Tap the word you hear.', say:w, o:[w, ...shuffle(pool.filter(x => x !== w)).slice(0, 2)], a:w});
+  const spell = (w, wrong, pool) => ({big:w, say:w, ex:WX[w] || '', find:hear(w, pool), prove:wrong ? () => ({q:'Which one is spelled correctly?', say:w, o:[w, ...wrong], a:w}) : null});
+  const pair = (a, b, wrong, ant, ex) => ({big:`${a} ${ant ? '↔' : '='} ${b}`, say:`${a}. ${b}.`, mean:ant ? 'These two are opposites.' : 'These two mean nearly the same.', ex, hi:[a, b], find:() => ({q:`Which word means the ${ant ? 'opposite of' : 'same as'} “${a}”?`, say:`Which word means the ${ant ? 'opposite of' : 'same as'} ${a}?`, o:[b, ...wrong], a:b}), ask:a});
+  if (id === 'e2_spell'){ const all = p2eSets(id).flat().map(x => x.p[0]); sets(id, (p, t) => add(p[0], t, spell(p[0], p.slice(1), all))); }
+  if (id === 'e2_vocab') sets(id, ([t, w, a, x, y], n) => add(w, n, {big:w, say:`${w}. ${t}`, mean:a, ex:t, find:() => ({q:`What does “${w}” mean?`, say:`What does ${w} mean?`, o:[a, x, y], a})}));
+  if (id === 'e2_synant') ['e2_ant', 'e2_syn'].forEach(k => sets(k, (p, t) => { const x = {p, ant:k === 'e2_ant'}; add(wPair(x), t, pair(p[0], p[1], p.slice(2), x.ant, WX[wPair(x)])); }));
+  if (id === 'e2_homophone') sets(id, (p, t) => { const g = hmGroup(p[1]), ws = g.split('/'); add(g, t, {big:ws.join(' · '), say:ws[0], rows:ws.map(w => [w, HM[w][0]]), find:() => { const w = p[1].toLowerCase(); return {q:`Which one means “${HM[w][0]}”?`, say:'', o:ws.slice(), a:w}; }}); });
+  if (id === 'en_sight'){ const all = EN.SIGHT.filter(w => w.length >= 3); all.forEach(w => add(w, 0, spell(w, null, all))); EN.SIGHT_FILL.forEach(([s, w, bad]) => { const k = w.toLowerCase(), old = out.find(y => y.k === k), x = spell(k, bad.map(b => b.toLowerCase()), all); if (old) old.t2 = 1; else add(k, 2, x); }); }
+  if (id === 'en_opp'){ const P = EN.OPP.filter(p => p[0] !== 'old' && p[1] !== 'old'); P.forEach(([a, b]) => add(a, 0, pair(a, b, shuffle(P.filter(x => x[0] !== a).map(x => x[1])).slice(0, 2), true, ''))); }
+  if (id === 'en_contr') EN.CONTR.forEach(([s, l]) => add(s, 0, {big:`${l} → ${s}`, ask:s, say:`${l}. ${s}.`, mean:'The mark ’ takes the place of the missing letters.', find:() => ({q:`What does “${s}” mean?`, say:`What does ${s} mean?`, o:[l, ...shuffle(EN.CONTR.filter(x => x[0] !== s).map(x => x[1])).slice(0, 2)], a:l})}));
+  if (id === 'en_plural') EN.PLURAL[2].forEach(([a, b]) => add(a, 2, {big:`one ${a} · two ${b}`, ask:a, say:`One ${a}. Two ${b}.`, mean:a === b ? 'This word does not change.' : 'This word changes in a special way.', find:() => ({q:`One ${a}, two ___.`, say:`One ${a}, two what?`, o:[b, ...EN.WRONGPL[a]], a:b})}));
+  if (id === 'en_past') EN.PAST[1].forEach(([s, a, bad]) => add(a, 1, {big:`${bad[0]} → ${a}`, ask:bad[0], say:`${bad[0]}. ${a}.`, mean:`Today: ${bad[0]}. Yesterday: ${a}.`, ex:s.replace('___', a), hi:[a], find:() => ({q:`Today: “${bad[0]}”. Yesterday: “___”.`, say:`Today: ${bad[0]}. Yesterday?`, o:[a, ...bad], a})}));
+  return EWI[id] = out;
+}
+const ewRec = id => { const W = S.wd = S.wd || {}; return W[id] || (W[id] = {_o:sk(id).lvl || 0}); };
+const wKnown = (id, k) => { const R = ewRec(id); if (R[k]) return true; const x = ewItems(id).find(x => x.k === k); return !x || R._o > (x.t || 0); };
+function wMark(id, k, sure){ ewRec(id)[k] = sure ? 1 : today(); save(); }
+const wTag = (w, q) => { q.w = w; return q; };
+const wAsked = w => !!LS && LS.queue.some(q => q.w === w);
+/* the word a question is about: the ones this lesson just taught, then the ones learnt before */
+function wPick(id, list, key, more){
+  if (!LS || LS.mode === 'test') return pick(list);
+  const ok = x => wKnown(id, key(x)) || (LS.wset && LS.wset.has(key(x))); let known = list.filter(ok);
+  if (more && new Set(known.map(key)).size < 3) known = known.concat(more.filter(x => ok(x) && !known.includes(x)));   /* too few in this set: take learnt words from the other sets */
+  if (!known.length) return pick(list);
+  const now = LS.wset ? known.filter(x => LS.wset.has(key(x))) : [], from = now.length && (known.length < 5 || Math.random() < .65) ? now : known, left = from.filter(x => !wAsked(key(x)));
+  return pick(left.length ? left : from);
+}
+function ewPart(id, lvl, o){
+  const plan = EW[id](lvl), R = ewRec(id), all = ewItems(id); if (!plan) return null;
+  let set = [];
+  if (o.re) set = all.filter(x => typeof R[x.k] === 'string').sort((a, b) => R[a.k] < R[b.k] ? 1 : -1).slice(0, plan.length).map(x => Object.assign({re:true}, x));
+  else {
+    const free = all.filter(x => !wKnown(id, x.k)), ok = x => plan.includes(x.t) || (x.t2 && plan.includes(2)), main = all.filter(x => x.t === plan[0] || (x.t2 && plan[0] === 2));
+    if (all.filter(x => R[x.k] === today()).length >= 6 && main.filter(x => wKnown(id, x.k)).length >= 3) return null;   /* enough new words for one day */
+    plan.forEach(t => { const x = free.find(x => !set.includes(x) && (x.t === t || (t === 2 && x.t2))) || free.find(x => !set.includes(x) && ok(x)); if (x) set.push(x); });
+  }
+  return set.length ? {set:set.map(x => x.k), run:done => ewMeet(id, set, {quit:lessonQuit, done})} : null;
+}
+const zwHi = (t, ws) => { let h = hx(t); (ws || []).forEach(w => { h = h.replace(new RegExp(`(^|[^A-Za-z>])(${w})(?![A-Za-z<])`, 'gi'), '$1<b>$2</b>'); }); return h; };
+/* one word at a time: do you know it? → see, hear and understand it → find it once */
+function ewMeet(id, list, o){
+  const F = firstShell(Object.assign({tag:'LEARN FIRST'}, o)); F.V.classList.add('zmen');
+  const next = i => { if (!F.alive()) return; if (i >= list.length){ F.close(); o.done(); return; } one(i); };
+  const one = i => {
+    const x = list[i], of = `${i + 1} / ${list.length}`, many = !!x.rows;
+    const say = () => speak(x.say, 'en');
+    const ask = () => {
+      F.page(of, `<p class="zmq">Do you know ${many ? 'these words' : 'this word'}?</p><div class="zmcard"><div class="zwbig">${hx(x.ask || x.big)}</div></div>`, [['NOT YET', '', teach], ['I KNOW IT', '', () => find(true)]]);
+      speak(x.ask || x.say.split('. ')[0], 'en');
+    };
+    const teach = () => {
+      F.page(of, `<div class="zmcard">${many ? `<div class="zwrows">${x.rows.map(r => `<div><b>${hx(r[0])}</b><span>${hx(r[1])}</span></div>`).join('')}</div><p class="zwex">They sound the same. Look at the letters!</p>` : `<div class="zwbig">${hx(x.big)}</div>${x.mean ? `<div class="zmmean">${hx(x.mean)}</div>` : ''}${x.ex ? `<p class="zwex">${zwHi(x.ex, x.hi || [x.k])}</p>` : ''}`}</div>`,
+        [['🔊 HEAR IT', '', say], [x.re ? 'NEXT ▶' : 'GOT IT ▶', 'go', x.re ? () => next(i + 1) : () => find(false)]]);
+      speak(x.ex && !x.say.includes(x.ex) ? `${x.say} ${x.ex}` : x.say, 'en');
+    };
+    const find = sure => {
+      const Q = (sure && x.prove || x.find)(), T = shuffle(Q.o); let done = false, miss = false; const hear = () => speak(Q.say || Q.q, 'en');
+      F.page(of, `<p class="zmq">${hx(Q.q)}</p><div class="zmopts">${T.map(v => `<button class="choice txt" data-v="${hx(v)}"><span>${hx(v)}</span></button>`).join('')}</div>`, [['🔊 HEAR IT', '', hear]]);
+      hear();
+      F.body.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+        if (done) return;
+        if (b.dataset.v !== Q.a){ b.disabled = true; b.classList.add('no'); sfx.tap(); if (sure){ done = true; setTimeout(() => { if (F.alive()) teach(); }, 700); } return; }
+        done = true; b.classList.add('yes'); sfx.good(); burstAt(b, {n:12, r:70}); wMark(id, x.k, sure); setTimeout(() => next(i + 1), 900);
+      });
+    };
+    x.re ? teach() : ask();
+  };
+  next(0);
+}
+/* an English spelling list: look and listen before the first dictation */
+function ewRead(words, o){
+  const F = firstShell(Object.assign({tag:'LEARN FIRST'}, o)); F.V.classList.add('zmen'); if (words.length > 4) F.body.classList.add('list');
+  F.page('', `<p class="zmq">Tap each word. Listen and look at the letters.</p><div class="zmrows">${words.map((w, k) => `<button class="zmrow" data-k="${k}"><span class="zmspk">${icon('speaker', 3)}</span><span class="zmline">${esc(w)}</span></button>`).join('')}</div>`, [['START ▶', 'go', () => { F.close(); o.done(); }]]);
+  F.body.querySelectorAll('.zmrow').forEach(b => b.onclick = () => { b.classList.add('heard'); speak(words[+b.dataset.k], 'en'); });
+  speak(words[0], 'en'); F.body.querySelector('.zmrow').classList.add('heard');
+}
+
 /* reads a few sentences or phrases, with sound and pinyin. rows: [{t: [[character, pinyin, 1 = the part to learn]], w}] */
 function zhRead(rows, o){
   const F = firstShell(o), say = k => speak(rows[k].t.map(t => t[0] === ' ↔ ' ? '，' : t[0]).join(''), 'zh');
@@ -7602,7 +7923,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 F';
+const APPV = '2026-12-30 G';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8696,17 +9017,46 @@ function markSeen(q){
   const all = S.seenq = S.seenq || {}, h = qHash(q.key), a = (all[q.skill] || []).filter(x => x !== h);
   a.push(h); all[q.skill] = a.slice(-30);
 }
+/* ---------- new kinds of questions (Maths and English): the character shows one first ----------
+   The kind of a question is read from its hints, because the hints say how to work it out. A kind is known when it can come up
+   at the levels already passed (so earlier progress counts) or when it was shown before: S.qt[skill] = [kinds shown]. */
+const QN = [[/<[^>]+>/g, ''], [/“[^”]*”|"[^"]*"/g, '“”'], [/([a-z,] )[A-Z][A-Za-z]*/g, '$1N'], [/\d+([.,\/]\d+)?/g, '#'],
+  [/\b(half circle|quarter circle|circle|square|triangle|rectangle|ribbon|pencil|eraser|crayon|straw|shell|bead|stamp|marble|card|sticker|count (on|back) in \w+)s?\b/gi, 'n'], [/\b(smallest|greatest|biggest|shortest|longest|smaller|greater|fewest|most)\b/g, 'x']];
+/* only the first hint counts: the others name the thing in this very question */
+const QT1 = new Set(['shapes', 'figures', 'mult', 'm2_wp2', 'm2_mdwp', 'words', 'm2_words']);
+const qTab = q => { const m = /[×÷] (\d+)( =|$)/.exec(q.prompt); return m && !/^(2|5|10)$/.test(m[1]) ? (+m[1] > 5 ? 'b' : 'a') : ''; };
+const QTX = {mult:q => /^\d+ ×/.test(q.prompt), m2_tables:qTab, m2_div:qTab, m2_frac:q => !/^1\//.test(q.answer), m2_graphs:q => /stands for (5|10)\./.test(q.visual), m2_clock5:q => +String(q.answer).split('.')[1] % 15 > 0};
+function qKind(q){
+  const id = q.skill, hs = (q.hints || []).map(h => typeof h === 'string' ? h : h.h || ''); if (!id || !hs.length) return '';
+  let t = (QT1.has(id) ? hs.slice(0, 1) : hs).join('|'); PEOPLE.forEach(p => { t = t.split(p[0]).join('N'); }); QN.forEach(([a, b]) => { t = t.replace(a, b); });
+  return 'k' + qHash(q.kind + t + (QTX[id] ? QTX[id](q) : ''));
+}
+let QKB = {};
+function qBase(id){
+  const s = sk(id), at = `${s.lvl}/${s.adv || 0}`; if (QKB[id] && QKB[id].at === at) return QKB[id].set;
+  const set = new Set(), ls = LS, lv = [0]; for (let d = 1; d < (s.lvl || 0); d++) lv.push(d); if (s.adv) lv.push(3, 4); if (s.adv > 1) lv.push(5);
+  LS = null; try { lv.forEach(d => { for (let k = 0; k < 60; k++) set.add(qKind(Object.assign(genQ(id, d), {skill:id}))); }); } finally { LS = ls; }
+  QKB[id] = {at, set}; return set;
+}
+const qNew = q => { if (!q.skill || !SK[q.skill] || /^zh/.test(q.skill) || q.dict || q.mid || !q.lvl) return ''; const k = qKind(q); return k && !((S.qt || {})[q.skill] || []).includes(k) && !qBase(q.skill).has(k) ? k : ''; };
+function qShown(q){ const k = qNew(q); if (k){ S.qt = S.qt || {}; (S.qt[q.skill] = S.qt[q.skill] || []).push(k); save(); } }
+/* at most two new kinds in one lesson; none in a battle */
+const qWait = q => { if (!LS || LS.mode === 'test' || LS.mode === 'learn') return false; const k = qNew(q); return !!k && (LS.mode === 'boss' || (LS.nk = LS.nk || new Set()).size >= 2 && !LS.nk.has(k)); };
+/* another question of the same kind, for the demo */
+function qLike(q){ const k = qKind(q); for (let i = 0; i < 80; i++){ const x = Object.assign(genQ(q.skill, q.lvl), {skill:q.skill}); if (qKind(x) === k && (x.prompt !== q.prompt || x.answer !== q.answer || x.visual !== q.visual)) return Object.assign(tagWP(x), {demoQ:true, nk:true}); }
+  return Object.assign(JSON.parse(JSON.stringify(q)), {demoQ:true, nk:true}); }   /* the only one of its kind: show it, then try it */
 function makeQ(id, d){
   const seen = isBank(id) ? (S.seenq || {})[id] || [] : null; let best = null, bestAt = 1e9;
-  for (let tries = 0; tries < (seen ? 60 : 12); tries++){
+  for (let tries = 0; tries < (seen ? 60 : 50); tries++){
     const q = genQ(id, d);
     q.skill = id; q.key = q.prompt + '|' + JSON.stringify(q.answer) + '|' + (q.visual || '').length;
     if (LS && LS.keys.has(q.key)) continue;
+    if (tries < 40 && !/^zh/.test(id) && qWait(q)) continue;
     const at = seen ? seen.indexOf(qHash(q.key)) : -1;
     if (at < 0){ best = q; break; }
     if (at < bestAt){ best = q; bestAt = at; }   // everything was seen lately: take the one seen longest ago
   }
-  if (best){ if (LS) LS.keys.add(best.key); return tagWP(best); }
+  if (best){ if (LS) LS.keys.add(best.key); if (LS && LS.nk){ const k = qNew(best); if (k) LS.nk.add(k); } return tagWP(best); }
   return tagWP(Object.assign(genQ(id, d), {skill:id}));
 }
 /* a maths story sum gets the drawing pad */
@@ -8716,8 +9066,8 @@ function startLesson(id, o = {}){
   if (id && !taught && !o.skipLearn && !o.lvl && !sk(id).learned && sk(id).lvl === 0){ startLearn(id); return; }
   const N = id ? 6 : 8;
   LS = {id, mode:o.lvl ? 'challenge' : id ? 'lesson' : 'review', adv:o.lvl || 0, keys:new Set(), queue:[], i:0, firstRight:0, answered:0, combo:0, skips:0, wrongNow:0, hintLvl:0, usedHint:false, perSkill:{}, t0:Date.now(), fwRun:0, slow:adaptFlags().slow};
-  const part = id ? newPart(id, o.lvl || 0, o) : null;
-  if (part && part.set){ LS.zset = new Set(part.set); LS.znew = new Set(part.set); }
+  const part = id && !o.wset ? newPart(id, o.lvl || (EW[id] ? sk(id).lvl : 0), o) : null;
+  if (EW[id]) LS.wset = o.wset || (part && new Set(part.set)); else if (part && part.set){ LS.zset = new Set(part.set); LS.znew = new Set(part.set); }
   if (id){
     const d = o.lvl || Math.max(0, Math.min(4, sk(id).lvl + coachAdj(id)));
     for (let k = 0; k < N; k++) LS.queue.push(makeQ(id, o.lvl ? d : k < 2 ? d - 1 : d));
@@ -8732,7 +9082,7 @@ function startLesson(id, o = {}){
   if (part) part.run(() => { if (LS === L) showQ(); }); else showQ();
 }
 function progress(){
-  const w = (LS.boss ? (1 - LS.boss.hp / LS.boss.max) * 100 : LS.answered / LS.queue.length * 100) + '%', f = $('#pfill'), grew = f.style.width && f.style.width !== w && LS.answered > 0;
+  const w = (LS.boss ? (1 - LS.boss.hp / LS.boss.max) * 100 : LS.answered / LS.queue.filter(x => !x.demoQ).length * 100) + '%', f = $('#pfill'), grew = f.style.width && f.style.width !== w && LS.answered > 0;
   f.style.width = w; $('#combo').innerHTML = LS.combo >= 2 ? `${icon('flame', 3)}${LS.combo}` : '';
   $('.pbar').classList.toggle('fire', LS.combo >= 3);
   if (grew){ fxAnim($('.pbar'), 'shine', 800); if (LS.combo >= 2) fxAnim($('#combo'), 'bump', 300); }
@@ -8760,6 +9110,7 @@ window.addEventListener('resize', () => settle(true));
 function showQ(demo){
   const q = LS.queue[LS.i];
   if (!demo && LS.mode !== 'test'){ const nw = zhMissing(q), L = LS; if (nw.length){ zhMeet(nw, {quit:lessonQuit, done:() => { if (LS === L) showQ(); }}); return; } }
+  if (!demo && !q.demoQ && !['test', 'boss', 'learn', 'dict'].includes(LS.mode) && qNew(q)){ LS.queue.splice(LS.i, 0, qLike(q)); showDemo(); return; }
   LS.wrongNow = 0; LS.hintLvl = 0; LS.usedHint = false; LS.sel = null; LS.num = ''; LS.order = [];
   q.t0 = Date.now(); q.idx = LS.i;
   $('#sheet').hidden = true;
@@ -10011,7 +10362,7 @@ return{open,close,book};
 }
 
 /* expose for testing */
-window.__P1 = {GEN, ORDER, SK, advQ, ADV}; window.__T = {askOpen, askAllowed, showQ, nwOpen, nwS, nwAll, nwToday, nwFetch, nwRead, mistSlim, mistQ, mistNote, startMist, mistS, mistDue, weekData, weekText, dayLog, skOpen, questModal, taskAward, tkWeek, sbOpen, sbS, teachIt, rescue, recommend, alerts, cbOpen, cbS, cbPlan, cbTab, ALLSK, SUBJECTS, playPal, startBoss, palDetail, storyModal, cardModal, feedPal, petPal, nameModal, palGain, palShow, palState, palBook, hzData, startDict, paperDict, dictLists, startLesson, startLearn, startTest, nodeSheet, endLesson, show, rec, makeQ, save, key, updateCheck, UNITS, get LS(){ return LS; }, set LS(v){ LS = v; }, get S(){ return S; }};
+window.__P1 = {GEN, ORDER, SK, advQ, ADV}; window.__T = {askOpen, askAllowed, showQ, nwOpen, nwS, nwAll, nwToday, nwFetch, nwRead, mistSlim, mistQ, mistNote, startMist, mistS, mistDue, weekData, weekText, dayLog, skOpen, questModal, taskAward, tkWeek, sbOpen, sbS, teachIt, rescue, recommend, alerts, cbOpen, cbS, cbPlan, cbTab, ALLSK, SUBJECTS, playPal, startBoss, palDetail, storyModal, cardModal, feedPal, petPal, nameModal, palGain, palShow, palState, palBook, hzData, startDict, paperDict, dictLists, startLesson, startLearn, startTest, nodeSheet, endLesson, show, rec, makeQ, qKind, qNew, qBase, newPart, EW, ewItems, save, key, updateCheck, UNITS, get LS(){ return LS; }, set LS(v){ LS = v; }, get S(){ return S; }};
 
 render();
 setTimeout(connectRemote, 0);
