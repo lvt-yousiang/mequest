@@ -65,7 +65,7 @@ svg.px{display:inline-block;vertical-align:middle;shape-rendering:crispEdges;ima
 .brand .kibi{width:44px;height:auto}
 .stats{display:flex;gap:8px;margin-left:auto;align-items:center}
 .stat{display:flex;align-items:center;gap:6px;background:#fff;padding:4px 8px;font:700 var(--t-button)/1 var(--display);box-shadow:var(--pf);margin:4px}
-.goal{display:flex;align-items:center;gap:8px;font:400 12px/1.1 var(--label);color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.goal{display:flex;align-items:center;gap:8px;font:400 12px/1.1 var(--label);color:var(--ink)}
 .goal .gb{width:96px;height:16px;background:#3B2A1C;box-shadow:var(--pf);margin:4px}
 .goal .gb i{display:block;height:100%;background:var(--sun) repeating-linear-gradient(90deg,transparent 0 10px,rgba(0,0,0,.18) 10px 12px);width:0;transition:width .5s steps(8)}
 .iconbtn{width:48px;height:48px;background:var(--stone) var(--noise) 0 0/24px 24px;display:grid;place-items:center;box-shadow:var(--pf), var(--bevel);margin:4px}
@@ -527,12 +527,6 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 .dans{text-align:center}
 .dword{font:400 44px/1.2 var(--zhfont)}
 .spellw{font:700 30px/1.2 var(--display);letter-spacing:.06em}
-.dictcard{background:#EAF7E4}
-.dictcard.soon{background:#FFE9D6}
-.dictcard small{display:flex;align-items:center;gap:6px;font:400 12px/1.2 var(--label);letter-spacing:.05em;color:#3E7A2A}
-.dictcard.soon small{color:#B4500F}
-.dbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto !important}
-.dbtns .btn{min-width:86px}
 .paperov{position:fixed;inset:0;z-index:85;background:var(--sky2) var(--clouds) 0 0/640px 360px repeat;display:grid;place-items:center;padding:16px}
 .paperov .pcard{background:#fff;box-shadow:var(--pf), var(--drop);padding:22px;max-width:560px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .paperov .pnum{font:700 54px/1 var(--display)}
@@ -1039,9 +1033,6 @@ svg.rig.act-sad .rg-armL,svg.rig.act-sad .rg-armR{animation:none}
 .cbopt.used{opacity:.35}.cbopt.right{background:var(--goodbg)}
 .cbopt rt{font:700 14px/1 var(--body)}
 /* home card */
-.cbhome{background:#FFF1E6}
-.cbhome small{display:block;font:400 12px/1.2 var(--label);color:#B35A1F;letter-spacing:.05em}
-.cbhome h3{font-family:var(--zhfont) !important}
 .cbmini{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .cbmini span{width:34px;height:34px;display:grid;place-items:center;background:#fff;box-shadow:var(--pf);font:400 24px/1 var(--zhfont);margin:3px}
 .cbmini span.ok{background:#DFF5D3;color:#2E7F34}
@@ -1139,8 +1130,6 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
   .skhead p{max-height:15dvh;font-size:14px}
 }
 /* ===================== 🔁 fix-it time & weekly report ===================== */
-.mhome{background:#FFECEC}
-.mhome small{display:block;font:400 12px/1.2 var(--label);color:#B3362A;letter-spacing:.05em}
 .wknav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .wknav .ah{flex:1;margin:0;text-align:center}
 .wktiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -1164,8 +1153,6 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
 .mlist em{display:block;font-style:normal;color:#2E7F34;font:700 14px/1.4 var(--body)}
 @media (max-width:640px){ .wktiles{grid-template-columns:repeat(2,minmax(0,1fr))} .wkt span{font-size:28px} }
 /* ===================== 📰 Kibi News ===================== */
-.nwhomec{background:#FFF6E0}
-.nwhomec small{display:block;font:400 12px/1.2 var(--label);color:#A86400;letter-spacing:.05em}
 .nwhome{display:flex;flex-direction:column;gap:12px;max-width:860px;width:100%;margin:0 auto}
 .nwmission{background:#FFF8DD;box-shadow:var(--pf);margin:4px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .nwmission.ok{background:#E8F6E2}
@@ -1274,8 +1261,6 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
 .sbopts button.yes{background:#C9F0B4}.sbopts button.no{background:#FFD5CF;opacity:.6}
 .sbtalk{background:#FFF3C4;box-shadow:var(--pf);margin:4px;padding:12px 14px;font:700 16px/1.4 var(--body)}
 .sbfin{display:flex;flex-direction:column;align-items:center;gap:8px}
-.sbhome{background:#EEF4FF}
-.sbhome small{display:block;font:400 12px/1.2 var(--label);color:#3C6BC0;letter-spacing:.05em}
 @media (orientation:landscape) and (min-width:820px){
   .sbcover{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   .sbpage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
@@ -1469,9 +1454,6 @@ button,.node,.choice,.tile,.slot,.stab{touch-action:manipulation;-webkit-tap-hig
 .nbadge{position:absolute;right:-10px;top:-10px;z-index:3;line-height:1}
 .ucheck{flex:0 0 auto;background:#fff;color:var(--ink);font:700 15px/1 var(--display);padding:9px 12px;border:0;box-shadow:var(--pf), var(--bevel);margin:4px;cursor:pointer}
 .ubanner{flex-wrap:wrap}
-.reviewcard.reco{background:#FFF8DD}
-.reviewcard.reco small{display:flex;align-items:center;gap:6px;font:400 12px/1.2 var(--label);color:#8A6A00;letter-spacing:.05em}
-.reviewcard.check{background:#E9F1FF;margin-top:8px}
 .breaknote{display:flex;gap:12px;align-items:center;text-align:left;background:#E8F6E2;padding:12px 14px;box-shadow:var(--pf);font:700 15px/1.4 var(--body);width:100%;box-sizing:border-box}
 .breaknote .kibi{width:48px;flex:0 0 auto}
 .chip.band{font-size:12px}
@@ -1527,8 +1509,8 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .tnext .kibi{width:64px;flex:none}
 .tnext .ttxt{flex:1;min-width:0}
 .tnext .tic{display:none;flex:none;width:88px;height:88px;place-items:center;background:var(--u, #2E7F34);color:#fff;font:700 var(--tt)/1 var(--display);box-shadow:var(--pf), var(--bevel);margin:4px}
-.today{--tt:var(--t-question)}
-.today small{display:flex;align-items:center;gap:4px;font:400 var(--t-label)/1.2 var(--label);letter-spacing:.04em;color:#7A4B00}
+.today,.prac{--tt:var(--t-question)}
+.today small,.prac small{display:flex;align-items:center;gap:4px;font:400 var(--t-label)/1.2 var(--label);letter-spacing:.04em;color:#7A4B00}
 .tnext h3{margin:4px 0 8px;font:700 var(--tt)/1.1 var(--display)}
 .tnext h3 .hsub{display:inline;font:700 var(--t-body)/1.2 var(--body);letter-spacing:0;color:var(--muted)}
 .tnext p{margin:0;font:700 var(--t-body)/1.3 var(--body);color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1567,21 +1549,42 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 @media (min-width:900px){
   .today{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px}
-  .tpicks{grid-column:2;grid-row:1 / span 2}
+  .today > .tpicks{grid-column:2;grid-row:1 / span 2}
 }
 @media (max-height:699px){   /* keep PLAY in view: smaller figure, one-line subject buttons, goal beside the stars */
-  #home{padding-top:12px}
-  #home .subjtabs{margin-bottom:12px}
-  .today{--tt:var(--t-question)}
+  #home,#practice{padding-top:12px}
+  #home .subjtabs,#practice .subjtabs{margin-bottom:12px}
+  .today,.prac{--tt:var(--t-question)}
   .tnext{padding:12px 16px;gap:12px}
   .tnext .kibi{width:48px}
   .tnext .tic{display:none}
 }
-@media (max-height:699px) and (min-width:600px){ #home .stab{flex-direction:row;min-height:44px;gap:8px;padding:4px 4px 8px} }
+@media (max-height:699px) and (min-width:600px){ #home .stab,#practice .stab{flex-direction:row;min-height:44px;gap:8px;padding:4px 4px 8px} }
 @media (max-height:699px) and (min-width:600px) and (max-width:899px){   /* phone on its side: PLAY beside the lesson */
   .tnext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
   .tnext .tgoal{grid-row:2;grid-column:1 / -1}
 }
+/* ---------- Practice: the one best thing on top, everything else as cards of one kind ---------- */
+.prac{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.tpick{display:flex;flex-direction:column}
+.tpick .tgo{flex:1}
+.tpick.won{background:#E8F6E2}
+.prac .tpick:has(.tmore){flex-direction:row}
+.prac .tpick > .tmore{flex:none;flex-direction:column;justify-content:center;width:120px;padding:12px 12px 12px 8px}
+.prac .tpick > .tmore .btn{flex:none}
+.pbest .pact{display:flex;flex-direction:column;gap:12px;margin:4px}
+.pbest .tmore{padding:0;gap:16px}
+.pbest .tmore .btn{margin:4px}
+@media (min-width:600px){
+  .prac{--tt:var(--t-title)}
+  .pbest{flex-direction:row;align-items:center}
+  .pbest .trow{flex:1;min-width:0}
+  .pbest .pact{flex:none;width:240px}
+  .prac .tpicks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prac .tpicks > .sech,.prac .tpicks > .tpick:last-child:nth-child(even){grid-column:1 / -1}   /* the title is child 1, so an even last card would sit alone: let it fill the row */
+}
+@media (max-height:699px){ .prac{--tt:var(--t-question);gap:16px} .prac .pbest{display:flex;align-items:stretch} }
+@media (max-height:699px) and (min-width:600px){ .prac .pbest{align-items:center} .pbest .pact{width:200px} }
 </style>
 
 </head>
@@ -7120,6 +7123,7 @@ function pickRow(card){
   const w = el('div', 'tpick'), g = el('button', 'tgo'), [main, ...more] = card.querySelectorAll('.btn');
   g.append(...[...card.children].filter(x => x !== main && !x.classList.contains('dbtns')));
   g.setAttribute('aria-label', `${main.textContent}: ${g.querySelector('h3').textContent}`);
+  if (card.classList.contains('won')) w.classList.add('won');
   g.insertAdjacentHTML('beforeend', TARR); g.onclick = main.onclick; w.append(g);
   if (more.length){ const m = el('div', 'tmore'); m.append(...more); w.append(m); }
   return w;
@@ -7187,16 +7191,28 @@ function renderPractice(){
   const m = $('#practice'); m.innerHTML = '';
   const SUB = SUBJECTS.find(x => x.id === curSub()), sub = SUB.id, zh = sub.startsWith('zh'), math = sub.startsWith('math'); ORDER = orderOf(sub);
   m.append(subjTabs());
-  const group = (title, cards) => { cards = cards.filter(Boolean); if (!cards.length) return; const h = el('div', 'hub'); h.append(sech(title)); cards.forEach(c => h.append(c)); m.append(h); };
-  group(zh ? 'REVIEW 复习' : 'REVIEW', [mistCard(sub), recoCard(sub), mixedCard(SUB), checkCard(SUB)]);
-  if (!math) group(zh ? 'DICTATION 听写' : 'SPELLING', dictCards(sub));
-  if (zh) group('WRITING 练字', [cbCard()]);
-  if (!math) group(zh ? 'READING 阅读' : 'READING', [nwCard(sub), sbCard(sub)]);
-  group('WHY? 为什么', [askCard()]);
+  const box = el('div', 'prac'); m.append(box);
+  const review = [mistCard(sub), recoCard(sub), mixedCard(SUB), checkCard(SUB)].filter(Boolean), dict = math ? [] : dictCards(sub);
+  /* the best thing to do now: old mistakes, then a test in the next two days, then the first review card */
+  const best = review[0].classList.contains('mhome') ? review[0] : dict.find(c => c.classList.contains('soon')) || review[0];
+  box.append(bestCard(best));
+  const group = (title, cards) => { cards = cards.filter(c => c && c !== best); if (!cards.length) return; const h = el('div', 'tpicks'); h.append(el('div', 'sech', title)); cards.forEach(c => h.append(pickRow(c))); box.append(h); };
+  group(zh ? '复习 Review' : 'Review', review);
+  group(zh ? '听写 Dictation' : 'Spelling', dict);
+  if (!math) group(zh ? '读和写 Read and write' : 'Reading', [zh && cbCard(), nwCard(sub), sbCard(sub)]);
+  box.append(askLink());
+}
+/* the same card as a big one with the only green button on the screen */
+function bestCard(card){
+  const w = el('div', 'tnext pbest'), row = el('div', 'trow', kibi('happy', {scale:4})), act = el('div', 'pact'), [main, ...more] = card.querySelectorAll('.btn');
+  const t = [...card.children].find(x => x.querySelector('h3')); t.className = 'ttxt'; row.append(t);
+  main.className = 'btn go'; act.append(main);
+  if (more.length){ const x = el('div', 'tmore'); x.append(...more); act.append(x); }
+  w.append(row, act); return w;
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 A';
+const APPV = '2026-12-30 B';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8809,12 +8825,6 @@ function askAllowed(){
 const askLang = v => { if (v){ S.ask = Object.assign({}, S.ask, {lang:v}); save(); } return S.ask && S.ask.lang === 'en' ? 'en' : 'zh'; };
 const askPal = () => { const P = palState(), id = P.buddy || 'water', form = P.buddy ? P.own[id].form : 0; return {name:palName(id, form), svg:palSprite(id, form, 2, 'still')}; };
 const askTitle = ok => ok ? `问问 ${askPal().name}` : '为什么？看动画';
-function askCard(){
-  const c = el('div', 'reviewcard'), d = el('div'), sm = el('small', '', '💡 CURIOUS?'), h = el('h3'), p = el('p'), b = el('button', 'btn go');
-  const face = ok => { h.textContent = askTitle(ok); p.textContent = ok ? '对什么好奇？问一问，看动画 Ask me why' : '16 个小动画 16 pixel animations'; b.textContent = ok ? '去问' : '看动画'; };
-  face(askOK); askAllowed().then(face);
-  d.append(sm, h, p); b.onclick = () => { sfx.tap(); askOpen(); }; c.append(d, b); return c;
-}
 function askLink(){
   const w = el('div', 'tpick link'), b = el('button', 'tgo', '<i class="askq" aria-hidden="true">?</i><span class="tlab"></span>' + TARR), face = ok => { b.querySelector('.tlab').textContent = askTitle(ok); };
   face(askOK); askAllowed().then(face); b.onclick = () => { sfx.tap(); askOpen(); }; w.append(b); return w;
