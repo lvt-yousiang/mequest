@@ -1819,6 +1819,128 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .mepal{padding:12px 16px;gap:12px} .mtop .palme svg{width:80px}
 }
 @media (max-height:699px) and (min-width:600px) and (max-width:899px){ .mepal .megg{display:none} }
+/* ---------- Grown-ups' pages (Admin): one white card for each subject, two columns on a wide screen ---------- */
+#admin{padding-top:16px}
+#admin .adminhead{gap:12px;margin:4px 4px 16px;padding:12px 16px;flex-wrap:nowrap}
+#admin .adminhead .ic{width:40px;flex:none}
+#admin .adminhead div{flex:1;min-width:0}
+#admin .adminhead h2{font-size:var(--t-question)}
+#admin .adminhead p{margin:4px 0 0;font:400 var(--t-note)/1.4 var(--body);color:var(--muted)}
+#admin .adminhead .btn{flex:none}
+.adm .btn,#admin .btn{min-height:48px;margin:4px;padding:8px 16px 12px;font-size:var(--t-body);line-height:1.2;letter-spacing:0;text-transform:none;text-shadow:none;background-color:#fff;color:var(--ink)}
+.adm .btn.go,#admin .btn.go{background-color:#2E7F34;color:#fff}
+.adm .btn.warm,#admin .btn.warm{background-color:var(--think)}
+#admin .btn.small{min-height:44px;padding:4px 12px 8px}
+.adm .btn:disabled,#admin .btn:disabled{opacity:1;background-color:#E3E7EE;color:var(--muted)}
+#admin .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#admin .tab{min-width:0;min-height:48px;margin:4px;padding:4px 0 8px;font-size:var(--t-note)}
+#admin .subtabs{gap:12px;margin:0 0 16px}
+#admin .subtabs .gtab{flex:1 1 auto;margin:4px;padding:4px 12px 8px;font:700 var(--t-body)/1.2 var(--display);letter-spacing:0}
+#admin .subtabs .gtab.on{box-shadow:var(--pf), inset 0 -4px 0 #C98A06}
+#admin .adminbody{background:none;box-shadow:none;margin:0 auto;padding:0;max-width:760px}
+.asec{break-inside:avoid;padding:4px 4px 16px}
+.asec > div{padding:16px;background:#fff;box-shadow:var(--pf)}
+#admin .asec > div > :first-child,#admin .asec > div > .field > :first-child{margin-top:0}
+#admin .asec > div > :last-child,#admin .asec > div > .field > :last-child{margin-bottom:0}
+.asec.bare > div{padding:0}.asec.bare .mapunit{margin:0;box-shadow:none}
+.asec .ah,.asec .tierh{display:block;margin:0 0 12px;padding:0;font:700 var(--t-button)/1.3 var(--display);letter-spacing:0;background:none;color:var(--ink)}
+.asec .field > * + .ah,.asec .field .field{margin-top:24px}
+.asec .field{margin-top:16px}
+#admin .small{margin:12px 0;font-size:var(--t-note);line-height:1.5}
+#admin .nwsrc{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding:4px 0;font:400 var(--t-note)/1.4 var(--body)}#admin .nwsrc span{flex:1 1 100%}#admin .nwsrc a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#1D4FB0}
+#admin .admintop{gap:12px;margin:0 0 12px}#admin .admintop:empty{display:none}
+#admin .adminlist{margin:0}
+#admin .arow{display:flex;flex-wrap:wrap;gap:8px 12px;padding:12px 0;border-bottom:4px solid var(--sky2)}
+#admin .arow:last-child{border-bottom:0;padding-bottom:0}
+#admin .arow .em{flex:none;width:32px;font-size:var(--t-question)}
+#admin .arow .an{flex:1 1 190px;min-width:0}
+#admin .arow .an b{font:700 var(--t-body)/1.3 var(--body)}
+#admin .arow .an small{font:400 var(--t-note)/1.4 var(--body)}
+#admin .arow .price{flex:none;font-size:var(--t-button)}
+#admin .arow.off .em,#admin .arow.off .an,#admin .arow.off .price{opacity:1}#admin .arow.off .em{filter:grayscale(1);opacity:.6}#admin .arow.off b,#admin .arow.off .price{color:var(--muted)}
+#admin .arow .price + *,#admin .trow .an + *{margin-left:auto}
+#admin .trow .an + .btn{margin-left:auto}
+#admin .arbtns{gap:12px}
+#admin .sw{flex:none;width:64px;height:44px}#admin .sw span{inset:8px 4px}
+#admin .sw span::after{top:4px;left:4px;width:20px;height:20px}#admin .sw input:checked + span{background:#2E7F34}#admin .sw input:checked + span::after{left:32px}
+.adm .toggle,#admin .toggle{min-height:56px;padding:4px 0;font:700 var(--t-body)/1.3 var(--body)}
+#admin .field .toggle:last-child,.adm .toggle{border-bottom:0}
+.adm .toggle input,#admin .toggle input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:64px;height:44px;margin:0;cursor:pointer}
+.adm .toggle input::before,#admin .toggle input::before{content:"";position:absolute;inset:8px 4px;background:#C9D0DC;box-shadow:var(--pf)}
+.adm .toggle input::after,#admin .toggle input::after{content:"";position:absolute;top:12px;left:8px;width:20px;height:20px;background:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.adm .toggle input:checked::before,#admin .toggle input:checked::before{background:#2E7F34}
+.adm .toggle input:checked::after,#admin .toggle input:checked::after{left:36px}
+#admin select{flex:none;max-width:100%;min-width:0;min-height:44px;margin:4px;padding:0 8px;border:0;border-radius:0;background:#F4F8FC;color:var(--ink);box-shadow:var(--pf);font:700 var(--t-body)/1.2 var(--body)}
+.adm .field{margin-top:16px}
+.adm .flab,#admin .flab{margin-bottom:8px;font:700 var(--t-body)/1.3 var(--body)}
+.adm .field input:not([type=checkbox]),#admin .field input:not([type=checkbox]),.adm .bkcode,#admin .bkcode{width:calc(100% - 8px);min-height:48px;margin:4px;padding:8px 12px;border:0;border-radius:0;background:#F4F8FC;color:var(--ink);box-shadow:var(--pf);font:700 var(--t-body)/1.4 var(--body)}
+.adm .field input:focus,#admin .field input:focus{outline:4px solid #2F6FDE;outline-offset:4px;box-shadow:var(--pf)}
+.adm .bkcode:not([style*="700"]),#admin .bkcode:not([style*="700"]){font:400 var(--t-note)/1.4 monospace}
+.adm .ferr,#admin .ferr{margin-top:8px;font:700 var(--t-note)/1.4 var(--body);color:#9A3412}.adm .ferr:empty,#admin .ferr:empty{display:none}
+.adm h3{font-size:var(--t-question)} .adm .sub{margin:8px 0 12px;font:400 var(--t-body)/1.4 var(--body)}
+.adm .acts{position:sticky;bottom:-20px;z-index:2;gap:12px;margin:16px -20px -20px;padding:12px 16px 16px;background:#fff;box-shadow:0 -4px 0 0 var(--sky2)}
+.modal .adm{max-height:calc(100dvh - 48px)}.adm .acts .btn{flex:1 1 0;padding-inline:8px}
+.adm .emopick{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.adm .pricerow{gap:8px;grid-template-columns:repeat(2,auto) minmax(0,1fr) repeat(2,auto)}
+.adm .pm{min-width:44px;min-height:48px;margin:4px 0;font-size:var(--t-body)}.adm .pricerow input{padding-inline:0!important}
+.adm .seg,#admin .seg{gap:12px}
+.adm .seg button,#admin .seg button{min-height:48px;margin:4px;padding:4px 12px;background:#fff;box-shadow:var(--pf);font:700 var(--t-body)/1.2 var(--body)}
+.adm .seg button.on,#admin .seg button.on{background:#CFE2FF;color:#1D4FB0}
+.adm .seg button.on::before,#admin .seg button.on::before{content:"✓ "}
+/* numbers and lists */
+#admin .wknav{gap:12px;margin:0 0 12px}#admin .wknav .btn{flex:none;min-width:48px}#admin .wknav .ah{margin:0;text-align:center}
+#admin .wktiles{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#admin .wkt{padding:8px}
+#admin .wkt b,#admin .wkt i{font:400 var(--t-note)/1.4 var(--body);letter-spacing:0;text-transform:none}
+#admin .wkt span{font-size:var(--t-title);line-height:1.2}#admin .wkt span small{margin-left:4px;font:400 var(--t-note)/1 var(--body)}
+#admin .wkbars{margin:16px 4px 4px;padding:12px}
+#admin .wkb b{font:700 var(--t-note)/1.4 var(--body)}#admin .wkb .col i{border-radius:0}#admin .wkb.later{opacity:1}
+#admin .histlist{margin:0;padding:0;box-shadow:none}
+#admin .histlist > div{gap:12px;padding:12px 0;font:400 var(--t-body)/1.4 var(--body)}
+#admin .histlist > div > span:last-of-type{white-space:nowrap;font-weight:700}
+#admin .histlist small{font-size:var(--t-note)}
+#admin .histlist .plus{color:#2E7F34}#admin .histlist .minus{color:#9A3412}
+#admin .mlist span{font:400 var(--t-body)/1.4 var(--body)!important}#admin .mlist small{font:400 var(--t-note)/1.4 var(--body);letter-spacing:0}#admin .mlist em{font:700 var(--t-body)/1.4 var(--body)}
+#admin .loglist > div{padding:4px 0}#admin .loglist > div > span:first-child{flex:1;min-width:0;white-space:normal}
+#admin .loglist > div > span:last-of-type{font-size:var(--t-note)}
+#admin .logx{min-width:44px;min-height:44px;margin:4px 4px 4px 0;padding:0 8px;font-size:var(--t-body)}#admin .logx.sure{color:#9A3412;font-size:var(--t-note)}
+#admin .asec > div > .mapunit{margin:0;box-shadow:none}#admin .asec:not(.bare) .mrow{grid-template-columns:1fr;padding:12px 0}#admin .asec:not(.bare) .mrow > :not(div:nth-child(2)){display:none}
+#admin .mapunit header{background:var(--ud) var(--noise) 0 0/24px 24px;padding:12px 16px;text-shadow:none;box-shadow:none}#admin .mapunit header h3{font-size:var(--t-button)}
+#admin .asec.bare .mrow{grid-template-columns:1fr auto}#admin .asec.bare .mrow > span:first-child{display:none}
+#admin .asec .mrow:first-child{border-top:0}
+#admin .mrow b{font:700 var(--t-body)/1.3 var(--body)}#admin .mrow small,#admin .hsub{font:400 var(--t-note)/1.4 var(--body)}#admin .alert .hsub{display:inline}
+#admin .mrow .right{gap:4px;text-align:right}
+#admin .meter{height:12px;margin:8px 0 4px}#admin .meter i{background:#2E7F34}
+#admin .chip{padding:4px 8px;font:700 var(--t-note)/1.2 var(--body)}#admin .chip.band{background-image:linear-gradient(rgba(30,26,43,.42),rgba(30,26,43,.42))}#admin .chip.s0{background:#5B5670}
+#admin .alerts{gap:12px}
+#admin .alert{position:relative;gap:4px;margin:4px;padding:8px 12px 8px 44px;border:0;font:400 var(--t-note)/1.4 var(--body)}
+#admin .alert b{font:700 var(--t-body)/1.3 var(--body)}
+#admin .alert > span:only-child{font-size:var(--t-body)}
+#admin .alert::before{content:"i";position:absolute;left:0;top:0;bottom:0;width:32px;display:grid;place-items:center;background:#1D4FB0;color:#fff;font:700 var(--t-button)/1 var(--display)}
+#admin .alert.warn::before{content:"!";background:#9A3412}#admin .alert.good::before{content:"✓";background:#2E7F34}
+#admin .subjtabs.small3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}#admin .small3 .stab{min-width:0;min-height:48px;margin:4px}#admin .small3 .stab b{font-size:var(--t-body)}
+#admin .tiles3.rep{gap:8px;margin:0}#admin .rt b{min-height:44px;display:grid;place-items:center;padding:4px;font:700 var(--t-note)/1.2 var(--body);text-transform:none}#admin .rt.b b{background:#2E7F34}#admin .rt.c b{background:#1D4FB0}#admin .rt span{padding:12px 4px;font-size:var(--t-button)!important;text-align:center}
+#admin .profile{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+#admin .pcard{padding:0;box-shadow:none}#admin .pcard h5{margin:0 0 4px;font:700 var(--t-body)/1.3 var(--body)}#admin .pcard p{margin:0 0 4px;font:400 var(--t-body)/1.4 var(--body)}#admin .pcard p.small{font-size:var(--t-note)}
+#admin .bigcoins{gap:12px;margin:0;font-size:var(--t-title)}#admin .bigcoins svg{width:48px;height:auto}#admin .bigcoins small{font:400 var(--t-body)/1.2 var(--body)}
+#admin .bonusrow{gap:12px}#admin .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#admin .bonusrow .btn{min-height:48px;font-size:var(--t-body)}
+#admin .addrow{grid-template-columns:1fr;gap:8px;margin:0 0 8px}
+#admin .corow{gap:12px;margin:16px 0 0}#admin .corow .btn.small{min-height:48px}#admin .conote{color:#9A3412}
+#admin .cosum{margin:4px 4px 16px;padding:12px 16px;font:400 var(--t-body)/1.5 var(--body)}#admin .cotips{margin:0;padding-left:24px;font:400 var(--t-body)/1.5 var(--body)}
+#admin .uplink{font-size:var(--t-body)}
+/* the code */
+.adm .pindots{margin:16px 0}.adm .pinpad button{height:64px;font-size:var(--t-question)}
+@media (min-width:600px){
+  #admin .tab{min-height:56px;font-size:var(--t-button)} #admin .tabs{gap:12px} #admin .subtabs .gtab{flex:0 1 auto;padding-inline:16px}
+  #admin .wktiles{grid-template-columns:repeat(4,minmax(0,1fr))} #admin .addrow{grid-template-columns:160px 1fr} .asec > div{padding:24px} .asec.bare > div{padding:0}
+}
+@media (min-width:900px){
+  #admin{max-width:1240px}
+  #admin .adminbody.two{max-width:none;columns:2;column-gap:16px} #admin .two .wktiles{grid-template-columns:repeat(2,minmax(0,1fr))} .asec > div{padding:16px}.asec.bare > div{padding:0}
+}
+@media (max-width:599px){#admin .adminhead p{display:none}}
+@media (max-height:699px){#admin{padding-top:8px} #admin .adminhead{margin-bottom:8px;padding:4px 12px} #admin .adminhead p{display:none} #admin .adminhead .ic{width:32px} #admin .tab{min-height:44px;font-size:var(--t-body)} #admin .tabs{margin-bottom:8px} #admin .subtabs{margin-bottom:12px} .adm .pinpad button{height:48px}}
+@media (max-height:699px) and (max-width:599px){#admin .tab{font-size:var(--t-note)}}
 /* ---------- Reward shop: my coins and the closest reward on top, every reward as one row to press ---------- */
 #shop{padding-top:16px}
 .shp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
@@ -4047,7 +4169,7 @@ function adminReport(body){
     body.append(el('div', 'tiles3 rep', `<div class="rt c"><b>Overall</b><span style="font-size:20px">${BANDS_G[SUB.grade][med]}</span></div><div class="rt b"><b>Topics measured</b><span>${bands.length}/${SUB.units.flatMap(u => u.skills).length}</span></div><div class="rt a"><b>P1 adv. or above</b><span>${counts[3] + counts[4]}</span></div>`));
   } else body.append(el('p', 'small', `No ${SUB.label} levels yet. Ask your child to do a Level check (on the ${SUB.label} page) for a quick picture.`));
   SUB.units.forEach(u => {
-    const card = el('section', 'mapunit'); card.style.setProperty('--u', u.color);
+    const card = el('section', 'mapunit'); card.style.setProperty('--ud', tint(u.color, '#1E1A2B', .35));
     card.append(el('header', '', `<h3>${u.title}</h3>`));
     u.skills.forEach(id => {
       const b = st.by[id], ib = inferredBand(id), fr = b ? pct(b.f, b.n) : null;
@@ -4392,7 +4514,7 @@ function editDict(L){
   openModal(`<h3>${isNew ? 'New' : 'Edit'} list</h3>
     <div class="field"><label class="flab">Language</label><div class="seg" id="dLang"><button data-v="zh">华文 听写</button><button data-v="en">English spelling</button></div></div>
     <div class="field"><label class="flab" for="dName">Name</label><input id="dName" maxlength="40" placeholder="e.g. 听写 5 / Spelling List 3" value="${esc(L.name)}"></div>
-    <div class="field"><label class="flab" for="dWords">Words (one per line)</label><textarea id="dWords" class="bkcode" style="min-height:150px;font:700 18px/1.5 var(--body)">${esc(L.words.join('\n'))}</textarea></div>
+    <div class="field"><label class="flab" for="dWords">Words (one per line)</label><textarea id="dWords" class="bkcode" style="min-height:150px;font:700 17px/1.5 var(--body)">${esc(L.words.join('\n'))}</textarea></div>
     <div class="field"><label class="flab" for="dDate">Test date (optional)</label><input id="dDate" type="date" value="${esc(L.date || '')}"></div>
     <div class="ferr" id="dErr"></div>
     <div class="acts"><button class="btn ghost" data-close>Cancel</button><button class="btn go" id="dSave">SAVE</button></div>`, c => {
@@ -7984,7 +8106,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-30 L';
+const APPV = '2026-12-31 A';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8029,7 +8151,7 @@ const nodeIcon = id => SK[id].icon[0] === '#' ? icon(SK[id].icon.slice(1), 4, {o
 
 /* ================= modals ================= */
 function openModal(html, build){
-  const m = $('#modal'), c = $('#mcard'); c.innerHTML = html; if (build) build(c); m.hidden = false;
+  const m = $('#modal'), c = $('#mcard'); c.innerHTML = html; c.classList.toggle('adm', !!c.querySelector('.field,.bkcode,.pinpad,#okLoad')); if (build) build(c); m.hidden = false;
   c.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
 }
 function closeModal(){ $('#modal').hidden = true; }
@@ -8208,7 +8330,7 @@ function openAdmin(){
 function renderAdmin(){
   const m = $('#admin'); m.innerHTML = '';
   const head = el('div', 'shophead adminhead', `${icon('gear', 5)}<div><h2>Admin</h2><p>Only grown-ups with the code can see this page.</p></div>`);
-  const out = el('button', 'btn dark', 'Lock & exit'); out.style.marginLeft = 'auto'; out.onclick = () => show('home');
+  const out = el('button', 'btn', 'Lock & exit'); out.onclick = () => show('home');
   head.append(out); m.append(head);
   const tabs = el('div', 'tabs');
   const grp = ADMIN_GROUPS.find(g => g[1].includes(adminTab)) || ADMIN_GROUPS[0];
@@ -8217,6 +8339,17 @@ function renderAdmin(){
   if (grp[1].length > 1){ const st = el('div', 'subtabs'); grp[1].filter(k => k !== 'ask' || askOK || askWeb()).forEach(k => { const b = el('button', 'gtab' + (k === adminTab ? ' on' : ''), ADMIN_TABS.find(t => t[0] === k)[1]); b.setAttribute('aria-pressed', k === adminTab); b.onclick = () => { adminTab = k; renderAdmin(); }; st.append(b); }); m.append(st); }
   const body = el('div', 'adminbody'); m.append(body);
   ({week:adminWeek, report:adminReport, coach:adminCoach, ask:adminAsk, dict:adminDict, rewards:adminRewards, tasks:adminTasks, coins:adminCoins, history:adminHistory, settings:adminSettings})[adminTab](body);
+  adminCards(body);
+}
+/* every heading starts a white card of its own */
+function adminCards(body){
+  let box = null, n = 0;
+  [...body.children].forEach(e => {
+    const unit = e.matches('.mapunit') && !!e.querySelector('header');
+    if (!box || unit || e.matches('h4.ah,.tierh,.newsec') || e.matches('.field') && e.querySelector('h4.ah')){ const c = el('div', 'asec' + (unit ? ' bare' : '')); box = el('div'); c.append(box); body.append(c); n++; }
+    box.append(e);
+  });
+  body.classList.toggle('two', n > 2);
 }
 
 function adminRewards(body){
@@ -8228,7 +8361,7 @@ function adminRewards(body){
   body.append(top, el('p', 'small', `${list.filter(x => x.on).length} of ${list.length} rewards are showing in the shop. Tap Edit to change the picture, name, price or group.`));
   TIERS.forEach((tn, t) => {
     const its = list.filter(x => x.t === t).sort((a, b) => a.p - b.p);
-    body.append(el('div', 'tierh', `${tn.toUpperCase()} · ${its.length}`));
+    body.append(el('div', 'tierh', `${tn} · ${its.length}`));
     const box = el('div', 'adminlist');
     if (!its.length) box.append(el('div', 'small', 'Nothing in this group yet.'));
     its.forEach(it => {
@@ -8247,7 +8380,7 @@ function adminRewards(body){
     S.shop.list = PRESETS.map(p => ({id:p.id, e:p.e, n:p.n, p:p.p, t:p.t, on:!!p.on})).concat(mine); S.shop.known = PRESETS.map(p => p.id);
     save(); renderAdmin();
   };
-  body.append(el('div', 'admintop', ''), restore);
+  const rs = el('div', 'newsec'); rs.append(restore); body.append(rs);
 }
 
 function editReward(item){
@@ -8420,6 +8553,7 @@ function adminWeek(body){
   body.append(el('div', 'wkbars', W.days.map((d, i) => `<div class="wkb${d.now ? ' now' : ''}${d.later ? ' later' : ''}"><em>${d.m || ''}</em><div class="col"><i style="height:${Math.round(d.m / mx * 100)}%"></i></div><b>${'MTWTFSS'[i]}</b></div>`).join('')));
   body.lastChild.setAttribute('role', 'img'); body.lastChild.setAttribute('aria-label', 'Minutes each day: ' + W.days.map((d, i) => `${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]} ${d.m}`).join(', '));
   body.append(el('p', 'small', 'Minutes of practice each day.'));
+  body.append(el('h4', 'ah', 'Suggested next'), el('div', 'alerts', W.tips.map(t => `<div class="alert info"><span>${t}</span></div>`).join('')));
   const labs = [...new Set(SUBJECTS.map(x => x.label))], rows = [];
   labs.forEach(lb => { let n = 0, f = 0; Object.entries(W.sub).forEach(([k, a]) => { const s = SUBJECTS.find(x => x.id === k); if (s && s.label === lb){ n += a[0]; f += a[1]; } }); rows.push(`<div class="mrow rep"><span></span><div><b>${lb}</b>${n ? `<div class="meter" role="img" aria-label="${pct(f, n)}% right first time"><i style="width:${pct(f, n)}%"></i></div><small>${pct(f, n)}% right first time · ${n} answers</small>` : '<small>No answers this week</small>'}</div><div class="right"></div></div>`); });
   body.append(el('h4', 'ah', 'By subject'), el('section', 'mapunit', rows.join('')));
@@ -8438,14 +8572,13 @@ function adminWeek(body){
   body.append(el('h4', 'ah', 'Away from the screen'));
   body.append(el('div', 'histlist wrapok', (W.tasks.length ? W.tasks.map(x => `<div><span style="color:inherit">${esc(x.t.e)} ${esc(x.t.n)}</span><span>${x.n} day${x.n > 1 ? 's' : ''}</span></div>`).join('') : '<div><span style="color:inherit">No real-world quests confirmed</span><span></span></div>') + `<div><span style="color:inherit">📰 News stories read</span><span>${W.news}</span></div><div><span style="color:inherit">📚 Story books read</span><span>${W.sb}</span></div><div><span style="color:inherit">✍️ 练字本 characters written</span><span>${W.cb}</span></div><div><span style="color:inherit">🔊 听写 / spelling words practised</span><span>${W.dict}</span></div>`));
   adminNews(body);
-  body.append(el('h4', 'ah', 'Suggested next'), el('div', 'alerts', W.tips.map(t => `<div class="alert info"><span>${t}</span></div>`).join('')));
-  const cp = el('button', 'btn dark wide', 'Copy this summary'); cp.style.marginTop = '16px';
+  const cp = el('button', 'btn wide', 'Copy this summary');
   cp.onclick = async () => {
     const t = weekText(W);
     try { await navigator.clipboard.writeText(t); cp.textContent = 'Copied ✓'; setTimeout(() => { cp.textContent = 'Copy this summary'; }, 1600); }
     catch (e) { openModal(`<h3>Week summary</h3><div class="sub">Select all and copy.</div><textarea class="bkcode" readonly style="min-height:240px">${hx(t)}</textarea><div class="acts"><button class="btn go" data-close>DONE</button></div>`, c => { const a = c.querySelector('textarea'); a.focus(); a.select(); }); }
   };
-  body.append(cp);
+  const cw = el('div', 'newsec'); cw.append(cp); body.append(cw);
   if (!S.daily || Object.keys(S.daily).length < 2) body.append(el('p', 'small', 'The topic-by-topic numbers start from the day this report was added. Earlier days show time and totals only.'));
 }
 /* ================= 📰 Kibi News: one English and one 中文 news story a day ================= */
@@ -8661,7 +8794,7 @@ function adminNews(body){
   const adv = nwAdvice(); if (adv) body.append(el('div', 'alerts', `<div class="alert ${adv.k}"><b>${adv.t}</b><span>${adv.d}</span></div>`));
   body.append(last.length ? el('div', 'histlist wrapok', last.map(r => `<div><span style="color:inherit">${r.lang === 'zh' ? '中文' : 'EN'} · ${hx(r.t || r.id)}<small style="display:block;color:var(--muted)">${r.d ? dShort(r.d) : ''} · quiz ${r.best || 0}/${r.qn || 3} · ${r.lv === 3 ? 'Harder' : 'Standard'}</small></span><span>${NWFB[r.fb] || ''}</span></div>`).join('')) : el('p', 'small', 'No news read yet. After each story your child says if it was too easy, just right or too hard, and the answers appear here.'));
   const cur = all.slice(0, 4);
-  if (cur.length) body.append(el('p', 'small', 'Sources of the latest stories: ' + cur.map(a => `${hx(a.title)} (${(a.src || []).filter(s => /^https:\/\//.test(s[1] || '')).map(s => `<a href="${hx(s[1])}" target="_blank" rel="noopener">${hx(s[0])}</a>`).join(', ')})`).join('; ') + '.'));
+  if (cur.length) body.append(el('p', 'small', 'Sources of the latest stories:'), ...cur.map(a => el('div', 'nwsrc', `<span>${hx(a.title)}</span>` + (a.src || []).filter(s => /^https:\/\//.test(s[1] || '')).map(s => `<a href="${hx(s[1])}" target="_blank" rel="noopener">${hx(s[0])}</a>`).join(''))));
 }
 /* ---------- real-world quests: off-screen tasks; a grown-up confirms; pays K Coins + berries for the buddy ---------- */
 const tkB = t => t.b == null ? 1 : t.b, tkMax = t => t.max || 1;
@@ -8737,7 +8870,7 @@ function adminTasks(body){
   body.append(el('p', 'small', 'Tasks your child does away from the screen. Your child taps “I did it” in Real-world quests on the Me page and you confirm with the code, or you tap the button here. Each task pays K Coins and berries for the buddy. The same task on 5 days in a week pays 3 bonus berries.'));
   const waiting = list.filter(t => D.wait[t.id]);
   if (waiting.length){
-    body.append(el('div', 'tierh', 'YOUR CHILD SAYS THESE ARE DONE'));
+    body.append(el('div', 'tierh', 'Your child says these are done'));
     const wb = el('div', 'adminlist');
     waiting.forEach(t => {
       const r = el('div', 'arow trow', `<span class="em">${esc(t.e)}</span><div class="an"><b>${esc(t.n)}</b><small>Asked ${D.wait[t.id] === today() ? 'today' : fmtDate(tkDate(D.wait[t.id]).toISOString())}</small></div>`);
@@ -8747,12 +8880,12 @@ function adminTasks(body){
     });
     body.append(wb);
   }
-  const top = el('div', 'admintop'); const add = el('button', 'btn go', '+ Add task'); add.onclick = () => editTask(null); top.append(add); body.append(top);
+  const top = el('div', 'admintop newsec'); const add = el('button', 'btn' + (waiting.length ? '' : ' go'), '+ Add task'); add.onclick = () => editTask(null); top.append(add); body.append(top);
   const box = el('div', 'adminlist');
   if (!list.length) box.append(el('div', 'small', 'No tasks yet.'));
   list.forEach(t => {
     const r = el('div', 'arow trow', `<span class="em">${esc(t.e)}</span><div class="an"><b>${esc(t.n)}</b><small>Done today: ${D.done[t.id] || 0}${tkMax(t) > 1 ? ` of ${tkMax(t)}` : ''} · this week: ${tkWeek(t.id).filter(x => x.on).length} day${tkWeek(t.id).filter(x => x.on).length === 1 ? '' : 's'}</small></div>`);
-    const give = el('button', 'btn go small', `+${t.v} K${tkB(t) ? ` · 🍓${tkB(t)}` : ''}`);
+    const give = el('button', 'btn small', `+${t.v} K${tkB(t) ? ` · 🍓${tkB(t)}` : ''}`);
     give.setAttribute('aria-label', `Give ${t.v} K Coins for ${t.n}`);
     give.onclick = () => { taskAward(t); sfx.good(); renderAdmin(); renderStats(); tkBadge(); };
     const ed = el('button', 'btn small', 'Edit'); ed.onclick = () => editTask(t);
@@ -8793,10 +8926,10 @@ function editTask(item){
 
 function adminCoins(body){
   body.append(el('div', 'bigcoins', `${icon('kcoin', 6)}<span>${S.coins || 0}</span><small>K Coins now</small>`));
-  const quick = el('div', 'bonusrow');
+  const quick = el('div', 'bonusrow quick');
   [10, 20, 50, -10, -20, -50].forEach(v => { const b = el('button', 'btn' + (v < 0 ? ' ghost' : ''), (v > 0 ? '+' : '−') + Math.abs(v)); b.onclick = () => adjust(v, v > 0 ? 'Bonus from a grown-up' : 'Taken away by a grown-up'); quick.append(b); });
   body.append(el('h4', 'ah', 'Quick change'), quick);
-  const form = el('div', 'field', `<label class="flab" for="cAmt">Any amount</label><div class="addrow"><input id="cAmt" type="number" min="1" max="9999" placeholder="e.g. 35"><input id="cWhy" maxlength="60" placeholder="Reason (optional)" aria-label="Reason"></div><div class="bonusrow" style="margin-top:8px"><button class="btn go" id="cGive">Give</button><button class="btn warm" id="cTake">Take away</button></div><div class="ferr" id="cErr"></div>`);
+  const form = el('div', 'field', `<label class="flab" for="cAmt">Any amount</label><div class="addrow"><input id="cAmt" type="number" min="1" max="9999" placeholder="e.g. 35"><input id="cWhy" maxlength="60" placeholder="Reason (optional)" aria-label="Reason"></div><div class="bonusrow"><button class="btn go" id="cGive">Give</button><button class="btn warm" id="cTake">Take away</button></div><div class="ferr" id="cErr"></div>`);
   body.append(form);
   const go = sign => { const a = parseInt(form.querySelector('#cAmt').value, 10); if (!a || a < 1){ form.querySelector('#cErr').textContent = 'Type an amount first.'; return; } adjust(sign * a, form.querySelector('#cWhy').value.trim() || (sign > 0 ? 'Bonus from a grown-up' : 'Taken away by a grown-up')); };
   form.querySelector('#cGive').onclick = () => go(1);
@@ -9856,7 +9989,7 @@ function askSetup(body){
   const box = el('div', 'field'), h = el('h4', 'ah'); h.textContent = '让宠物在这台设备上回答问题'; box.append(h); body.append(box);
   if (!askKey()){
     const f = el('form'), i = el('input'), b = el('button', 'btn go', '保存密钥'), m = line(''); m.setAttribute('role', 'status');
-    i.type = 'password'; i.autocomplete = 'off'; i.maxLength = 300; i.placeholder = 'sk-ant-…'; i.setAttribute('aria-label', 'Claude API 密钥'); b.style.marginTop = '12px';
+    i.type = 'password'; i.autocomplete = 'off'; i.maxLength = 300; i.placeholder = 'sk-ant-…'; i.setAttribute('aria-label', 'Claude API 密钥'); 
     f.append(line('贴上你的 Claude API 密钥。它只存在这台设备上，不会进备份，也不会显示出来。孩子的问题会直接传给 Claude 回答，费用算在你的 API 账户。'), i, b, m); box.append(f);
     f.onsubmit = async e => {
       e.preventDefault(); if (b.disabled) return;
@@ -9897,10 +10030,16 @@ svg{display:block;shape-rendering:crispEdges}
 .ctl button{display:flex;align-items:center;justify-content:center;gap:8px}
 .ctl svg,.ear svg{width:20px;height:20px;flex:none}
 .pips{flex:1;display:flex;justify-content:center;gap:8px}.pips i{background:#C9D0DC}.pips i.on{background:var(--ink)}
-`;
-const LOOK=`:host{font:var(--t-body)/1.5 var(--body);--side:16px;--read:var(--t-body);--f:88px}
 button{padding:4px 16px 8px;font:700 var(--t-body)/1.2 var(--display)}
 button:disabled{background:#E3E7EE;color:var(--muted)}
+.tag{padding:0 4px;font:700 var(--t-note)/1.4 var(--display)}
+.cap{padding:8px 16px 0;min-height:calc(2.8em + 8px);font-size:var(--read);line-height:1.4}
+.ctl{gap:12px;padding:4px 8px 8px}
+.ctl button{min-width:44px;padding:4px 8px 8px}.ctl .go{min-width:56px}
+.pips{gap:4px}.pips i{width:8px;height:8px}
+.ear{display:inline-flex;align-items:center;gap:8px}
+`;
+const LOOK=`:host{font:var(--t-body)/1.5 var(--body);--side:16px;--read:var(--t-body);--f:88px}
 header{display:flex;align-items:center;gap:12px;padding:calc(4px + env(safe-area-inset-top)) max(var(--side),env(safe-area-inset-right)) 12px max(var(--side),env(safe-area-inset-left));background:#549A36 var(--noise) 0 0/24px 24px;box-shadow:0 4px 0 0 var(--ink),inset 0 -8px 0 #8A5A34;z-index:2}
 h1{flex:1;margin:0;color:#fff;font:700 var(--t-button)/1.2 var(--display);text-shadow:2px 2px 0 var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 0}
 header button{flex:none}#x{padding-inline:12px;min-width:44px}
@@ -9928,12 +10067,6 @@ header button{flex:none}#x{padding-inline:12px;min-width:44px}
 .card{display:grid;gap:12px;justify-items:start}
 #txt .ask{justify-self:stretch;margin:4px;padding:8px 12px;background:#FFEFC2;box-shadow:var(--pf);font-weight:700}
 #txt .warn{padding:8px 12px;background:#FFEFC2}
-.ear{display:inline-flex;align-items:center;gap:8px}
-.tag{padding:0 4px;font:700 var(--t-note)/1.4 var(--display)}
-.cap{padding:8px 16px 0;min-height:calc(2.8em + 8px);font-size:var(--read);line-height:1.4}
-.ctl{gap:12px;padding:4px 8px 8px}
-.ctl button{min-width:44px;padding:4px 8px 8px}.ctl .go{min-width:56px}
-.pips{gap:4px}.pips i{width:8px;height:8px}
 .wait{display:grid;place-content:center;gap:16px;margin:4px;padding:16px;aspect-ratio:16/9;background:#171433;color:#fff;box-shadow:var(--pf);text-align:center}
 .wait p,.line p{margin:0;white-space:pre-line}.wait button{justify-self:center}.wait button,.line button{color:var(--ink)}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 4px;color:var(--muted)}
@@ -9959,27 +10092,18 @@ textarea::placeholder{color:var(--muted);opacity:1}
 .ctl{flex-wrap:wrap;gap:8px 12px;padding:4px 8px 8px}.pips{flex:1 0 100%;order:-1}.ctl button{min-width:48px}.ctl .go{min-width:48px}.wait{aspect-ratio:auto;gap:8px}.tag{font-size:var(--t-note)}
 form#f{padding-block:4px max(4px,env(safe-area-inset-bottom))}textarea{height:44px}}
 @media(prefers-reduced-motion:reduce){.dots i{animation:none}}`;
-const BOOK=`:host{font:18px/1.55 var(--body)}
-button{padding:6px 14px;font:700 17px/1.2 var(--display)}
-button:disabled{opacity:.5}
-.tip{margin:24px 4px 0;font-size:15px;line-height:1.5;color:var(--muted)}
-.tag{padding:1px 7px;font:700 clamp(13px,1.6vw,18px)/1.3 var(--display)}
-.cap{padding:10px 16px 2px;min-height:3.4em;font-size:20px;line-height:1.45}
-.ctl{gap:8px;padding:4px 10px 10px}
-.ctl button{min-width:48px;padding:6px 10px 10px}
-.pips i{width:10px;height:10px}
-.row{display:flex;gap:10px;align-items:stretch}
-input{width:100%;padding:10px 12px;background:#F4F8FC;box-shadow:var(--pf);margin:4px}
-.go{background:var(--sun)}
-#grown h2{font:700 28px/1.15 var(--display);margin:0 0 6px}
-#grown ul{margin:8px 0 18px;padding-left:22px;font-size:16px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.it{padding:16px 0;border-top:4px solid var(--ink)}
+const BOOK=`:host{font:var(--t-body)/1.5 var(--body);--read:var(--t-body)}
+#grown h2{font:700 var(--t-button)/1.3 var(--display);margin:0 0 12px}
+#grown ul{margin:0 0 24px;padding-left:24px}
+.tip{margin:0 0 12px;font-size:var(--t-note);color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+.it{padding:16px 0;border-top:4px solid #DCEFFF}
 .it p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.it .meta{font-size:14px;color:var(--muted)}
-.it .q{font-weight:700}.it .flag{background:#FFD9A8;color:var(--ink);padding:1px 8px}
-.it .row{flex-wrap:wrap;align-items:center;margin-top:8px}.it .row button{font-size:15px}.it .row input{flex:1 1 200px;width:auto;font-size:16px;min-height:44px}
-@media(max-width:560px){.cap{font-size:17px;padding-inline:12px}.ctl{gap:4px;padding-inline:6px}.ctl button{padding-inline:6px}}`;
+.it .meta{font-size:var(--t-note);color:var(--muted)}
+.it .q{font-weight:700}.it .flag{background:#FFD9A8;color:var(--ink);padding:0 8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.row input{flex:1 1 200px;min-height:44px;margin:4px;padding:8px 12px;background:#F4F8FC;box-shadow:var(--pf)}
+.cine{max-width:560px}.ctl{gap:8px}.go{background:var(--sun)}`;
 const host=document.createElement('div');host.className='cbov';host.style.cssText='padding-top:0;background:#E9F4FF';
 const root=host.attachShadow({mode:'open'});root.innerHTML=`<style>${BASE+LOOK}</style><div id="wrap"><header><button type="button" id="back"></button><span id="who" aria-hidden="true"></span><h1 id="ttl"></h1><button type="button" id="lang"></button><button type="button" id="x">✕</button></header>
 <main id="page"><section id="home"><div id="side"><div id="hi"></div><p class="tip" id="tip"></p></div><div id="main"><div class="list" id="ideas"></div><div id="mine"></div><button type="button" id="more"></button></div><div class="list" id="shelf"></div></section>
@@ -10526,7 +10650,7 @@ caps.dictation.then(d=>{if(!d)return;D=d;$('mic').hidden=false;
 const KN={answer:'知识',hint:'作业提示',parent:'请问爸妈',care:'需要关心'},SN={asking:'没有完成',stopped:'按了停止',failed:'没有答出来',refused:'AI 拒绝回答'};
 let rows=[],unsub=null,lim=100,only='all',state='正在读取记录……';
 function book(box){
-  const h=el('div'),sh=h.attachShadow({mode:'open'}),st=el('style','',BASE+BOOK),g=el('section'),u=el('ul');g.id='grown';sh.append(st,g);box.append(h);book.root=sh;state='正在读取记录……';
+  const h=el('div','newsec'),sh=h.attachShadow({mode:'open'}),st=el('style','',BASE+BOOK),g=el('section'),u=el('ul');g.id='grown';sh.append(st,g);box.append(h);book.root=sh;state='正在读取记录……';
   for(const x of['只聊学习和好奇心的问题，其他的会请孩子去问爸爸妈妈。','作业题只给提示，不直接给答案。','知识问题和作业提示会配像素动画。十六个动画是预先做好的。其他的由 AI 当场画，播放前会自己看一遍画面，画得不好就不放出来。标了“答得不好”的动画不会再用。','不问个人资料。电话和电邮会先遮住再发送；其他个人资料要等 AI 看到后才能认出来，认出来就不存。','孩子说受伤、害怕或难过时，会请孩子马上找大人，这里会标成“需要关心”，并留下原话（可能含个人资料）。'])u.append(el('li','',x));
   const fl=el('div','filters'),list=el('div');list.id='list';
   for(const[k,x]of[['all','全部'],['care','需要关心'],['parent','请问爸妈'],['hint','作业提示'],['bad','答得不好']]){const b=btn(x,()=>{only=k;for(const c of fl.children)c.setAttribute('aria-pressed',c===b);items()});b.setAttribute('aria-pressed',k===only);fl.append(b)}
@@ -10551,7 +10675,7 @@ function items(){
     if(r.private)h.append(' ',el('span','flag','说了个人资料'));
     d.append(h,el('p','q',r.q||'（没有记录到问题）'));
     if(r.a)d.append(el('p','',r.a));if(r.why)d.append(el('p','meta','原因：'+r.why));
-    if(r.show==='fail')d.append(el('p','meta','动画没有画出来'));else if(r.show&&r.show.includes('"steps"'))d.append(el('p','meta','旧版动画，已停用'));else if(r.show){const sb=btn('看动画',()=>{let o=null;try{o=checkShow(JSON.parse(r.show))}catch(e){}if(!o){sb.textContent='动画打不开';return}const c=film=(clear(),cinema(o,/[\u4e00-\u9fff]/.test(r.a)));sb.replaceWith(c.box);c.play()});sb.style.fontSize='15px';d.append(sb)}if(r.ask)d.append(el('p','','反问：'+r.ask));
+    if(r.show==='fail')d.append(el('p','meta','动画没有画出来'));else if(r.show&&r.show.includes('"steps"'))d.append(el('p','meta','旧版动画，已停用'));else if(r.show){const sb=btn('看动画',()=>{let o=null;try{o=checkShow(JSON.parse(r.show))}catch(e){}if(!o){sb.textContent='动画打不开';return}const c=film=(clear(),cinema(o,/[\u4e00-\u9fff]/.test(r.a)));sb.replaceWith(c.box);c.play()});d.append(sb)}if(r.ask)d.append(el('p','','反问：'+r.ask));
     const w=el('div','row'),m=el('span','meta'),n=el('input');n.placeholder='写一句原因';n.maxLength=300;n.value=r.note||'';n.dataset.note=1;n.id='n-'+r.id;n.setAttribute('aria-label','原因');n.onchange=()=>patch(r,{note:n.value.trim()},m);
     if(r.a){const g=btn('答得好',()=>set('good')),b=btn('答得不好',()=>set('bad'));
       const paint=()=>{g.setAttribute('aria-pressed',r.mark==='good');b.setAttribute('aria-pressed',r.mark==='bad');n.hidden=r.mark!=='bad'};
