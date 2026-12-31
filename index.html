@@ -1566,6 +1566,14 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .lesson .btn.go{background-color:#2E7F34}
 .lesson .btn.warm{color:var(--ink);text-shadow:none}
 .lesson .lfoot #checkBtn:disabled{opacity:1;background-color:#C9CCD3;color:#4F4862;text-shadow:none}
+.scink{position:absolute;z-index:4;pointer-events:none}   /* working written straight on a maths question */
+.lbody.scon,.lbody.scon *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lbody.scon{touch-action:manipulation} .lbody.scon.scfit,.lbody.scon.scfit *{touch-action:none}
+.sctools{flex:none;display:flex;align-items:center;gap:12px} .sctools[hidden],.sctools [hidden]{display:none}
+.sctools .iconbtn{font:700 var(--t-question)/1 var(--body);color:var(--ink)}
+.sctip{display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 8px;margin:4px;background:#fff;box-shadow:var(--pf);font:400 var(--t-note)/1 var(--label);color:var(--ink)}
+.ltop:has(.sctools:not([hidden])) .combo:empty{display:none}
+@media (max-width:599px){ .sctip span{display:none} }
 /* the panel after an answer takes its own room, so it never lies over the question */
 .lesson .sheet{position:relative;flex:none;display:flex;max-height:64dvh;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .lesson .sheet[hidden]{display:none}
@@ -2016,6 +2024,7 @@ button.rrw:active{transform:translateY(2px)}
     <button class="iconbtn" id="quitBtn" aria-label="Leave lesson"><i data-icon="cross"></i></button>
     <div class="pbar"><i id="pfill"></i></div>
     <div class="combo" id="combo"></div>
+    <div class="sctools" id="scTools" hidden></div>
   </div>
   <div class="lbody" id="lbody"></div>
   <div class="lfoot" id="lfoot">
@@ -8107,7 +8116,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-31 B';
+const APPV = '2026-12-31 C';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -9396,8 +9405,76 @@ function settle(fresh){
   const free = Math.max(0, H() - need());
   if (fresh === true) q.dataset.lead = Math.round(free * .3);
   q.style.setProperty('--lead', Math.min(+q.dataset.lead, free) + 'px');
+  scDraw();
 }
 window.addEventListener('resize', () => settle(true));
+
+/* ---------- working on a maths question: write anywhere on it with a finger or a pen ----------
+   There is no writing mode: a tap still presses the button under it, a line is ink, also when it starts on a button.
+   Every line remembers the part of the question it was written on, so it stays there when a hint opens or the screen turns.
+   When the question is too long for the screen a finger scrolls, except on the picture or the sum; a pen always writes. */
+const SC = {wrap:null, ink:[], back:null, cur:null, pid:null, pen:false, eat:false, cv:null};
+const scMath = q => ['number', 'choice', 'order'].includes(q.kind) && SUBJECTS.some(x => /^math/.test(x.id) && x.units.some(u => u.skills.includes(q.skill)));
+const scOn = () => !!(SC.wrap && SC.wrap.isConnected && !$('#lesson').hidden);
+function scStart(q, wrap){
+  Object.assign(SC, {wrap:scMath(q) ? wrap : null, ink:[], back:null, cur:null, pid:null, pen:false});
+  if (SC.wrap && !SC.cv){ SC.cv = el('canvas', 'scink'); SC.cv.setAttribute('aria-hidden', 'true'); $('#lesson').append(SC.cv); }
+  scTools(); scDraw();
+}
+function scTools(){
+  const t = $('#scTools'), on = scOn(); t.hidden = !on; $('#lbody').classList.toggle('scon', on); if (!on) return;
+  if (!t.firstChild){
+    t.append(el('div', 'sctip', '✏️<span>WRITE ANYWHERE</span>'));
+    [['↩', 'Undo the last line', () => { if (SC.ink.length) SC.ink.pop(); else if (SC.back){ SC.ink = SC.back; SC.back = null; } }], ['🗑', 'Clear my working', () => { SC.back = SC.ink; SC.ink = []; }]].forEach(([h, name, f]) => {
+      const b = el('button', 'iconbtn', h); b.setAttribute('aria-label', name); b.onclick = () => { if (SC.cur) return; sfx.tap(); f(); scTools(); scDraw(); }; t.append(b); });
+  }
+  const [tip, undo, wipe] = t.children, n = SC.ink.length;
+  tip.hidden = !!(n || SC.back); undo.hidden = !n && !SC.back; wipe.hidden = !n;
+}
+const scBox = a => { const r = a.getBoundingClientRect(); return {x:r.left + r.width / 2, y:r.top, w:r.width}; };
+function scLine(g, L, from, o, B){
+  const k = L.pic && L.w ? B.w / L.w : 1, X = i => B.x + L.p[i][0] * k - o.left, Y = i => B.y + L.p[i][1] * k - o.top;
+  g.beginPath(); g.moveTo(X(from), Y(from)); for (let i = from + 1; i < L.p.length; i++) g.lineTo(X(i), Y(i)); g.stroke();
+}
+function scDraw(){
+  const cv = SC.cv; if (!cv) return; const lb = $('#lbody'), on = scOn(); cv.hidden = !on; if (!on){ if (!$('#scTools').hidden) scTools(); return; }
+  lb.classList.toggle('scfit', lb.scrollHeight <= lb.clientHeight + 1);
+  const o = lb.getBoundingClientRect(), d = Math.min(3, window.devicePixelRatio || 1), W = Math.round(o.width * d), H = Math.round(o.height * d), g = cv.getContext('2d');
+  if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+  cv.style.cssText = `left:${o.left}px;top:${o.top}px;width:${o.width}px;height:${o.height}px`;
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, o.width, o.height); g.lineCap = g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#7A2BBF';
+  const at = new Map(); SC.ink.concat(SC.cur && SC.cur.go ? [SC.cur] : []).forEach(L => { if (!L.a.isConnected) return; if (!at.has(L.a)) at.set(L.a, scBox(L.a)); scLine(g, L, 0, o, at.get(L.a)); });
+}
+{
+  const lb = $('#lbody'), hit = 'button,a,input,.bx';
+  const add = e => { const L = SC.cur, B = scBox(L.a), k = L.pic && L.w ? B.w / L.w : 1, p = [(e.clientX - B.x) / k, (e.clientY - B.y) / k], q = L.p[L.p.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 1) L.p.push(p); };
+  lb.addEventListener('pointerdown', e => {
+    SC.eat = false; if (!scOn() || (e.pointerType === 'mouse' && e.button)) return;
+    const pen = e.pointerType === 'pen', t = e.target;
+    if (pen){ if (!SC.pen && SC.cur){ SC.cur = null; scDraw(); } SC.pen = true; } else if (SC.pen && e.pointerType === 'touch') return;   /* a resting palm */
+    if (SC.cur || !SC.wrap.contains(t) && t !== lb) return;
+    if (e.pointerType === 'touch' && !lb.classList.contains('scfit') && !t.closest('.qvis')) return;   /* this finger scrolls */
+    const v = SC.wrap.querySelector('.qvis'), pic = v.querySelector('.col') || v.firstElementChild, own = t.closest('.qhead,.hintbox,.qans'), a = own || pic || SC.wrap;
+    SC.pid = e.pointerId; SC.cur = {a, pic:!own && !!pic, w:scBox(a).w, p:[], x:e.clientX, y:e.clientY, min:t.closest(hit) ? 10 : 3, go:false}; add(e);
+  });
+  window.addEventListener('pointermove', e => {
+    const L = SC.cur; if (!L || e.pointerId !== SC.pid) return;
+    if (!scOn() || !L.a.isConnected){ SC.cur = null; return; }
+    const from = L.p.length - 1, all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (all.length ? all : [e]).forEach(add);
+    if (!L.go){ if (Math.hypot(e.clientX - L.x, e.clientY - L.y) < L.min) return; L.go = true; scDraw(); return; }
+    scLine(SC.cv.getContext('2d'), L, from, lb.getBoundingClientRect(), scBox(L.a));
+  });
+  const up = e => {
+    const L = SC.cur; if (!L || e.pointerId !== SC.pid) return; SC.cur = null; SC.pid = null; if (!L.go) return;
+    if (scOn()){ SC.ink.push(L); SC.back = null; scTools(); scDraw(); }
+    SC.eat = true; setTimeout(() => { SC.eat = false; }, 350);   /* the line may end on the button where it began: that is not a tap */
+  };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  lb.addEventListener('click', e => { if (SC.eat){ SC.eat = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  lb.addEventListener('touchmove', e => { if (SC.cur && e.cancelable) e.preventDefault(); }, {passive:false});   /* a line does not scroll the page */
+  lb.addEventListener('scroll', () => { if (scOn()) scDraw(); }, {passive:true});
+  new MutationObserver(() => { if (SC.wrap && !SC.wrap.isConnected){ SC.wrap = null; SC.cur = null; scTools(); scDraw(); } }).observe(lb, {childList:true});
+}
 function showQ(demo){
   const q = LS.queue[LS.i];
   if (!demo && LS.mode !== 'test'){ const nw = zhMissing(q), L = LS; if (nw.length){ zhMeet(nw, {quit:lessonQuit, done:() => { if (LS === L) showQ(); }}); return; } }
@@ -9437,7 +9514,7 @@ function showQ(demo){
   else if (LS.mode === 'learn' && !demo){ wrap.prepend(el('div', 'modetag', `${icon('bulb', 3)} LET’S DO IT TOGETHER (${LS.i} of 2)`)); showHint(true); }
   if (!demo && LS.mode !== 'test' && LS.mode !== 'learn' && q.helper && adaptFlags().earlyHelper){ vis.append(el('div', 'helper early', q.helper)); }
   wrap.classList.toggle('shortq', p.textContent.length <= 48);
-  updateCheck(); settle(true);
+  updateCheck(); scStart(q, wrap); settle(true);
   if (q.autoSay) setTimeout(() => { if (LS && LS.queue[LS.i] === q) speak(q.say, q.lang); }, LS.i === 0 && !REDUCE ? 1400 : 350);
   if (!demo && LS.slow && q.kind === 'choice' && LS.mode !== 'learn'){ const cs = [...document.querySelectorAll('#lbody .choice')]; cs.forEach(b => { b.disabled = true; b.classList.add('readfirst'); }); setTimeout(() => cs.forEach(b => { if (!b.classList.contains('no')){ b.disabled = false; } b.classList.remove('readfirst'); }), 1800); }
   if (!demo && LS.slow && LS.mode !== 'learn'){ LS.hold = true; updateCheck(); setTimeout(() => { if (LS && LS.queue[LS.i] === q){ LS.hold = false; updateCheck(); } }, 2500); }
