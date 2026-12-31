@@ -174,7 +174,7 @@ svg.px{display:inline-block;vertical-align:middle;shape-rendering:crispEdges;ima
 
 .slots,.tiles{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .slots{padding-bottom:12px;min-height:calc(78px * var(--k));border-bottom:4px dashed var(--muted)}
-.slot{width:calc(78px * var(--k));height:calc(62px * var(--k));display:grid;place-items:center;font:700 calc(26px * var(--k))/1 var(--display);background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 4px var(--line);margin:4px}
+.slot{width:calc(78px * var(--k));height:calc(62px * var(--k));font:700 calc(26px * var(--k))/1 var(--display);background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 4px var(--line);margin:4px}
 .slot.full{background:#CFE2FF;color:#1D4FB0;box-shadow:0 -4px 0 0 #1D4FB0, 0 4px 0 0 #1D4FB0, -4px 0 0 0 #1D4FB0, 4px 0 0 0 #1D4FB0}
 .tile{width:calc(78px * var(--k));height:calc(62px * var(--k));background:#fff var(--noise) 0 0/24px 24px;font:700 calc(26px * var(--k))/1 var(--display);box-shadow:var(--pf), var(--bevel);margin:4px}
 .tile.used{visibility:hidden}
@@ -340,7 +340,7 @@ rt{font:700 .48em/1 var(--body);color:#6A6380;letter-spacing:0}
 .bigemo{font-size:calc(84px * var(--k));line-height:1.1;text-align:center}
 .story{margin:0;font:700 calc(20px * var(--k))/1.6 var(--body);max-width:560px}
 .tile.long,.slot.long{width:auto;min-width:calc(78px * var(--k));padding:0 14px;font-size:calc(20px * var(--k))}
-.tile.long.zh,.slot.long.zh{font-size:calc(26px * var(--k));height:calc(74px * var(--k))}
+.tile.long.zh,.slot.long.zh{font-size:calc(26px * var(--k));white-space:nowrap;height:calc(74px * var(--k))}
 .scene{position:relative;width:260px;height:180px}
 .scene .tb{position:absolute;left:50px;top:74px;width:160px;height:16px;background:#B8864B;box-shadow:var(--pf)}
 .scene .lg{position:absolute;top:90px;width:14px;height:76px;background:#8A5A34;box-shadow:var(--pf)}
@@ -1536,7 +1536,7 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .lesson .slots.no .slot{background:#D9DCE3;color:#5B5670;text-decoration:line-through;box-shadow:inset 0 0 0 4px #8E8E98}
 .lesson .slots.yes .slot{background:var(--goodbg);color:var(--ink);box-shadow:0 0 0 4px #2E7F34}
 .lesson .qans.demo .keypad{display:none}   /* Kibi answers here, so the room goes to the steps */
-.lesson .slot,.lesson .tile{width:72px;height:56px;margin:4px;font-size:var(--tc)}
+.lesson .slot,.lesson .tile{width:auto;min-width:72px;padding:0 8px;height:56px;margin:4px;font-size:var(--tc)}
 .lesson .slot.long,.lesson .tile.long{width:auto;min-width:64px;padding:0 12px;font-size:var(--tq)}
 .lesson .slot.long.zh,.lesson .tile.long.zh{height:64px;font-size:var(--tc)}
 .lesson .stepbox{gap:8px}
@@ -1597,7 +1597,7 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .lesson .numbox{height:88px;min-width:240px}
   .lesson .keypad{gap:12px}
   .lesson .keypad button{height:64px;font-size:var(--t-title)}
-  .lesson .slot,.lesson .tile{width:88px;height:64px}
+  .lesson .slot,.lesson .tile{min-width:88px;height:64px}
   .lesson .slot.long,.lesson .tile.long{width:auto;min-width:88px;padding:0 16px}
   .lesson .slot.long.zh,.lesson .tile.long.zh{height:80px}
   .lesson .pbar{height:24px}
@@ -1657,6 +1657,7 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .sheet-in > .row .btn{flex:1 1 100%}
   .lesson .sheet h3{font-size:var(--t-button)} .lesson .sheet h3 .kibi{width:32px}
 }
+@media (max-width:599px),(max-height:499px) and (max-width:799px){ .lesson .choices.tight .choice.big{font-size:var(--t-question)} }   /* three long syllables (chuāng) side by side on a small screen */
 /* ---------- Learn: the next lesson on top, then the whole path as short rows ---------- */
 .lrn{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;--tt:var(--t-question)}
 .lrn small{letter-spacing:.04em}
@@ -8106,7 +8107,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-31 A';
+const APPV = '2026-12-31 B';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -9459,7 +9460,7 @@ function buildAnswer(q, box){
     /* as many columns as the words allow: 4 short ones in a row, longer ones in two, whole sentences one below the other */
     const n = q.options.length, len = Math.max(...q.options.map(o => o.html ? (/<svg|<img/.test(o.html) ? 99 : o.html.replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '').length * (o.zh ? 1.6 : 1)) : String(o.label).length * (o.zh ? 1.6 : 1)));
     if (q.options.some(o => o.html && !/<ruby/.test(o.html) && /<svg|<img|<div/.test(o.html))) ch.classList.add('pics');
-    else ch.style.setProperty('--n', len > 14 ? 1 : n === 3 ? (len <= 7 ? 3 : 1) : n >= 4 && len <= 3 ? Math.min(n, 5) : 2);
+    else ch.classList.toggle('tight', n === 3 && len > 4 && len <= 7), ch.style.setProperty('--n', len > 14 ? 1 : n === 3 ? (len <= 7 ? 3 : 1) : n >= 4 && len <= 3 ? Math.min(n, 5) : 2);
     box.append(ch);
   } else if (q.kind === 'number'){
     /* a sum set out in columns: the digits go straight into the boxes under it */
