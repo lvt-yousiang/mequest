@@ -1291,6 +1291,7 @@ svg.big.bm{width:calc(400px * var(--k));max-width:100%}
 @keyframes drift{to{transform:translateX(-640px)}}
 /* drifting clouds */
 body{background:var(--sky)}
+*,*::before,*::after{font-variant-ligatures:none !important}   /* the pixel font joins f and i into something like an A: find looked like And. Every font shorthand resets this, so it needs the !important */
 body::before{content:"";position:fixed;top:0;left:0;width:calc(100% + 640px);height:100%;background:var(--clouds) 0 0/640px 360px repeat;z-index:-1;pointer-events:none;animation:drift 120s linear infinite}
 .lesson{background:var(--sky2);overflow:hidden}
 .lesson::before{content:"";position:absolute;top:0;left:0;width:calc(100% + 640px);height:100%;background:var(--clouds) 0 0/640px 360px repeat;z-index:-1;pointer-events:none;animation:drift 80s linear infinite}
@@ -1539,6 +1540,13 @@ body .page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .lesson .slot,.lesson .tile{width:auto;min-width:72px;padding:0 8px;height:56px;margin:4px;font-size:var(--tc)}
 .lesson .slot.long,.lesson .tile.long{width:auto;min-width:64px;padding:0 12px;font-size:var(--tq)}
 .lesson .slot.long.zh,.lesson .tile.long.zh{height:64px;font-size:var(--tc)}
+.lesson .prompt .sl{display:block}.lesson .prompt .sl + .sl{margin-top:4px}.lesson .prompt .sl.ask{padding:4px 8px;margin-left:-8px;background:#FFF1C4}
+.q.sg .choice{min-height:64px}.q.sg,.q.sg .qgrid,.q.sg .choices{gap:12px}
+@media (max-width:599px),(max-height:699px){   /* small screens: at the sum, the story and the keys matter most */
+  .q.sg .qhead .kibi,.q.sg .stp small,.q.sg3 .qvis,.q.sg .stp.done{display:none}
+  .q.sg .prompt::before{display:none}.q.sg,.q.sg .qgrid,.q.sg .choices{gap:8px}.q.sg .choice{min-height:48px;padding:4px 12px 8px}.q.sg .stp{padding:4px 12px;align-items:center}.q.sg .prompt{padding:8px 12px}
+}
+@media (max-height:499px) and (min-width:600px){ .q.sg:has(.qgrid:not(.solo)) .qvis{grid-column:2;grid-row:3} .q.sg:has(.qgrid:not(.solo)) .qans{grid-row:2} .q.sg:has(.qgrid:not(.solo)) .prompt,.q.sg:has(.qgrid:not(.solo)) .qhead{grid-row:2} .q.sg3:has(.qgrid:not(.solo)) .qans{grid-row:2 / span 2} }
 .lesson .stepbox{gap:8px}
 .lesson .stp{padding:8px 12px;margin:4px;font-size:var(--t-body)}
 .lesson .stp small{font-size:var(--t-label)}
@@ -2491,6 +2499,7 @@ sub20(d){
 },
 
 add100(d){
+  if (d >= 2 && Math.random() < .35) return storyQ(pick(d === 2 ? ['join', 'whole', 'big'] : ['big', 'start']), 100);
   let a, b;
   if (d === 0){ do { a = rand(21, 88); b = rand(1, 8); } while (a % 10 + b > 9); }
   else if (d === 1){ do { a = rand(11, 79); b = rand(1, 6) * 10; } while (a + b > 99); }
@@ -2504,6 +2513,7 @@ add100(d){
 },
 
 sub100(d){
+  if (d >= 2 && Math.random() < .35) return storyQ(pick(d === 2 ? ['sep', 'part', 'more'] : ['small', 'back', 'change']), 100);
   let a, b;
   if (d === 0){ do { a = rand(21, 99); b = rand(1, 8); } while (a % 10 < b); }
   else if (d === 1){ do { a = rand(31, 99); b = rand(1, 6) * 10; } while (a - b < 1); }
@@ -2742,7 +2752,7 @@ graphs(d){
 /* ================= syllabus map ================= */
 const UNITS = [
   {id:'u1', title:'Numbers to 100', color:'#4E9F2F', skills:['count','place','words','compare','pattern','ordinal']},
-  {id:'u2', title:'Add & Subtract', color:'#3C7FD8', skills:['bonds','add20','sub20','add100','sub100']},
+  {id:'u2', title:'Add & Subtract', color:'#3C7FD8', skills:['bonds','add20','sub20','add100','sub100','story']},
   {id:'u3', title:'Multiply & Divide', color:'#C9503B', skills:['mult','div'], link:['▶ Watch the story', 'https://claude.ai/artifact/1TYEUDWcVFAGKJ3SAaipyo']},
   {id:'u4', title:'Money', color:'#C98A06', skills:['coins','notes']},
   {id:'u5', title:'Length & Time', color:'#8456CF', skills:['length','clock','ampm']},
@@ -2758,8 +2768,9 @@ const SK = {
   bonds:  {name:'Number bonds', icon:'#bonds', syl:'Number bonds; how addition and subtraction are related'},
   add20:  {name:'Add within 20', icon:'+', syl:'Add within 20, including three 1-digit numbers'},
   sub20:  {name:'Subtract within 20', icon:'−', syl:'Subtract within 20; word problems'},
-  add100: {name:'Add within 100', icon:'45+', syl:'Add within 100 (tens and ones, with renaming)'},
-  sub100: {name:'Subtract within 100', icon:'72−', syl:'Subtract within 100 (tens and ones, with renaming)'},
+  add100: {name:'Add within 100', icon:'45+', syl:'Add within 100 (tens and ones, with renaming); word problems'},
+  sub100: {name:'Subtract within 100', icon:'72−', syl:'Subtract within 100 (tens and ones, with renaming); word problems'},
+  story:  {name:'Story sums', icon:'?', syl:'Word problems within 100: find what is asked, then add or subtract'},
   mult:   {name:'Equal groups', icon:'×', syl:'Multiply within 40; use of ×'},
   div:    {name:'Sharing & grouping', icon:'÷', syl:'Divide within 20: sharing and grouping'},
   coins:  {name:'Coins', icon:'#coin', syl:'Count money in cents (up to $1)'},
@@ -2791,6 +2802,7 @@ const TIPS = {
   sub20:{t:['Count back, or think of addition.', '13 − 5: take 3 to get to 10, then take 2 more.'], ex:() => dotFrames({a:13, crossLast:5}), cap:'13 − 5'},
   add100:{t:['Line up tens with tens and ones with ones.', 'Add the ones first, then the tens.', 'If the ones make 10 or more, change 10 ones into 1 ten.'], ex:() => column(34, 25, '+'), cap:'Ones first, then tens.'},
   sub100:{t:['Take away the ones first, then the tens.', 'Not enough ones? Change 1 ten into 10 ones.'], ex:() => column(56, 23, '−'), cap:'Ones first, then tens.'},
+  story:{t:['Read the story twice. The last sentence asks the question.', 'Draw a bar. Is the “?” the whole or a part?', 'The whole is missing: add. A part is missing: take away.'], ex:() => bmPart([25, 18], 'w'), cap:'The “?” is the whole: 25 + 18.'},
   mult:{t:['Equal groups have the same number in each group.', '3 × 4 means 3 groups of 4.', 'Count in 4s: 4, 8, 12.'], ex:() => plates(3, 4, '🍪'), cap:'3 groups of 4: 3 × 4 = 12'},
   div:{t:['Sharing equally: give one each, again and again, until none are left.', 'Grouping: put the same number in each group, then count the groups.'], ex:() => tray(12, '🍓') + kids(3), cap:'12 shared equally among 3 is 4 each.'},
   coins:{t:['Our coins are 5¢, 10¢, 20¢, 50¢ and $1.', 'Start with the coin worth the most, then count on.', '100¢ is the same as $1.'], ex:() => coinsHTML([50, 20, 10, 5]), cap:'50¢, 70¢, 80¢, 85¢'},
@@ -4759,12 +4771,98 @@ const stepQ = (story, steps, explain, extra) => Object.assign(nq(story, steps[0]
 function unstep(q){
   if (!q.steps) return q;
   const L = q.steps[q.steps.length - 1];
-  q.hints = q.steps.map((s, i) => ({h:`<b>Step ${i + 1}.</b> ${s.ask} <b>${s.work}</b>`, helper:s.helper || ''}));
+  q.hints = q.steps.map((s, i) => ({h:`<b>Step ${i + 1}.</b> ${s.ask} <b>${s.work}</b>`, helper:s.helper || s.visual || ''}));
   q.hintSay = q.steps.map((s, i) => `Step ${i + 1}. ${s.ask} ${s.work.replace('−', 'minus').replace('×', 'times')}`);
+  if (L.kind){ q.kind = L.kind; q.visual = ''; delete q.options; }
   q.answer = L.answer; q.unit = L.unit || ''; q.pre = L.pre || ''; q.helper = '';
   delete q.steps; return q;
 }
+/* ---------- story sums: many kinds of stories, read in three small steps ----------
+   Every story says what is asked (find), what is already told (not), and has its own bar model with the "?" in place.
+   k = the kind: words like "gave" or "more" do not tell the sum, the place of the "?" does. */
+const stCap = t => t[0].toUpperCase() + t.slice(1);
+function stNums(max, easy, cmp){   /* a + b = w; easy: no carrying */
+  const big = max > 100; let a, b;
+  do { a = big ? rand(110, 620) : rand(12, 70); b = big ? rand(cmp ? 30 : 60, cmp ? 190 : 380) : rand(5, cmp ? 28 : 45); } while (a + b > (big ? 999 : 99) || a === b || (cmp && b >= a) || b % 10 === 0 || (easy && (a % 10 + b % 10 > 9 || a % 100 + b % 100 > 99)));
+  return [a, b, a + b];
+}
+const STY = {
+join(N, {n, m, him, T}){ const [a, b, w] = N; return Object.assign({add:1, a, b, ans:w, tip:'More came, so the number gets bigger.', vis:o => bmPart([a, b], 'w', o)}, pick([
+  {s:[`${n} has ${a} ${T}.`, `${m} gives ${him} ${b} more.`], q:`How many ${T} does ${n} have now?`, find:`how many ${T} ${n} has now`, not:[`how many ${T} ${m} gives`, `how many ${T} ${n} has before that`], end:`${n} has ${w} ${T} now.`},
+  {s:[`There are ${a} children in the hall.`, `${b} more children come in.`], q:'How many children are in the hall now?', find:'how many children are in the hall now', not:['how many children come in', 'how many children leave the hall'], end:`There are ${w} children now.`},
+  {s:[`A class library has ${a} books.`, `The teacher adds ${b} new books.`], q:'How many books are there now?', find:'how many books there are now', not:['how many new books there are', 'how many books are lost'], end:`There are ${w} books now.`}])); },
+sep(N, {n, m, he, T}){ const [a, b, w] = N; return Object.assign({a:w, b, ans:a, tip:'Some are gone, so the number gets smaller.', vis:o => bmPart([b, a], 1, o)}, pick([
+  {s:[`${n} has ${w} ${T}.`, `${stCap(he)} gives ${b} to ${m}.`], q:`How many ${T} does ${n} have left?`, find:`how many ${T} ${n} has left`, not:[`how many ${T} ${m} gets`, `how many ${T} ${n} has before that`], end:`${n} has ${a} ${T} left.`},
+  {s:[`There are ${w} birds in the park.`, `${b} birds fly away.`], q:'How many birds are still in the park?', find:'how many birds are still in the park', not:['how many birds fly away', 'how many birds come back'], end:`${a} birds are still in the park.`},
+  {s:[`A baker makes ${w} buns.`, `He sells ${b} of them.`], q:'How many buns are not sold?', find:'how many buns are not sold', not:['how many buns the baker makes', 'how many buns the baker sells'], end:`${a} buns are not sold.`}])); },
+whole(N, {n, T}){ const [a, b, w] = N; return Object.assign({add:1, a, b, ans:w, tip:'We know the two parts. We want all of them together.', vis:o => bmPart([a, b], 'w', o)}, pick([
+  {s:[`There are ${a} red balloons.`, `There are ${b} blue balloons.`], q:'How many balloons are there altogether?', find:'how many red and blue balloons there are', not:['how many red balloons there are', 'how many more balloons are red'], end:`There are ${w} balloons altogether.`},
+  {s:[`${n} reads ${a} pages in June.`, `${n} reads ${b} pages in July.`], q:`How many pages does ${n} read in the two months?`, find:'how many pages for June and July together', not:['how many pages for July', 'how many more pages for June'], end:`${n} reads ${w} pages.`},
+  {s:[`${a} boys and ${b} girls are at a show.`], q:'How many children are at the show?', find:'how many boys and girls there are together', not:['how many girls there are', 'how many more boys than girls there are'], end:`${w} children are at the show.`}])); },
+part(N, {n, T}){ const [a, b, w] = N; return Object.assign({a:w, b:a, ans:b, tip:`${w} is all of them. We know one part and want the other part.`, vis:o => bmPart([a, b], 1, o)}, pick([
+  {s:[`There are ${w} children in the hall.`, `${a} of them are boys.`], q:'How many girls are there?', find:'how many girls there are', not:['how many boys there are', 'how many children there are'], end:`There are ${b} girls.`},
+  {s:[`${n} has ${w} ${T}.`, `${a} of them are red.`, 'The rest are blue.'], q:`How many ${T} are blue?`, find:`how many ${T} are blue`, not:[`how many ${T} are red`, `how many ${T} ${n} has`], end:`${b} ${T} are blue.`},
+  {s:[`A farm has ${w} ducks and hens altogether.`, `${a} of them are ducks.`], q:'How many hens are there?', find:'how many hens there are', not:['how many ducks there are', 'how many ducks and hens there are'], end:`There are ${b} hens.`}])); },
+more(N, {n, m, T}){ const [a, b, w] = N, c = (x, y) => o => bmComp(x, y, 'd', o); return Object.assign({a:w, b:a, ans:b, cmp:1, tip:'Two numbers are compared. The “?” is the gap between the two bars.'}, pick([
+  {s:[`${n} has ${w} ${T}.`, `${m} has ${a} ${T}.`], q:`How many more ${T} does ${n} have than ${m}?`, find:`how many more ${n} has than ${m}`, not:[`how many ${T} they have together`, `how many ${T} ${m} has`], end:`${n} has ${b} more than ${m}.`, vis:c([n, w], [m, a])},
+  {s:[`${n} has ${a} ${T}.`, `${m} has ${w} ${T}.`], q:`How many fewer ${T} does ${n} have than ${m}?`, find:`how many fewer ${n} has than ${m}`, not:[`how many ${T} they have together`, `how many ${T} ${n} has`], end:`${n} has ${b} fewer than ${m}.`, vis:c([n, a], [m, w])},
+  {s:[`${w} children like football.`, `${a} children like tennis.`], q:'How many more children like football than tennis?', find:'how many more like football than tennis', not:['how many children there are in all', 'how many children like tennis'], end:`${b} more children like football.`, vis:c(['Football', w], ['Tennis', a])}])); },
+big(N, {n, m, T}){ const [a, b, w] = N; return {add:1, a, b, ans:w, cmp:1, tip:`${m} has more than ${n}, so ${m}’s bar is longer.`, s:[`${n} has ${a} ${T}.`, `${m} has ${b} more ${T} than ${n}.`], q:`How many ${T} does ${m} have?`, find:`how many ${T} ${m} has`, not:[`how many ${T} ${n} has`, `how many more ${m} has than ${n}`], end:`${m} has ${w} ${T}.`, vis:o => bmComp([n, a], [m, w], 'b', o)}; },
+small(N, {n, m, T}){ const [a, b, w] = N; return {a:w, b, ans:a, cmp:1, tip:`${m} has fewer than ${n}, so ${m}’s bar is shorter.`, s:[`${n} has ${w} ${T}.`, `${m} has ${b} fewer ${T} than ${n}.`], q:`How many ${T} does ${m} have?`, find:`how many ${T} ${m} has`, not:[`how many ${T} ${n} has`, `how many fewer ${m} has than ${n}`], end:`${m} has ${a} ${T}.`, vis:o => bmComp([n, w], [m, a], 'b', o)}; },
+inv(N, {n, m, T}){ const [a, b, w] = N; return pick([
+  {add:1, a, b, ans:w, cmp:1, tip:`${n} has fewer, so ${m} has more. Whose bar is longer?`, s:[`${n} has ${a} ${T}.`, `${n} has ${b} fewer ${T} than ${m}.`], q:`How many ${T} does ${m} have?`, find:`how many ${T} ${m} has`, not:[`how many ${T} ${n} has`, `how many fewer ${n} has`], end:`${m} has ${w} ${T}.`, vis:o => bmComp([n, a], [m, w], 'b', o)},
+  {a:w, b, ans:a, cmp:1, tip:`${n} has more, so ${m} has fewer. Whose bar is shorter?`, s:[`${n} has ${w} ${T}.`, `${n} has ${b} more ${T} than ${m}.`], q:`How many ${T} does ${m} have?`, find:`how many ${T} ${m} has`, not:[`how many ${T} ${n} has`, `how many more ${n} has`], end:`${m} has ${a} ${T}.`, vis:o => bmComp([n, w], [m, a], 'b', o)}]); },
+start(N, {n, m, he, T}){ const [a, b, w] = N; return Object.assign({add:1, a, b, ans:w, tip:'Go back to the start of the story. Put back the ones that are gone.', vis:o => bmPart([a, b], 'w', o)}, pick([
+  {s:[`${n} had some ${T}.`, `${stCap(he)} gave ${b} to ${m}.`, `Now ${n} has ${a} left.`], q:`How many ${T} did ${n} have at first?`, find:`how many ${T} ${n} had at the start`, not:[`how many ${T} ${n} has left`, `how many ${T} ${n} gave away`], end:`${n} had ${w} ${T} at first.`},
+  {s:['Some birds were at a lake.', `${b} birds flew away.`, `${a} birds are still there.`], q:'How many birds were at the lake at first?', find:'how many birds were there at the start', not:['how many birds flew away', 'how many birds are still there'], end:`${w} birds were at the lake at first.`},
+  {s:['Some people were on a train.', `${b} people got off.`, `Now ${a} people are on the train.`], q:'How many people were on the train before that?', find:'how many people were there at the start', not:['how many people got off', 'how many people are on the train now'], end:`${w} people were on the train at first.`},
+  {s:[`${n} had some money.`, `${stCap(he)} spent $${b} on a gift.`, `${stCap(he)} has $${a} left.`], q:`How much money did ${n} have at first?`, find:`how much money ${n} had at the start`, not:['how much the gift cost', `how much money ${n} has left`], end:`${n} had $${w} at first.`, pre:'$'}])); },
+back(N, {n, m, him, T}){ const [a, b, w] = N; return Object.assign({a:w, b, ans:a, tip:'Go back to the start of the story. Take away the ones that came later.', vis:o => bmPart([b, a], 1, o)}, pick([
+  {s:[`${n} had some ${T}.`, `${m} gave ${him} ${b} more.`, `Now ${n} has ${w}.`], q:`How many ${T} did ${n} have at first?`, find:`how many ${T} ${n} had at the start`, not:[`how many ${T} ${n} has now`, `how many ${T} ${m} gave`], end:`${n} had ${a} ${T} at first.`},
+  {s:['Some children were in the hall.', `${b} more children came in.`, `Now there are ${w} children.`], q:'How many children were in the hall at first?', find:'how many children were there at the start', not:['how many children came in', 'how many children are there now'], end:`${a} children were in the hall at first.`}])); },
+change(N, {n, m, he, T}){ const [a, b, w] = N; return Object.assign({a:w, b:a, ans:b, tip:'We know the start and the end. The “?” is what happened in between.', vis:o => bmPart([a, b], 1, o)}, pick([
+  {s:[`${n} had ${a} ${T}.`, `${stCap(he)} bought some more.`, `Now ${n} has ${w}.`], q:`How many ${T} did ${n} buy?`, find:`how many ${T} ${n} bought`, not:[`how many ${T} ${n} has now`, `how many ${T} ${n} had at the start`], end:`${n} bought ${b} ${T}.`},
+  {s:[`${n} had ${w} ${T}.`, `${stCap(he)} gave some to ${m}.`, `Now ${n} has ${a} left.`], q:`How many ${T} did ${n} give to ${m}?`, find:`how many ${T} ${n} gave away`, not:[`how many ${T} ${n} has left`, `how many ${T} ${n} had at the start`], end:`${n} gave away ${b} ${T}.`},
+  {s:[`A shop had ${w} buns in the morning.`, `At night, ${a} buns were left.`], q:'How many buns did the shop sell?', find:'how many buns were sold', not:['how many buns were left', 'how many buns there were in the morning'], end:`The shop sold ${b} buns.`}])); }
+};
+const ST_KNOWN = ['join', 'sep', 'whole', 'more'];   /* kinds met long before in Add and Subtract within 20 */
+function storyQ(k, max, o = {}){
+  const [n, he, him] = pick(PEOPLE), [m] = pick(PEOPLE.filter(p => p[0] !== n)), T = pick(['stickers', 'marbles', 'stamps', 'cards', 'beads', 'shells']);
+  let x; do { x = STY[k](stNums(max, o.easy, ['more', 'big', 'small', 'inv'].includes(k)), {n, m, he, him, T}); } while (o.extra && !x.s[0].startsWith(n));
+  const D = x.pre || '', us = D ? {pre:D} : {};
+  const sum = `${D}${x.a} ${x.add ? '+' : '−'} ${D}${x.b}`, hi = Math.max(x.a, x.b), lo = Math.min(x.a, x.b), other = `${D}${hi} ${x.add ? '−' : '+'} ${D}${lo}`, pic = panel(x.vis(us));
+  const rule = x.cmp ? (x.add ? 'The “?” is the longer bar, so add.' : x.vis && k === 'more' ? 'The “?” is the gap, so take away.' : 'The “?” is the shorter bar, so take away.') : x.add ? 'The “?” is the whole, so add.' : 'The “?” is a part, so take away.';
+  const story = x.s.slice(); if (o.extra) story.splice(1, 0, pick([`${n} is ${rand(6, 9)} years old.`, `${n} lives on floor ${rand(3, 12)}.`]));
+  const prompt = [...story, x.q].join(' '), explain = `${sum} = ${D}${x.ans}. ${x.end}`;
+  if (!o.guide) return nq(prompt, x.ans, [...(o.extra ? ['There is one number you do not need. Which one?'] : []), `We need to find <b>${x.find}</b>.`, x.tip, `${rule} ${sum} = ?`], explain, {qk:o.extra ? 'st-extra' : 'st-' + k, wp:true, helper:pic, pre:D});
+  const calc = max > 100 ? 'Do the ones first, then the tens, then the hundreds.' : 'Do the ones first, then the tens.';
+  const steps = [
+    {kind:'choice', ask:'What do we need to find?', done:`Find ${x.find}.`, work:stCap(x.find) + '.', answer:x.find, options:shuffle([x.find, ...x.not]).map(t => opt(t, stCap(t), {txt:1})), hints:['Read the yellow sentence again. It asks the question.', 'The story tells us some numbers already. We need the one it does not tell us.']},
+    {kind:'choice', ask:'The “?” is what we need. Which sum finds it?', hide:true, work:sum, answer:sum, options:shuffle([sum, other]).map(t => opt(t)), hints:[x.tip, rule], visual:pic},
+    {kind:'number', ask:`${sum} = ?`, work:`${D}${x.ans}`, answer:x.ans, pre:D, hints:[calc, x.add ? 'If the ones make 10 or more, carry 1 ten.' : 'Not enough ones? Change 1 ten into 10 ones.'], visual:pic}];
+  return stepTo(Object.assign(nq(prompt, 0, [], explain, {qk:'st-' + k, steps})), 0);
+}
+/* put step i of a question in place */
+function stepTo(q, i){
+  const s = q.steps[i]; q.stepI = i;
+  q.answer = s.answer; q.hints = s.hints; q.helper = s.helper || ''; q.unit = s.unit || ''; q.pre = s.pre || '';
+  if (s.kind){ q.kind = s.kind; q.options = s.options; q.visual = s.visual || ''; }
+  return q;
+}
+/* which stories at which star level: new kinds come with the three small steps, older ones without */
+function storySum(d, max){
+  if (d === 4) return coin() ? storyQ(pick(['join', 'sep', 'start', 'change']), max, {extra:true}) : storyQ('inv', max);
+  if (d >= 5){
+    const [n, he] = pick(PEOPLE), [m, l] = shuffle(PEOPLE.filter(p => p[0] !== n)).map(p => p[0]), T = pick(['stickers', 'marbles', 'stamps', 'cards']), R = max > 100 ? [60, 250] : [8, 30], a = rand(...R), b = rand(...R), c = rand(...R), w = a + b + c;
+    if (coin()) return nq(`${n} had some ${T}. ${stCap(he)} gave ${a} to ${m} and ${b} to ${l}. Now ${n} has ${c} left. How many ${T} did ${n} have at first?`, w, [`We need to find <b>how many ${T} ${n} had at the start</b>.`, 'Put back all the ones that were given away. There are two lots.', `${a} + ${b} + ${c} = ?`], `${a} + ${b} = ${a + b}; ${a + b} + ${c} = ${w}. ${n} had ${w} ${T} at first.`, {qk:'st-start2', wp:true, helper:panel(bmPart([a, b, c], 'w'))});
+    return nq(`${n} had ${a} ${T}. ${m} gave ${he === 'he' ? 'him' : 'her'} ${b} more. Then ${n} bought some. Now ${n} has ${w}. How many ${T} did ${n} buy?`, c, [`We need to find <b>how many ${T} ${n} bought</b>.`, `First find how many ${n} had before buying any.`, `Then take that away from ${w}.`], `${a} + ${b} = ${a + b}; ${w} − ${a + b} = ${c}. ${n} bought ${c} ${T}.`, {qk:'st-change2', wp:true, helper:panel(bmPart([a, b, c], 2))});
+  }
+  const L = [['join', 'sep'], ['whole', 'part'], ['more', 'big', 'small'], ['start', 'start', 'back', 'change']], old = d > 0 && Math.random() < (d === 3 ? .4 : .3);
+  if (old) return storyQ(pick(L.slice(0, d).flat()), max);
+  return storyQ(pick(L[d]), max, {easy:d === 0, guide:d < 3 || coin()});
+}
 const GEN_WP = {
+story(d){ return storySum(d, 100); },
 m2_model(d){
   const [n, he, him] = pick(PEOPLE), [m] = pick(PEOPLE.filter(p => p[0] !== n)), T = pick(['stamps', 'stickers', 'beads', 'marbles', 'cards', 'shells']), He = he[0].toUpperCase() + he.slice(1), Sx = String;
   const pw = (l1, l2, lw) => bmDraw([{segs:[{f:.55, t:l1, q:l1 === '?'}, {f:.45, t:l2, q:l2 === '?'}]}], {brace:{t:lw, q:lw === '?'}, max:260});
@@ -4927,12 +5025,9 @@ m2_sub(d){
   do { a = rand(200, 980); b = rand(d < 2 ? 10 : 100, a - 10); } while (d >= 1 && (a % 10) >= (b % 10));
   return nq(`${a} − ${b} = ?`, a - b, ['Start with the ones. Not enough? Change 1 ten into 10 ones.', 'Then the tens. Not enough? Change 1 hundred into 10 tens.', 'Then subtract the hundreds.'], `${a} − ${b} = ${a - b}.`, {visual:panel(column3(a, b, '−'))});
 },
-m2_wp(d){
-  const [n, he] = pick(PEOPLE), [m] = pick(PEOPLE.filter(p => p[0] !== n)); const T = pick([['stamps'], ['stickers'], ['beads'], ['marbles'], ['cards']])[0];
-  if (d <= 1){ const a = rand(120, 500), b = rand(100, 400), add = coin(); if (add) return nq(`${n} has ${a} ${T}. ${m} gives ${he === 'he' ? 'him' : 'her'} ${b} more. How many ${T} does ${n} have now?`, a + b, ['Is the number getting bigger or smaller?', '“Gives more” means put together.'], `${a} + ${b} = ${a + b}.`, {helper:panel(bmPart([a, b], 'w'))});
-    return nq(`${n} had ${a + b} ${T}. ${he[0].toUpperCase() + he.slice(1)} gave away ${b}. How many are left?`, a, ['Gave away means take away.', 'Take the part given away from the whole.'], `${a + b} − ${b} = ${a}.`, {helper:panel(bmPart([b, a], 1))}); }
-  if (d <= 3){ const a = rand(200, 600), x = rand(40, 180); if (coin()) return nq(`${n} has ${a} ${T}. ${m} has ${x} more ${T} than ${n}. How many ${T} does ${m} have?`, a + x, [`Who has more?`, `${m} has ${n}’s number and ${x} more.`, 'Draw two bars: one longer by the extra part.'], `${a} + ${x} = ${a + x}.`, {helper:panel(bmComp([n, a], [m, a + x], 'b'))});
-    return nq(`${n} has ${a + x} ${T}. ${m} has ${a}. How many more ${T} does ${n} have than ${m}?`, x, ['“How many more” means find the difference.', 'Draw two bars. The extra part is the answer.'], `${a + x} − ${a} = ${x}.`, {helper:panel(bmComp([n, a + x], [m, a], 'd'))}); }
+m2_wp(d){   /* small numbers first: at the start the work is reading the story */
+  if (d < 4 || Math.random() < .67) return storySum(d, d <= 0 ? 100 : 1000);
+  const T = pick(['stamps', 'stickers', 'beads', 'marbles', 'cards']);
   const b = rand(80, 200), c = rand(50, 150), a = b + c + rand(40, 400);
   return nq(`A shop had ${a} ${T}. It sold ${b} in the morning and ${c} in the afternoon. How many ${T} were left?`, a - b - c, ['There are two parts sold. What happened first?', 'Take away one part, then the other. Or add the parts first.', 'Check: left + sold = what the shop had.'], `${a} − ${b} − ${c} = ${a - b - c}.`, {helper:panel(bmPart([b, c, a - b - c], 2))});
 },
@@ -4997,7 +5092,8 @@ m2_moneywp(d){
   const [n, he] = pick(PEOPLE), item = pick(['a book', 'a toy car', 'a water bottle', 'a pencil box', 'a ball']), item2 = pick(['a ruler', 'a cap', 'a puzzle', 'a story book']);
   if (d <= 1){ const a = rand(3, 40), b = rand(2, 30); return nq(`${item[0].toUpperCase() + item.slice(1)} costs $${a}. ${item2[0].toUpperCase() + item2.slice(1)} costs $${b}. How much do they cost altogether?`, a + b, ['“Altogether” means add.', 'Add the two prices.'], `$${a} + $${b} = $${a + b}.`, {pre:'$', helper:panel(bmPart([a, b], 'w', {pre:'$'}))}); }
   if (d <= 3){ const pay = pick([50, 100]), cost = rand(12, pay - 5); return nq(`${n} pays $${pay} for ${item} that costs $${cost}. How much change does ${he} get?`, pay - cost, ['Change = money paid − cost.', `Count on from $${cost} to $${pay}.`], `$${pay} − $${cost} = $${pay - cost}.`, {pre:'$', helper:panel(bmPart([cost, pay - cost], 1, {pre:'$'}))}); }
-  const a = rand(25, 95), b = rand(20, 80); return nq(`${n} had ${a + b + 30}¢. ${he[0].toUpperCase() + he.slice(1)} spent ${a}¢ on a snack and ${b}¢ on a drink. How much money is left?`, 30, ['Find how much was spent altogether first.', 'Then take that away from what was there at the start.'], `${a}¢ + ${b}¢ = ${a + b}¢; ${a + b + 30}¢ − ${a + b}¢ = 30¢.`, {unit:'¢', helper:panel(bmPart([a, b, 30], 2, {unit:'¢'}))});
+  if (d >= 5){ const a = rand(12, 48), b = rand(6, 38), l = 100 - a - b; return nq(`${n} buys ${item} for $${a} and ${item2} for $${b}. ${he[0].toUpperCase() + he.slice(1)} pays with a $100 note. How much change does ${he} get?`, l, ['First find how much the two things cost altogether.', 'Change = money paid − cost.'], `$${a} + $${b} = $${a + b}; $100 − $${a + b} = $${l}.`, {pre:'$', helper:panel(bmPart([a, b, l], 2, {pre:'$'}))}); }
+  const a = rand(5, 19) * 5, b = rand(4, 16) * 5, l = rand(2, 14) * 5, w = a + b + l; return nq(`${n} had ${w}¢. ${he[0].toUpperCase() + he.slice(1)} spent ${a}¢ on a snack and ${b}¢ on a drink. How much money is left?`, l, ['Find how much was spent altogether first.', 'Then take that away from what was there at the start.'], `${a}¢ + ${b}¢ = ${a + b}¢; ${w}¢ − ${a + b}¢ = ${l}¢.`, {unit:'¢', helper:panel(bmPart([a, b, l], 2, {unit:'¢'}))});
 },
 /* Measurement */
 m2_length(d){
@@ -5084,7 +5180,7 @@ const SK2M = {
   m2_addmental:mk2('Mental maths', '🧠', 'Add and subtract ones, tens and hundreds mentally', ['Only one place changes when you add tens or hundreds.', '340 + 200: the hundreds change: 540.'], () => '<div class="seq"><span>340</span><span>+200</span><span>540</span></div>', '340 + 200 = 540'),
   m2_add:mk2('Addition', '+', 'Add within 1000 with regrouping', ['Start with the ones.', '10 ones = 1 ten; 10 tens = 1 hundred.'], () => column3(256, 178, '+'), 'Carry when you get 10 or more'),
   m2_sub:mk2('Subtraction', '−', 'Subtract within 1000 with regrouping', ['Start with the ones.', 'Not enough? Change 1 ten into 10 ones.'], () => column3(432, 158, '−'), 'Regroup when you need to'),
-  m2_wp:mk2('Word problems', '?', 'Solve 1-step and 2-step word problems', ['Read twice. Find what you need to find.', 'Draw bars to show the parts and the whole.'], () => '<div class="bigemo">📖</div>', 'Draw a model'),
+  m2_wp:mk2('Word problems', '?', 'Solve 1-step and 2-step word problems', ['Read the story twice. The last sentence asks the question.', 'Draw a bar. Is the “?” the whole or a part?', 'The whole is missing: add. A part is missing: take away.'], () => bmPart([120, 80], 'w'), 'The “?” is the whole: 120 + 80'),
   m2_model:mk2('Bar models', '🧱', 'Read and choose part-whole and comparison models', ['One long bar is the whole. Cut it into parts.', 'To compare, draw two bars. The extra bit is the difference.'], () => bmPart([120, 80], 'w'), 'part + part = whole'),
   m2_wp2:mk2('2-step problems', '👣', 'Solve 2-step word problems with addition and subtraction', ['Some problems hide a first question. Find it and answer it first.', 'Write one number sentence for each step.'], () => '<div class="seq"><span>Step 1</span><span>→</span><span>Step 2</span></div>', 'One step at a time'),
   m2_tables:mk2('Times tables', '×', 'Multiplication tables of 2, 3, 4, 5 and 10', ['Count in 2s, 3s, 4s, 5s and 10s.', 'If you know 4 × 5, then 5 × 4 is the same.'], () => '<div class="seq"><span>3</span><span>6</span><span>9</span><span>12</span></div>', 'Counting in 3s'),
@@ -7950,7 +8046,7 @@ const GOAL = 50;
 const totalStars = (ids = ALLSK()) => ids.reduce((s, id) => s + (S.skills[id] ? S.skills[id].lvl : 0), 0);
 const isXZ = id => /^zh_xz_/.test(id);
 const unlocked = id => { if (S.settings.unlockAll) return true; if (isXZ(id)) return sk(id.replace('zh_xz_', 'zh_rz_')).lvl >= 1; const o = orderOf(subOf(id).id).filter(x => !isXZ(x)), i = o.indexOf(id); return i === 0 || sk(o[i - 1]).lvl >= 1 || o.slice(i).some(x => sk(x).lvl >= 1) || (ADDED_SK.includes(o[i - 1]) && unlocked(o[i - 1])); };
-const ADDED_SK = ['m2_model', 'm2_wp2'];   // skills added after launch never lock what was already open
+const ADDED_SK = ['story', 'm2_model', 'm2_wp2'];   // skills added after launch never lock what was already open
 const STATUS = ['Not started', 'Started', 'Practised', 'Mastered'];
 
 /* ================= home (trail) ================= */
@@ -8116,7 +8212,7 @@ function bestCard(card){
 }
 /* ---------- version and update ----------
    APPV must be the same text as "v" in version.json; raise both with every release. */
-const APPV = '2026-12-31 C';
+const APPV = '2027-01-01 A';
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 async function checkUpdate(btn, note){
   btn.disabled = true; note.textContent = 'Checking… 正在检查…';
@@ -8447,7 +8543,7 @@ const mistDue = subId => mistS().list.filter(x => SK[x.skill] && x.due <= today(
 function mistSlim(q){
   let c; try { c = JSON.parse(JSON.stringify(q)); } catch (e) { return null; }
   MIST_DROP.forEach(k => delete c[k]);
-  if (c.steps){ const s = c.steps[0]; c.answer = s.answer; c.hints = s.hints; c.helper = s.helper || ''; c.unit = s.unit || ''; c.pre = s.pre || ''; c.stepI = 0; }
+  if (c.steps) stepTo(c, 0);
   return JSON.stringify(c).length <= 4000 ? c : null;   // big picture questions are not stored: a fresh one of the same kind is made instead
 }
 function mistAnswer(q){
@@ -9327,6 +9423,7 @@ const QT1 = new Set(['shapes', 'figures', 'mult', 'm2_wp2', 'm2_mdwp', 'words', 
 const qTab = q => { const m = /[×÷] (\d+)( =|$)/.exec(q.prompt); return m && !/^(2|5|10)$/.test(m[1]) ? (+m[1] > 5 ? 'b' : 'a') : ''; };
 const QTX = {mult:q => /^\d+ ×/.test(q.prompt), m2_tables:qTab, m2_div:qTab, m2_frac:q => !/^1\//.test(q.answer), m2_graphs:q => /stands for (5|10)\./.test(q.visual), m2_clock5:q => +String(q.answer).split('.')[1] % 15 > 0};
 function qKind(q){
+  if (q.qk) return q.qk;   /* story sums name their own kind; it counts for every lesson that uses it */
   const id = q.skill, hs = (q.hints || []).map(h => typeof h === 'string' ? h : h.h || ''); if (!id || !hs.length) return '';
   let t = (QT1.has(id) ? hs.slice(0, 1) : hs).join('|'); PEOPLE.forEach(p => { t = t.split(p[0]).join('N'); }); QN.forEach(([a, b]) => { t = t.replace(a, b); });
   return 'k' + qHash(q.kind + t + (QTX[id] ? QTX[id](q) : ''));
@@ -9338,8 +9435,8 @@ function qBase(id){
   LS = null; try { lv.forEach(d => { for (let k = 0; k < 60; k++) set.add(qKind(Object.assign(genQ(id, d), {skill:id}))); }); } finally { LS = ls; }
   QKB[id] = {at, set}; return set;
 }
-const qNew = q => { if (!q.skill || !SK[q.skill] || /^zh/.test(q.skill) || q.dict || q.mid || !q.lvl) return ''; const k = qKind(q); return k && !((S.qt || {})[q.skill] || []).includes(k) && !qBase(q.skill).has(k) ? k : ''; };
-function qShown(q){ const k = qNew(q); if (k){ S.qt = S.qt || {}; (S.qt[q.skill] = S.qt[q.skill] || []).push(k); save(); } }
+const qNew = q => { if (q.qk) return q.lvl && !q.mid && !ST_KNOWN.includes(q.qk.slice(3)) && !((S.qt || {})._st || []).includes(q.qk) ? q.qk : ''; if (!q.skill || !SK[q.skill] || /^zh/.test(q.skill) || q.dict || q.mid || !q.lvl) return ''; const k = qKind(q); return k && !((S.qt || {})[q.skill] || []).includes(k) && !qBase(q.skill).has(k) ? k : ''; };
+function qShown(q){ const k = qNew(q); if (k){ S.qt = S.qt || {}; const id = q.qk ? '_st' : q.skill; (S.qt[id] = S.qt[id] || []).push(k); save(); } }
 /* at most two new kinds in one lesson; none in a battle */
 const qWait = q => { if (!LS || LS.mode === 'test' || LS.mode === 'learn') return false; const k = qNew(q); return !!k && (LS.mode === 'boss' || (LS.nk = LS.nk || new Set()).size >= 2 && !LS.nk.has(k)); };
 /* another question of the same kind, for the demo */
@@ -9360,7 +9457,9 @@ function makeQ(id, d){
   return tagWP(Object.assign(genQ(id, d), {skill:id}));
 }
 /* a maths story sum gets the drawing pad */
-function tagWP(q){ if (q.wp == null) q.wp = q.kind === 'number' && !q.visual && /^math/.test((subOf(q.skill) || {}).id || '') && !/___/.test(q.prompt) && q.prompt.split(' ').length >= 10; return q; }
+function tagWP(q){ if (q.wp == null) q.wp = q.kind === 'number' && !q.visual && /^math/.test((subOf(q.skill) || {}).id || '') && !/___/.test(q.prompt) && q.prompt.split(' ').length >= 10;
+  if ((q.wp || q.qk) && !q.promptHTML){ const ss = q.prompt.split(/(?<=[.?!])\s+(?=[A-Z0-9$])/); if (ss.length > 1) q.promptHTML = ss.map((t, i) => `<span class="sl${i === ss.length - 1 ? ' ask' : ''}">${t}</span>`).join(' '); }   /* one sentence on a line, the question in yellow */
+  return q; }
 function startLesson(id, o = {}){
   const taught = id && (zhKind(id) || /^zh2_/.test(id));
   if (id && !taught && !o.skipLearn && !o.lvl && !sk(id).learned && sk(id).lvl === 0){ startLearn(id); return; }
@@ -9640,19 +9739,23 @@ $('#hintBtn').onclick = () => { sfx.tap(); { const q0 = LS.queue[LS.i]; if (!q0.
 /* ================= word problems: one step at a time, and a pad to draw the model ================= */
 function drawSteps(q){
   const sb = $('#stepbox'); if (!sb || !q.steps) return;
+  if (q.steps[0].kind) sb.parentElement.classList.add('sg'), sb.parentElement.classList.toggle('sg3', q.stepI === 2);
   sb.innerHTML = q.steps.map((s, i) => i < q.stepI
-    ? `<div class="stp done"><b>✓</b><div><small>STEP ${i + 1}</small>${s.ask} <span class="wk">${s.work}</span></div></div>`
+    ? s.hide ? '' : `<div class="stp done"><b>✓</b><div><small>STEP ${i + 1}</small>${s.done || `${s.ask} <span class="wk">${s.work}</span>`}</div></div>`
     : i === q.stepI ? `<div class="stp now"><b>${i + 1}</b><div><small>STEP ${i + 1} OF ${q.steps.length}</small>${s.ask}</div></div>` : '').join('');
   q.say = `${q.prompt} Step ${q.stepI + 1}. ${q.steps[q.stepI].ask}`;
 }
 function stepAdvance(q){
-  q.stepI++;
+  stepTo(q, q.stepI + 1);
   const s = q.steps[q.stepI];
-  q.answer = s.answer; q.hints = s.hints; q.helper = s.helper || ''; q.unit = s.unit || ''; q.pre = s.pre || '';
-  LS.num = ''; LS.hintLvl = 0;
+  LS.num = ''; LS.sel = null; LS.hintLvl = 0;
   const hb = $('#hintbox'); hb.hidden = true; hb.innerHTML = '';
   const nb = $('#numbox'); if (nb) nb.classList.remove('yes');
-  sfx.good(); drawSteps(q); drawNum(); updateCheck(); settle();
+  sfx.good(); drawSteps(q);
+  if (s.kind){   /* another sort of answer, and the picture of the story */
+    const w = document.querySelector('#lbody .q'), g = w.querySelector('.qgrid'), a = g.querySelector('.qans'); g.querySelector('.qvis').innerHTML = q.visual; g.classList.toggle('solo', !q.visual);
+    a.innerHTML = ''; buildAnswer(q, a); updateCheck(); scStart(q, w); settle(true);
+  } else { drawNum(); updateCheck(); settle(); }
   fxAnim($('#stepbox'), 'bump', 300);
   speak(s.ask, q.lang);
 }
@@ -9734,7 +9837,7 @@ function teachIt(q){
   else if (q.kind === 'number'){ LS.num = String(q.answer); drawNum(); $('#numbox').classList.add('yes'); }
   else if (q.kind === 'order'){ LS.order = q.answer.map(a => q.tiles.indexOf(a)); drawOrder(); }
   const steps = q.steps ? q.steps.map(s => `${s.ask} <b>${s.work}</b>`) : (q.hints || []).map(h => typeof h === 'string' ? h : h.h);
-  const tmodel = q.wp && q.helper && /class="big bm"/.test(q.helper) ? `<div class="tstep"><b>▭</b><div>${q.helper}</div></div>` : '';
+  const bm = q.steps && q.steps[q.steps.length - 1].visual || (q.wp && q.helper) || '', tmodel = /class="big bm"/.test(bm) ? `<div class="tstep"><b>▭</b><div>${bm}</div></div>` : '';
   const html = `<div class="teachbox">${steps.map((h, i) => `<div class="tstep"><b>${i + 1}</b><div>${h}</div></div>`).join('')}${tmodel}<div class="tstep ans"><b>✓</b><div>${q.explain || ''}</div></div></div>`;
   const zh = q.lang === 'zh';
   // a fresh question of the same kind right after, so the new idea is used at once
@@ -10088,7 +10191,7 @@ function askSetup(body){
 }
 function askBuild(){
 /* BASE: both; LOOK: the child's screen (sizes, gaps and lines from DESIGN.md); BOOK: the grown-ups' log in Admin */
-const BASE=`:host{color-scheme:light;--display:'Pixelify Sans','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+const BASE=`*{font-variant-ligatures:none!important}:host{color-scheme:light;--display:'Pixelify Sans','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
 --body:'Andika','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;color:var(--ink)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
